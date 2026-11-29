@@ -803,3 +803,15 @@ html body .consent-banner .consent-noads{display:inline-block;margin:6px 0 2px;f
 .notif-text>span,.notif-text b{white-space:normal}
 /* "Can't find your book?" now sits under the book list */
 .platform.live-reader .add-book-bar.add-book-bottom{margin:32px 0 8px}
+/* Owner analytics: home site */
+.home-site{margin:8px 0 28px}
+.home-site h3 small{font-weight:400;opacity:.7;font-size:.85rem}
+.home-site h4{margin:18px 0 8px}
+.home-site-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.hs-bars,.hs-scroll ul,.hs-plain{list-style:none;margin:0;padding:0}
+.hs-bars li,.hs-scroll li{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 36px;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.hs-scroll li{grid-template-columns:44px 1fr 44px}
+.hs-bars i,.hs-scroll i{display:block;height:10px;border-radius:0 4px 4px 0;background:#0089a0}
+.hs-bars b,.hs-scroll li b{text-align:right}
+.hs-scroll{margin-bottom:12px}
+.hs-plain li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e4ddd0;font-size:14px}

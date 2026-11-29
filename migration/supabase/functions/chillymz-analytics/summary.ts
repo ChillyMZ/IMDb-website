@@ -42,3 +42,20 @@ export function sitePulse(o:{ratings:PulseRating[];users:PulseUser[];owners:stri
   active:{day:active(86400000),week:active(7*86400000),month:active(days*86400000)},topWeek:top(7*86400000),topMonth:top(days*86400000),
   totals:{realAccounts:users.filter(u=>!u.anonymous).length,guestAccounts:users.filter(u=>u.anonymous).length,ratings:ratings.length,invites:o.invites}};
 }
+
+// Home site (chillymz.github.io/ChillyMZ): page views, button clicks, scroll depth, chapter reading
+// and how many of its visits went on to the ratings site. Counts are visits (sessions), not raw events.
+const SITE_VIEWS=['site-home','site-book','site-chapter','site-coming'],RATING_VIEWS=['books','book','chapter'];
+export function homeSite(events:any[]){
+ const bySession=new Map<string,any[]>();for(const e of events){const a=bySession.get(e.session)||[];a.push(e);bySession.set(e.session,a)}
+ const siteSessions=[...bySession.values()].filter(list=>list.some(e=>SITE_VIEWS.includes(e.view)));
+ const count=(pred:(list:any[])=>boolean)=>siteSessions.filter(pred).length;
+ const pages=SITE_VIEWS.map(view=>({view,visits:count(l=>l.some(e=>e.view===view&&e.event==='view'))}));
+ const clicks=new Map<string,number>();for(const l of siteSessions){for(const code of new Set(l.filter(e=>e.event==='click'&&e.code).map(e=>e.code)))clicks.set(code,(clicks.get(code)||0)+1)}
+ const scroll=['site-home','site-book'].map(view=>{const seen=count(l=>l.some(e=>e.view===view&&e.event==='view'));return {view,visits:seen,reached:[25,50,75,100].map(d=>({depth:d,visits:count(l=>l.some(e=>e.view===view&&e.event==='scroll_depth'&&Number(e.code)>=d))}))}});
+ const chapterNums=new Set<number>();for(const l of siteSessions)for(const e of l)if(e.view==='site-chapter'&&e.chapter)chapterNums.add(e.chapter);
+ const chapters=[...chapterNums].sort((a,b)=>a-b).map(n=>({chapter:n,opened:count(l=>l.some(e=>e.view==='site-chapter'&&e.chapter===n&&e.event==='view')),finished:count(l=>l.some(e=>e.view==='site-chapter'&&e.chapter===n&&e.event==='chapter_finished'))}));
+ const lastSite=new Map<string,number>();for(const l of siteSessions){const last=[...l].reverse().find(e=>SITE_VIEWS.includes(e.view));const went=l.some(e=>RATING_VIEWS.includes(e.view));if(last&&!went)lastSite.set(last.view,(lastSite.get(last.view)||0)+1)}
+ return {visits:siteSessions.length,toRatings:count(l=>l.some(e=>RATING_VIEWS.includes(e.view))),pages,clicks:[...clicks].map(([code,visits])=>({code,visits})).sort((a,b)=>b.visits-a.visits),scroll,chapters,
+  leftFrom:[...lastSite].map(([view,visits])=>({view,visits})).sort((a,b)=>b.visits-a.visits)};
+}
