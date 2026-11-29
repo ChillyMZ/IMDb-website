@@ -4,7 +4,7 @@
 type Home={visits:number;toRatings:number;pages:{view:string;visits:number}[];clicks:{code:string;visits:number}[];scroll:{view:string;visits:number;reached:{depth:number;visits:number}[]}[];chapters:{chapter:number;opened:number;finished:number}[];leftFrom:{view:string;visits:number}[]};
 const PAGE:Record<string,string>={'site-home':'Home page','site-book':'Book page','site-chapter':'Reading a chapter','site-coming':'Book 2 page'};
 const CLICK:Record<string,string>={hero_rate:'Hero · Rate chapters',hero_read:'Hero · Read my book',tile_rate:'Tile · Rate chapters',tile_read:'Tile · When Shadows Stir',tile_coming:'Tile · Book 2',top_bar:'Top bar · Free to read',nav_rate:'Menu · Rate chapters',nav_books:'Menu · Books',nav_about:'Menu · About',nav_instagram:'Menu · Instagram',nav_tiktok:'Menu · TikTok',footer_rate:'Footer · Rate chapters',footer_books:'Footer · Books',footer_instagram:'Footer · Instagram',footer_tiktok:'Footer · TikTok',footer_email:'Footer · Email',signup:'Book 2 email sign-up',book_start:'Book page · Start reading',book_continue:'Book page · Continue',book_rate:'Book page · Rate the chapters',toc_chapter:'Book page · Picked a chapter',chapter_rate:'After a chapter · Rate it',chapter_next:'After a chapter · Next chapter',epilogue_rate:'Finished the book · Rate it'};
-const label=(code:string)=>CLICK[code]||(code.startsWith('shelf_')?'Shelf · '+code.slice(6).replace(/-/g,' '):code);
+export const label=(code:string)=>CLICK[code]||(code.startsWith('shelf_')?'Shelf · '+code.slice(6).replace(/-/g,' '):code);
 const pct=(n:number,d:number)=>d?Math.round(n/d*100)+'%':'—';
 export default function HomeSiteStats({data}:{data:Home}){
  const max=Math.max(1,...data.clicks.map(c=>c.visits));

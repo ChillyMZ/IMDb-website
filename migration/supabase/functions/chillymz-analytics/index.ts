@@ -10,7 +10,7 @@ function token(req:Request){const h=req.headers.get('authorization')||'';return 
 async function user(req:Request,optional=false){const t=token(req);if(!t){if(optional)return null;throw new ApiError(401,'Sign in first.')}const {data,error}=await admin.auth.getUser(t);if(error||!data.user){throw new ApiError(401,'Your sign-in expired.')}const {data:link,error:le}=await db.rpc('ensure_reader_profile',{p_auth_user:data.user.id,p_name:String(data.user.user_metadata?.full_name||data.user.email?.split('@')[0]||'Reader').slice(0,80)});if(le)throw le;const {data:adm,error:ae}=await db.from('administrators').select('auth_user').eq('auth_user',data.user.id).maybeSingle();if(ae)throw ae;return {id:String(link),admin:!!adm}}
 async function limit(id:string){const {data,error}=await db.rpc('consume_rate_limit',{p_key:`${id}:analytics`,p_limit:60,p_seconds:60});if(error)throw error;const r=Array.isArray(data)?data[0]:data;if(!r?.allowed)throw new ApiError(429,'Too many requests. Try again later.')}
 
-import {homeSite,normalizeSearch,sitePulse,summarizeSearches,summarizeVisits} from './summary.ts';
+import {countsSummary,homeSite,normalizeSearch,sitePulse,summarizeSearches,summarizeVisits} from './summary.ts';
 // site-* views come from the home site (chillymz.github.io/ChillyMZ), which shares the visitor ID and consent.
 const views=['books','book','chapter','community','diary','profile','submissions','admin','safety','privacy','terms','cookies','other','login','site-home','site-book','site-chapter','site-coming'];
 const events=['view','heartbeat','exit','rating_saved','discussion_posted','reply_posted','search_empty','signup_started','signup_completed','signin_completed','action_error','click','scroll_depth','chapter_finished'];
@@ -23,6 +23,18 @@ async function handler(req:Request){const u=await user(req,true);
   // Search insight (needs the version-3 notice that mentions searches): only the cleaned words and the match count; never who searched.
   if(d.event==='search'){if(d.consent!==3&&d.consent!==4)return json(req,{recorded:false});const query=normalizeSearch(d.query);if(!uuid(d.id)||!uuid(d.visitor)||!Number.isInteger(d.results)||d.results<0||d.results>100000)throw new ApiError(400,'Invalid search.');if(!query)return json(req,{recorded:false});await limit(u?.id||d.visitor);// Version 4 notice: linked to the browser ID / account. Older version-3 consents stay unlinked.
   const linked=d.consent===4;const {error}=await db.from('search_queries').insert({id:d.id,query,results:d.results,...(linked?{visitor:d.visitor,reader:u?.id||null}:{})});if(error&&error.code!=='23505')throw error;return json(req,{recorded:true})}
+  // Cookie-free count for everyone: no visitor ID, session or IP is stored. A daily-salted hash of the
+  // network address is used only as a short-lived rate-limit key.
+  if(d.event==='count'){
+   const site=d.site==='home'?'home':'ratings',kind=['view','click','rating_saved','signup_completed','search'].includes(d.kind)?d.kind:null,view=typeof d.view==='string'&&/^[a-z0-9-]{1,40}$/.test(d.view)?d.view:null;
+   if(!kind||!view)return json(req,{recorded:false});
+   const ip=(req.headers.get('x-forwarded-for')||'').split(',')[0].trim();const day=new Date().toISOString().slice(0,10);
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip+'|'+day+'|'+SERVICE.slice(-12))))).slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
+   const {data:rl,error:re}=await db.rpc('consume_rate_limit',{p_key:'count:'+hash,p_limit:400,p_seconds:3600});if(re)throw re;const row=Array.isArray(rl)?rl[0]:rl;if(!row?.allowed)return json(req,{recorded:false});
+   const code=typeof d.code==='string'&&/^[a-z0-9_:-]{1,50}$/i.test(d.code)?d.code:null,chapter=Number.isInteger(d.chapter)&&d.chapter>0&&d.chapter<=500?d.chapter:null;
+   const source=['direct','internal','instagram','threads','facebook','tiktok','youtube','google','bing','duckduckgo','external'].includes(d.source)?d.source:'external',device=d.device==='desktop'?'desktop':'mobile';
+   const {error}=await db.from('page_counts').insert({site,event:kind,view,code,chapter,source,device});if(error)throw error;return json(req,{recorded:true});
+  }
   if(d.consent!==2)return json(req,{recorded:false});
   if(!uuid(d.id)||!uuid(d.visitor)||!uuid(d.session)||!views.includes(d.view)||!events.includes(d.event)||!['mobile','desktop'].includes(d.device))throw new ApiError(400,'Invalid event.');
   if(!Number.isInteger(d.durationMs)||d.durationMs<0||d.durationMs>120000||d.chapter!==undefined&&(!Number.isInteger(d.chapter)||d.chapter<1||d.chapter>500)||d.book!==undefined&&!uuid(d.book))throw new ApiError(400,'Invalid event context.');
@@ -47,6 +59,7 @@ async function handler(req:Request){const u=await user(req,true);
  for(let page=1;page<=50;page++){const {data,error}=await admin.auth.admin.listUsers({page,perPage:1000});if(error)throw error;for(const au of data.users){const reader=readerOf.get(au.id);if(reader)users.push({reader,created:au.created_at,anonymous:!!(au as any).is_anonymous})}if(data.users.length<1000)break}
 pulse=sitePulse({ratings:pr,users,owners:[...adminAuth].map(a=>readerOf.get(a)).filter(Boolean) as string[],titles:Object.fromEntries((titles||[]).map((b:any)=>[b.id,b.title])),invites:invites||0});}catch(e:any){console.error(e);pulseError=String(e?.message||e)}
 
- const normalized=rows.reverse().map(r=>({...r,duration_ms:undefined,durationMs:r.duration_ms}));return json(req,{platform:{books:books||0,readers:readers||0,ratings:ratings||0,discussions:discussions||0},...summarizeVisits(normalized,Date.now(),Object.fromEntries((titles||[]).map((b:any)=>[b.id,b.title]))),capped,windowDays:90,searches:summarizeSearches(searchRows||[]),homeSite:homeSite(normalized),searchLog:(searchRows||[]).slice(-300).reverse().map((r:any)=>({at:r.created,query:r.query,results:r.results,who:r.reader?'Account '+String(r.reader).slice(0,8):r.visitor?'Browser '+String(r.visitor).slice(0,8):'Not linked'})),pulse,pulseError});
+ const {data:countRows,error:ce}=await db.from('page_counts').select('created,site,event,view,code,chapter,source,device').gte('created',new Date(Date.now()-30*86400000).toISOString()).limit(50000);if(ce)throw ce;
+ const normalized=rows.reverse().map(r=>({...r,duration_ms:undefined,durationMs:r.duration_ms}));return json(req,{platform:{books:books||0,readers:readers||0,ratings:ratings||0,discussions:discussions||0},...summarizeVisits(normalized,Date.now(),Object.fromEntries((titles||[]).map((b:any)=>[b.id,b.title]))),capped,windowDays:90,searches:summarizeSearches(searchRows||[]),homeSite:homeSite(normalized),counts:countsSummary(countRows||[]),searchLog:(searchRows||[]).slice(-300).reverse().map((r:any)=>({at:r.created,query:r.query,results:r.results,who:r.reader?'Account '+String(r.reader).slice(0,8):r.visitor?'Browser '+String(r.visitor).slice(0,8):'Not linked'})),pulse,pulseError});
 }
 Deno.serve(async req=>{if(req.method==='OPTIONS')return new Response('ok',{headers:cors(req)});try{return await handler(req)}catch(e){console.error(e);return json(req,{error:e instanceof ApiError?e.message:'Analytics unavailable.'},e instanceof ApiError?e.status:503)}});

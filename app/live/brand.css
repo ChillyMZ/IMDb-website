@@ -819,3 +819,7 @@ html body .consent-banner .consent-noads{display:inline-block;margin:6px 0 2px;f
 .platform.live-reader .owner-tabs{display:inline-flex;gap:2px;padding:3px;margin:6px 0 14px;border:1px solid #cfc6b6;border-radius:999px;background:#fffdf8}
 .platform.live-reader .owner-tabs button{border:0!important;border-radius:999px!important;padding:8px 18px!important;min-height:0!important;background:none!important;color:#6e675d!important;font-weight:700;font-size:14px;cursor:pointer}
 .platform.live-reader .owner-tabs button.on{background:#2f6f78!important;color:#fff!important}
+.everyone{margin:8px 0 28px}
+.everyone h3 small{font-weight:400;opacity:.7;font-size:.85rem}
+.ev-days{display:flex;align-items:flex-end;gap:2px;height:70px;margin:6px 0 16px;border-bottom:1px solid rgba(31,27,22,.25)}
+.ev-days i{flex:1;background:#0089a0;border-radius:3px 3px 0 0;min-width:0}

@@ -9,12 +9,14 @@ test('return visits connect signed-in devices and distinguish guests; immature c
  assert.equal(summarizeVisits([e('a','b',new Date().toISOString(),'books')]).retention[0].eligible,0);
 });
 test('analytics requires renewed consent, respects privacy signals and clears identifiers on withdrawal',()=>{
- const values=new Map(),listeners={},sent=[];
+ const values=new Map(),listeners={},sent=[],counts=[];
  const storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
  const document={cookie:'chillymz_metrics=allow',visibilityState:'visible',referrer:'',addEventListener:()=>{}};
  const navigator={doNotTrack:'0',globalPrivacyControl:false};
- const api=load('app/analytics-client.ts',{document,navigator,localStorage:storage,sessionStorage:storage,crypto:require('node:crypto').webcrypto,performance:{now:()=>100,getEntriesByType:()=>[]},location:{pathname:'/',hostname:'chillymz.github.io'},matchMedia:()=>({matches:true}),window:{addEventListener:(n,fn)=>listeners[n]=fn},setInterval:()=>0,fetch:(_u,o)=>{sent.push(JSON.parse(o.body));return Promise.resolve()}});
+ const api=load('app/analytics-client.ts',{document,navigator,localStorage:storage,sessionStorage:storage,crypto:require('node:crypto').webcrypto,performance:{now:()=>100,getEntriesByType:()=>[]},location:{pathname:'/',hostname:'chillymz.github.io'},matchMedia:()=>({matches:true}),window:{addEventListener:(n,fn)=>listeners[n]=fn},setInterval:()=>0,fetch:(_u,o)=>{const d=JSON.parse(o.body);(d.event==='count'?counts:sent).push(d);return Promise.resolve()}});
  api.trackView('books');assert.equal(sent.length,0);assert.equal(values.size,0);
+ // Cookie-free counts go out without consent but never carry an ID.
+ assert.equal(counts.length,1);assert.equal(counts[0].view,'books');assert.equal(counts[0].visitor,undefined);assert.equal(counts[0].session,undefined);
  document.cookie+='; chillymz_metrics_version=2';api.trackView('book',{book:'00000000-0000-4000-8000-000000000001'});assert.equal(sent.length,1);assert.equal(values.size,2);assert.ok(sent[0].visitor);assert.equal(sent[0].consent,2);
  navigator.globalPrivacyControl=true;api.trackEvent('view');assert.equal(sent.length,1);
  navigator.globalPrivacyControl=false;api.installAnalytics();document.cookie='chillymz_metrics=deny; chillymz_metrics_version=2';listeners['chillymz-consent']();assert.equal(values.size,0);
