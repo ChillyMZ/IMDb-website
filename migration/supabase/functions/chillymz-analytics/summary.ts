@@ -59,3 +59,15 @@ export function homeSite(events:any[]){
  return {visits:siteSessions.length,toRatings:count(l=>l.some(e=>RATING_VIEWS.includes(e.view))),pages,clicks:[...clicks].map(([code,visits])=>({code,visits})).sort((a,b)=>b.visits-a.visits),scroll,chapters,
   leftFrom:[...lastSite].map(([view,visits])=>({view,visits})).sort((a,b)=>b.visits-a.visits)};
 }
+
+// Cookie-free totals (everyone, last 30 days): page views, clicks, key actions, sources and devices per site.
+export function countsSummary(rows:{created:string;site:string;event:string;view:string;code:string|null;chapter:number|null;source:string;device:string}[],now=Date.now()){
+ const tally=(list:any[],key:(r:any)=>string|null)=>{const m=new Map<string,number>();for(const r of list){const k=key(r);if(k)m.set(k,(m.get(k)||0)+1)}return [...m].map(([name,count])=>({name,count})).sort((a,b)=>b.count-a.count)};
+ const days=Array.from({length:30},(_,i)=>new Date(now-(29-i)*86400000).toISOString().slice(0,10));
+ const out:any={};
+ for(const site of ['home','ratings']){const list=rows.filter(r=>r.site===site),views=list.filter(r=>r.event==='view');
+  out[site]={views:views.length,pages:tally(views,r=>r.view),clicks:tally(list.filter(r=>r.event==='click'),r=>r.code),actions:tally(list.filter(r=>!['view','click'].includes(r.event)),r=>r.event),
+   sources:tally(views,r=>r.source),devices:tally(views,r=>r.device),chapters:tally(views.filter(r=>r.chapter),r=>String(r.chapter)).sort((a,b)=>Number(a.name)-Number(b.name)),
+   byDay:days.map(day=>({day,views:views.filter(r=>r.created.slice(0,10)===day).length}))}}
+ return out;
+}
