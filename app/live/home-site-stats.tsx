@@ -9,7 +9,7 @@ const pct=(n:number,d:number)=>d?Math.round(n/d*100)+'%':'—';
 export default function HomeSiteStats({data}:{data:Home}){
  const max=Math.max(1,...data.clicks.map(c=>c.visits));
  return <section className="home-site"><h3>Home site <small>(chillymz.github.io/ChillyMZ · last 90 days)</small></h3>
-  <p className="p-muted">Only visitors who tapped Yes on the cookie banner. A visit that goes from the home site to the ratings site counts as one visit, so you can follow it in the return-visit log below.</p>
+  <p className="p-muted">Only visitors who tapped Yes on the cookie banner. A visit that goes from the home site to the ratings site counts as one visit, so you can follow it in the return-visit log on the Ratings site tab.</p>
   <div className="pulse-tiles">
    <div className="pulse-tile"><strong>{data.visits}</strong><span>visits</span></div>
    <div className="pulse-tile"><strong>{pct(data.toRatings,data.visits)}</strong><span>went on to the ratings site</span><small>{data.toRatings} of {data.visits}</small></div>
