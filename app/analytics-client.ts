@@ -2,7 +2,7 @@ export type MetricView='books'|'book'|'chapter'|'community'|'diary'|'profile'|'s
 type Context={book?:string;chapter?:number};
 const VISITOR='chillymz.analytics.visitor',SESSION='chillymz.analytics.session';
 let current:MetricView='other',context:Context={},started=0,installed=false,lastView='',lastAt=0,lastCounted='';
-export function analyticsAllowed(){return typeof document!=='undefined'&&document.cookie.split('; ').includes('chillymz_metrics=allow')&&['chillymz_metrics_version=2','chillymz_metrics_version=3','chillymz_metrics_version=4'].some(v=>document.cookie.split('; ').includes(v))&&navigator.doNotTrack!=='1'&&!(navigator as any).globalPrivacyControl}
+export function analyticsAllowed(){return typeof document!=='undefined'&&document.cookie.split('; ').includes('chillymz_metrics=allow')&&['chillymz_metrics_version=2','chillymz_metrics_version=3','chillymz_metrics_version=4','chillymz_metrics_version=5'].some(v=>document.cookie.split('; ').includes(v))&&navigator.doNotTrack!=='1'&&!(navigator as any).globalPrivacyControl}
 function identity(){const now=Date.now();let v:any,s:any;try{v=JSON.parse(localStorage.getItem(VISITOR)||'null');s=JSON.parse(sessionStorage.getItem(SESSION)||'null')}catch{}if(!v||v.expires<now){v={id:crypto.randomUUID(),expires:now+90*86400000};localStorage.setItem(VISITOR,JSON.stringify(v))}if(!s||s.last<now-30*60000){s={id:crypto.randomUUID(),last:now}}s.last=now;sessionStorage.setItem(SESSION,JSON.stringify(s));return {visitor:v.id,session:s.id}}
 function visibleMs(){const now=performance.now(),ms=started?Math.round(now-started):0;started=document.visibilityState==='visible'?now:0;return Math.max(0,Math.min(120000,ms))}
 // Where a visit came from when the referrer is hidden (Instagram, TikTok and Threads in-app browsers hide it):
@@ -24,7 +24,8 @@ export function installAnalytics(){if(installed||typeof window==='undefined')ret
 // only with analytics consent (notice version 4). Stored with the cleaned words, match count, time and
 // the same random browser ID (or signed-in account) used for visit analytics.
 // Searches need the version-3 notice (which mentions them); earlier "allow" choices cover the other analytics only.
-export function searchAllowed(){return analyticsAllowed()&&document.cookie.split('; ').includes('chillymz_metrics_version=4')}
+// Version 4 and 5 notices both describe linked searches (5 only re-asked everyone).
+export function searchAllowed(){return analyticsAllowed()&&['chillymz_metrics_version=4','chillymz_metrics_version=5'].some(v=>document.cookie.split('; ').includes(v))}
 let searchTimer:ReturnType<typeof setTimeout>|undefined;
 export function trackSearch(query:string,results:number){
  if(searchTimer)clearTimeout(searchTimer);
