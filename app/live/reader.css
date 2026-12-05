@@ -42,3 +42,4 @@
 .book-source summary{cursor:pointer}
 .book-source a,.bulk-row a{color:#6552bd;text-decoration:underline;font-size:14px}
 @media(max-width:700px){.bulk-row{flex-direction:column;gap:10px}.book-type-card{padding:14px;gap:10px}.catalogue-pagination ul{gap:8px}.bulk-import h1{font-size:24px}.rating-board .book-type-card{padding:10px;justify-content:center}.rating-board .book-type-card strong{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.rating-board .book-type-card small,.rating-board .book-type-card span{display:none}}
+.catalogue-more{display:flex;flex-direction:column;align-items:center;gap:12px;margin:28px 0 8px;font-size:14px;color:var(--muted,#8a99a8)}.catalogue-more button{font-weight:700}.catalogue-more>div{height:1px;width:100%}
