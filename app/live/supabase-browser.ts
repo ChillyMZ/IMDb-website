@@ -46,7 +46,12 @@ export function installApiProxy(){
    const session=await refreshSession();
    const headers=new Headers(input instanceof Request?input.headers:undefined);new Headers(init?.headers).forEach((v,k)=>headers.set(k,v));
    headers.set('apikey',PUBLISHABLE_KEY);if(session?.access_token)headers.set('Authorization','Bearer '+session.access_token);
-   const response=await originalFetch!(target.href,{...(input instanceof Request?{method:input.method,body:input.body,credentials:'omit'}:{}),...init,headers});
+   const opts:RequestInit={...(input instanceof Request?{method:input.method,body:input.body,credentials:'omit'}:{}),...init,headers};
+   let response=await originalFetch!(target.href,opts);
+   // Supabase now and then refuses a request for a split second ("JWT issued at future": its database clock runs a hair
+   // behind the key it was handed) and the function answers 503. The same read succeeds a moment later, so reads try again.
+   const method=String(opts.method||'GET').toUpperCase();
+   for(const wait of [400,1200]){if(response.status!==503||(method!=='GET'&&method!=='HEAD'))break;await new Promise(r=>setTimeout(r,wait));response=await originalFetch!(target.href,opts);}
    if(endpoint!=='analytics'){let action:any;try{if(typeof init?.body==='string')action=JSON.parse(init.body)}catch{}if(!response.ok)trackEvent('action_error',{code:endpoint.replace(/[^a-z0-9_-]/gi,'')+':'+response.status});else if(action?.action==='rate'&&endpoint==='core')trackEvent('rating_saved',{book:action.book,chapter:action.chapter});else if(endpoint==='community'&&action?.action==='post')trackEvent('discussion_posted');else if(endpoint==='community'&&action?.action==='comment')trackEvent('reply_posted');}
    return response;
   }
