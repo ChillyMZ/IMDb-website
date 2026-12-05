@@ -20,7 +20,7 @@ import {optimizeCover} from './optimize-cover';
 import Community,{OpenReader} from './community';
 import ChapterReviews from './chapter-reviews';
 import Safety from './safety';
-import Catalogue from './catalogue';
+import Catalogue,{listScroll} from './catalogue';
 import BookArt from './book-art';
 import BookEditor from './book-editor';
 import {readingLink,nextUnrated} from './reading-links';
@@ -69,7 +69,8 @@ export default function Live(){
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),3500);return()=>clearTimeout(timer)},[notice]);
  // Reset the catalogue's retained scroll after the book view is committed.
  // Chapter changes and rating refreshes keep the reader's current position.
- useLayoutEffect(()=>{if(selected&&tab==='books')window.scrollTo({top:0,left:0,behavior:'instant'})},[selected,tab]);
+ const lastSelected=useRef('');
+ useLayoutEffect(()=>{const back=!!lastSelected.current&&!selected;lastSelected.current=selected;if(selected&&tab==='books')window.scrollTo({top:0,left:0,behavior:'instant'});else if(back&&tab==='books'&&listScroll.y){window.scrollTo({top:listScroll.y,left:0,behavior:'instant'})}if(!selected)listScroll.y=back&&tab==='books'?0:listScroll.y},[selected,tab]);
  const navigate=(next:string)=>{if(!data?.user.id&&!['books','community','reader'].includes(next)){signIn();return}setTab(next);setChapter(0);setSelected('');setError('');setNotice('')};
  const openReader=(id:string)=>{setReaderId(id);navigate(data?.user.id===id?'profile':'reader')};
  const beginSubmit=()=>{if(!member){signIn();return}setSubmissionId(crypto.randomUUID());setError('');setSubmit(true)};
