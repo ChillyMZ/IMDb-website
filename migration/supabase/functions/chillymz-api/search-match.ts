@@ -26,3 +26,29 @@ export function searchRank(query:string,title:string,author:string):number|null{
   if(!Number.isFinite(best))return null;total+=best;
  }return 2+total/tokens.length;
 }
+
+// Series names readers search for that aren't in the book title ("percy jackson", "red rising"...).
+// Keyed by lower-case title; matched like an extra author line.
+const SERIES:Record<string,string>={};
+const add=(series:string,titles:string[])=>{for(const t of titles)SERIES[t.toLowerCase()]=(SERIES[t.toLowerCase()]?SERIES[t.toLowerCase()]+' ':'')+series};
+add('Percy Jackson and the Olympians',['The Lightning Thief','The Sea of Monsters',"The Titan's Curse",'The Battle of the Labyrinth','The Last Olympian']);
+add('Red Rising saga',['Red Rising','Golden Son','Morning Star','Iron Gold','Dark Age','Light Bringer']);
+add('Dungeon Crawler Carl',["Carl's Doomsday Scenario","The Dungeon Anarchist's Cookbook",'The Gate of the Feral Gods','The Butcher\'s Masquerade']);
+add('Stormlight Archive',['The Way of Kings','Words of Radiance','Oathbringer','Rhythm of War','Wind and Truth']);
+add('Mistborn',['The Well of Ascension','The Hero of Ages']);
+add('Cosmere Brandon Sanderson',['Elantris','Warbreaker']);
+add('A Song of Ice and Fire Game of Thrones',['A Clash of Kings','A Storm of Swords','A Feast for Crows','A Dance with Dragons']);
+add('The Hunger Games',['Catching Fire','Mockingjay','The Ballad of Songbirds and Snakes','Sunrise on the Reaping']);
+add('ACOTAR',['A Court of Thorns and Roses','A Court of Mist and Fury','A Court of Wings and Ruin','A Court of Frost and Starlight']);
+add('The Empyrean',['Fourth Wing','Iron Flame','Onyx Storm']);
+add('The Wheel of Time',['The Eye of the World','The Shadow Rising','The Fires of Heaven','A Crown of Swords']);
+add('Lord of the Rings LOTR',['The Fellowship of the Ring','The Two Towers','The Return of the King','The Hobbit']);
+add('Chronicles of Narnia',["The Magician's Nephew",'The Lion, the Witch and the Wardrobe','The Horse and His Boy','Prince Caspian','The Voyage of the Dawn Treader','The Silver Chair','The Last Battle']);
+add('Earthsea',['A Wizard of Earthsea','The Tombs of Atuan']);
+add('Six of Crows Grishaverse',['Crooked Kingdom']);
+add('Grishaverse Shadow and Bone',['Six of Crows','Crooked Kingdom']);
+add('Kingkiller Chronicle',['The Name of the Wind']);
+add('The Folk of the Air',['The Cruel Prince']);
+add('Hierarchy',['The Will of the Many','The Strength of the Few']);
+add('Alice in Wonderland',["Through the Looking-Glass","Alice's Adventures in Wonderland"]);
+export function seriesOf(title:string){return SERIES[title.normalize('NFKC').toLowerCase().trim()]||''}
