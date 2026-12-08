@@ -875,3 +875,24 @@ html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.
 .platform.live-reader .bi-axis{display:flex;justify-content:space-between;font-size:12px;color:#6e675d;margin-top:4px}
 .platform.live-reader .bi-note{font-size:13px;margin-top:8px}
 @media (max-width:520px){.platform.live-reader .bi-facts li{grid-template-columns:1fr;gap:2px}}
+
+/* Home: catalogue first, suggestions in a side column */
+.platform.live-reader .home-split{display:block}
+.platform.live-reader .home-side{margin-top:40px}
+@media (min-width:1000px){
+.platform.live-reader .home-split{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.platform.live-reader .home-side{margin-top:0;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding:0 4px 20px 24px;border-left:1px solid var(--line,#e4ddd0)}
+.platform.live-reader .home-side .hh-head,.platform.live-reader .home-side .recs-head{border:0;padding:0;margin:0 0 10px}
+.platform.live-reader .home-side .hh-head h2,.platform.live-reader .home-side .recs-head h2{font-size:19px!important}
+.platform.live-reader .home-side .hh-head span,.platform.live-reader .home-side .recs-head p{display:block;font-size:12px;margin:2px 0 0}
+.platform.live-reader .home-side .reel-strip{margin:0 0 28px}
+.platform.live-reader .home-side .reel-strip ul{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;gap:8px}
+.platform.live-reader .home-side .reel-strip button{grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;padding:6px;align-items:center}
+.platform.live-reader .home-side .reel-strip img{grid-row:1/3;width:44px}
+.platform.live-reader .home-side .recs{margin:0}
+.platform.live-reader .home-side .recs-row{flex-direction:column;overflow:visible;gap:12px;padding:0}
+.platform.live-reader .home-side .recs .rec{flex:none;display:grid;grid-template-columns:52px 1fr;column-gap:10px;row-gap:1px;align-items:start}
+.platform.live-reader .home-side .recs .rec-art{grid-row:1/4;width:52px}
+.platform.live-reader .home-side .recs .rec b{margin-top:0;font-size:13.5px}
+.platform.live-reader .home-side .recs .rec-why{font-size:11.5px;padding:3px 6px}
+}
