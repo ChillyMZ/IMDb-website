@@ -1,0 +1,38 @@
+"use client";
+import {useEffect,useRef,useState} from 'react';
+import {Search} from 'lucide-react';
+import {apiResponse} from './api-response';
+import BookArt from './book-art';
+import {scoreBand} from './score-bands';
+import type {CatalogueBook} from './catalogue';
+type Card=CatalogueBook&{average:number|null;votes:number;rated:number;week:number;grid?:(number|null)[]};
+type Reader={id:string;name:string;chapters:number;books:number;level:number};
+type Home={popular:Card[];charts:Card[];readers:Reader[]};
+// Home page in rows: a search hero, books rated most this week, chapter-grid previews and the week's top readers.
+export function HomeHero({onOpen}:{onOpen:(b:CatalogueBook)=>void}){
+ const [q,setQ]=useState(''),[hits,setHits]=useState<CatalogueBook[]>([]),box=useRef<HTMLDivElement>(null);
+ useEffect(()=>{if(q.trim().length<2){setHits([]);return}const a=new AbortController(),t=setTimeout(async()=>{try{const r=await fetch('/api/catalogue?'+new URLSearchParams({q,sort:'Popular',page:'1'}),{signal:a.signal}),d=await apiResponse<{books:CatalogueBook[]}>(r);if(r.ok)setHits(d.books.slice(0,6))}catch{}},200);return()=>{clearTimeout(t);a.abort()}},[q]);
+ useEffect(()=>{const off=(e:MouseEvent)=>{if(box.current&&!box.current.contains(e.target as Node))setHits([])};document.addEventListener('click',off);return()=>document.removeEventListener('click',off)},[]);
+ const tryBook=async(title:string)=>{try{const r=await fetch('/api/catalogue?'+new URLSearchParams({q:title,sort:'Popular',page:'1'})),d=await apiResponse<{books:CatalogueBook[]}>(r);if(d.books?.[0])onOpen(d.books[0])}catch{}};
+ return <section className="hx-hero"><h1>Explore books through <em>chapter ratings</em></h1><p>See where a story peaks, where it drags, and which chapters readers can’t stop talking about. Rate as you read.</p>
+  <div className="hx-search" ref={box}><Search size={18} aria-hidden="true"/><input type="search" placeholder="Search for a book or author…" aria-label="Search for a book or author" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&hits[0])onOpen(hits[0])}}/>
+   {hits.length>0&&<ul className="hx-hits" role="listbox">{hits.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><span className="hx-hit-art"><BookArt book={b}/></span><span><b>{b.title}</b><small>{b.author} · {b.chapter_count} chapters</small></span></button></li>)}</ul>}</div>
+  <p className="hx-try">You can try: {['Golden Son','Pet Sematary','A Game of Thrones'].map((t,i)=><span key={t}>{i>0&&', '}<button type="button" onClick={()=>tryBook(t)}>{t}</button></span>)}</p></section>;
+}
+export function MiniGrid({grid}:{grid:(number|null)[]}){
+ const cols=Math.min(10,Math.max(5,Math.ceil(Math.sqrt(grid.length*1.6))));
+ return <div className="hx-grid" style={{gridTemplateColumns:`repeat(${cols},1fr)`}} aria-hidden="true">{grid.slice(0,100).map((v,i)=><i key={i} style={v===null?undefined:{background:scoreBand(v)?.color}}/>)}</div>;
+}
+export default function HomeRows({onOpen,onOpenReader}:{onOpen:(b:CatalogueBook)=>void;onOpenReader?:(id:string)=>void}){
+ const [d,setD]=useState<Home|null>(null);
+ useEffect(()=>{let off=false;(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);if(r.ok&&!off)setD(j)}catch{}})();return()=>{off=true}},[]);
+ if(!d)return <div className="hx-rows-loading" aria-hidden="true"/>;
+ return <div className="hx-rows">
+  {d.popular.length>0&&<section className="hx-row" aria-labelledby="hx-pop"><div className="hx-head"><h2 id="hx-pop">Popular this week</h2><p>What readers are rating right now</p></div>
+   <ol className="hx-scroll hx-ranked">{d.popular.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpen(b)} aria-label={`${i+1}. ${b.title}`}><span className="hx-rank" aria-hidden="true">{i+1}</span><span className="hx-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.average!==null?`★ ${b.average.toFixed(1)} · `:''}{b.week?`${b.week} this week`:`${b.chapter_count} chapters`}</small></button></li>)}</ol></section>}
+  {d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
+   <ul className="hx-scroll hx-charts">{d.charts.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><b className="hx-chart-title">{b.title}</b><span className="hx-chart"><span className="hx-chart-art"><BookArt book={b}/></span><MiniGrid grid={b.grid||[]}/></span><small>{b.chapter_count} chapters · <span className="hx-star">★</span> {b.average?.toFixed(1)} · {b.votes} ratings</small></button></li>)}</ul></section>}
+  {d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers this week</h2><p>Most chapters rated in the last 7 days</p></div>
+   <ol className="hx-scroll hx-readers">{d.readers.map((r,i)=><li key={r.id}><button type="button" onClick={()=>onOpenReader?.(r.id)}><span className="hx-avatar">{r.name.charAt(0).toUpperCase()}<i>{i+1}</i></span><b>{r.name}</b><small>{r.chapters} chapters</small><small>{r.books} {r.books===1?"book":"books"} · Level {r.level}</small></button></li>)}</ol></section>}
+ </div>;
+}
