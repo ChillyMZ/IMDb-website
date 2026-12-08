@@ -844,3 +844,9 @@ html body .cmz-consent input[role=switch]:checked{background:#4166d5}
 html body .cmz-consent input[role=switch]:checked::after{transform:translateX(20px)}
 html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.cc-primary{margin-top:20px}
 @media (max-width:640px){html body .cookie-banner.cmz-consent{bottom:calc(76px + env(safe-area-inset-bottom))!important}}
+/* Spoiler-safe mode */
+.platform.live-reader .live-mode.spoiler-safe span{display:inline-flex;align-items:center;gap:5px}
+.platform.live-reader .rating-cell.locked{background:repeating-linear-gradient(135deg,#ece6db 0 6px,#e4ddd0 6px 12px)!important;color:#8a8176!important;border:1px dashed #cfc6b6!important}
+.platform.live-reader .rating-cell.locked span{display:inline-flex;align-items:center;justify-content:center;opacity:.75}
+.platform.live-reader .board-body>.live-mode.spoiler-safe{margin-right:14px}
+.platform.live-reader .board-body>.live-mode{display:inline-flex!important;flex-direction:column;vertical-align:top;margin-bottom:10px}
