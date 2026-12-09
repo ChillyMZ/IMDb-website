@@ -67,7 +67,18 @@ export function BracketPage({id,member,onSignIn,onBack,onOpenBook}:{id:string;me
 function topPicks(b:Full){return (b.counts||[]).map(c=>{const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return top?Number(top[0]):null})}
 
 export function InnerCircle({member,signedIn,onJoin}:{member:Member;signedIn:boolean;onJoin:()=>void}){
- const perks=['Founding member number, for the first 100','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
+ const perks=['Founding member number, for the first 100','2x XP on every chapter during early access','Every profile frame unlocked','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
  if(member)return <section className="ic-card ic-in" aria-label="Inner Circle membership"><span className="ic-mark" aria-hidden="true">✦</span><div><p className="ic-kicker">ChillyMZ Inner Circle</p><h2>{member.founding?'Founding member':'Member'} <span>#{member.number}</span></h2><p>Member since {new Date(member.since).toLocaleDateString(undefined,{month:'long',year:'numeric'})}.{member.founding&&member.spotsLeft>0?` ${member.spotsLeft} founding spots left. Invite a reader you rate.`:''}</p></div></section>;
  return <section className="ic-card" aria-labelledby="ic-title"><span className="ic-mark" aria-hidden="true">✦</span><p className="ic-kicker">Free membership</p><h2 id="ic-title">The ChillyMZ Inner Circle</h2><p className="ic-lead">For readers who take chapters seriously. The first 100 members keep a founding number for good.</p><ul>{perks.map(p=><li key={p}>{p}</li>)}</ul><button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Join the Inner Circle'} →</button><p className="ic-fine">Free. No ads, ever.</p></section>;
+}
+
+// Gold crown in the header: the pre-launch pitch. Every perk listed here is live for members.
+export function EarlyAccess({open,onClose,member,signedIn,onJoin}:{open:boolean;onClose:()=>void;member:Member;signedIn:boolean;onJoin:()=>void}){
+ const perks:[string,string][]=[['2x XP','on every chapter you rate until launch. The bonus stays on your account after.'],['Custom profile','your name, bio and every profile frame unlocked from day one.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature, free','bracket fights, chapter charts, streaks and everything we add next.']];
+ return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogContent className="p-dialog ea-dialog">
+  <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p><DialogTitle>{member?'You’re in early':'You’re here before launch'}</DialogTitle>
+  <DialogDescription>{member?`${member.founding?'Founding member':'Member'} #${member.number}. All early-access perks are on for your account.`:'ChillyMZ hasn’t officially launched. Readers who join now get every feature free, plus perks that end at launch.'}</DialogDescription>
+  <ul className="ea-perks">{perks.map(([t,d])=><li key={t}><b>{t}</b> <span>{d}</span></li>)}</ul>
+  {member?<button className="ic-join" onClick={onClose}>Back to reading</button>:<button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Claim early access, free'} →</button>}
+  <p className="ic-fine">Free. No ads, ever.</p></DialogContent></Dialog>;
 }
