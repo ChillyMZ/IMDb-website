@@ -1,0 +1,21 @@
+-- Inner Circle membership number and bracket fights.
+alter table chillymz.profiles add column if not exists member_since timestamptz;
+update chillymz.profiles p set member_since=least(u.created_at,l.linked_at) from chillymz.auth_links l join auth.users u on u.id=l.auth_user where l.reader_id=p.id and not p.anonymous and p.member_since is null;
+create table if not exists chillymz.brackets(
+ id text primary key,
+ book text not null references chillymz.books(id) on delete cascade,
+ title text not null,
+ size int not null check (size in (8,16)),
+ chapters int[] not null,
+ creator text not null,
+ created timestamptz not null default now(),
+ hidden boolean not null default false);
+create table if not exists chillymz.bracket_entries(
+ bracket text not null references chillymz.brackets(id) on delete cascade,
+ "user" text not null,
+ picks int[] not null,
+ updated timestamptz not null default now(),
+ primary key(bracket,"user"));
+alter table chillymz.brackets enable row level security;
+alter table chillymz.bracket_entries enable row level security;
+grant select,insert,update,delete on chillymz.brackets, chillymz.bracket_entries to service_role;
