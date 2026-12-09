@@ -6,7 +6,7 @@ import BookArt from './book-art';
 import {scoreBand} from './score-bands';
 import type {CatalogueBook} from './catalogue';
 type Card=CatalogueBook&{average:number|null;votes:number;rated:number;week:number;grid?:(number|null)[]};
-type Reader={id:string;name:string;chapters:number;books:number;level:number};
+type Reader={id:string;name:string;chapters:number;books:number;level:number;member?:number|null};
 type Home={popular:Card[];charts:Card[];readers:Reader[]};
 // Home page in rows: a search hero, books rated most this week, chapter-grid previews and the week's top readers.
 export function HomeHero({onOpen}:{onOpen:(b:CatalogueBook)=>void}){
@@ -33,6 +33,6 @@ export default function HomeRows({onOpen,onOpenReader}:{onOpen:(b:CatalogueBook)
   {d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
    <ul className="hx-scroll hx-charts">{d.charts.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><b className="hx-chart-title">{b.title}</b><span className="hx-chart"><span className="hx-chart-art"><BookArt book={b}/></span><MiniGrid grid={b.grid||[]}/></span><small>{b.chapter_count} chapters · <span className="hx-star">★</span> {b.average?.toFixed(1)} · {b.votes} ratings</small></button></li>)}</ul></section>}
   {d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers</h2><p>Most chapters rated on ChillyMZ</p></div>
-   <ol className="hx-scroll hx-readers">{d.readers.map((r,i)=><li key={r.id}><button type="button" onClick={()=>onOpenReader?.(r.id)}><span className="hx-avatar">{r.name.charAt(0).toUpperCase()}<i>{i+1}</i></span><b>{r.name}</b><small>{r.chapters} chapters</small><small>{r.books} {r.books===1?"book":"books"} · Level {r.level}</small></button></li>)}</ol></section>}
+   <ol className="hx-scroll hx-readers">{d.readers.map((r,i)=><li key={r.id}><button type="button" onClick={()=>onOpenReader?.(r.id)}><span className="hx-avatar">{r.name.charAt(0).toUpperCase()}<i>{i+1}</i></span><b>{r.name}</b>{r.member&&<span className="ic-mini" title={r.member<=100?'Founding member':'Inner Circle member'}>✦ #{r.member}</span>}<small>{r.chapters} chapters</small><small>{r.books} {r.books===1?"book":"books"} · Level {r.level}</small></button></li>)}</ol></section>}
  </div>;
 }

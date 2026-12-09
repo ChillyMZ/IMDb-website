@@ -1,0 +1,73 @@
+"use client";
+import {useEffect,useMemo,useState} from 'react';
+import {Trophy,Crown,Sparkles,ArrowLeft,Share2} from 'lucide-react';
+import {apiResponse} from './api-response';
+import BookArt from './book-art';
+import BookPicker from './book-picker';
+import {scoreBand} from './score-bands';
+import {NativeSelect} from '@/components/ui/native-select';
+import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+type BookLite={id:string;title:string;author:string;cover:string;chapter_count:number;status:string};
+type Summary={id:string;title:string;size:number;chapters:number[];creator:string;book:BookLite;entries:number;champion:number|null};
+type Full=Summary&{averages:Record<string,number>;counts:Record<string,number>[];mine:number[]|null};
+export type Member={number:number;since:string;founding:boolean;total:number;spotsLeft:number}|null;
+
+// Matches run round by round: indexes 0..n/2-1 are round one, then round two, and the last index is the final.
+function rounds(size:number){const out:number[][]=[];let start=0,count=size/2;while(count>=1){out.push(Array.from({length:count},(_,i)=>start+i));start+=count;count/=2}return out}
+function players(chapters:number[],picks:(number|null)[],match:number){const size=chapters.length;if(match<size/2)return [chapters[match*2],chapters[match*2+1]];let start=0,count=size/2,prev=0;while(match>=start+count){prev=start;start+=count;count/=2}const i=match-start;return [picks[prev+i*2]??null,picks[prev+i*2+1]??null]}
+const roundName=(r:number,total:number)=>r===total-1?'Final':r===total-2?'Semifinals':r===total-3?'Quarterfinals':'Round of '+2**(total-r);
+
+export function BracketRow({member,onOpen,onSignIn,refreshKey}:{member:boolean;onOpen:(id:string)=>void;onSignIn:()=>void;refreshKey?:number}){
+ const [list,setList]=useState<Summary[]|null>(null),[create,setCreate]=useState(false);
+ useEffect(()=>{let off=false;(async()=>{try{const r=await fetch('/api/brackets'),d=await apiResponse<{brackets:Summary[]}>(r);if(r.ok&&!off)setList(d.brackets)}catch{}})();return()=>{off=true}},[refreshKey]);
+ if(!list)return null;
+ return <section className="hx-row br-row" aria-labelledby="br-title"><div className="hx-head hx-head-action"><div><h2 id="br-title">Bracket fights</h2><p>Which chapter wins it all? Pick a winner in every match.</p></div><button type="button" className="br-start" onClick={()=>member?setCreate(true):onSignIn()}>Start a bracket</button></div>
+  <ul className="hx-scroll br-cards">{list.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b.id)}>
+   <span className="br-card-top"><span className="br-card-art"><BookArt book={b.book as any}/></span><span className="br-card-champ"><Trophy size={18} aria-hidden="true"/><small>Champion</small><b>{b.champion?`Chapter ${b.champion}`:'Not decided'}</b></span></span>
+   <b className="br-card-title">{b.title}</b><small>{b.size} chapters · {b.entries} filled out · by {b.creator}</small></button></li>)}</ul>
+  {create&&<CreateBracket onClose={()=>setCreate(false)} onCreated={id=>{setCreate(false);onOpen(id)}}/>}
+ </section>;
+}
+
+function CreateBracket({onClose,onCreated}:{onClose:()=>void;onCreated:(id:string)=>void}){
+ const [book,setBook]=useState(''),[size,setSize]=useState('8'),[title,setTitle]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const go=async()=>{setBusy(true);setError('');try{const r=await fetch('/api/brackets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',book,size:Number(size),title})}),d=await apiResponse<{id:string;error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not start the bracket.');onCreated(d.id)}catch(e){setError(e instanceof Error?e.message:'Could not start the bracket.')}finally{setBusy(false)}};
+ return <Dialog open onOpenChange={v=>!v&&!busy&&onClose()}><DialogContent className="p-dialog"><DialogTitle>Start a bracket fight</DialogTitle><DialogDescription>We seed the book’s top-rated chapters, so the best chapters meet late. Everyone then picks their winners.</DialogDescription>
+  <BookPicker value={book} onChange={setBook}/>
+  <label>Size<NativeSelect value={size} onChange={e=>setSize(e.target.value)}><option value="8">8 chapters</option><option value="16">16 chapters</option></NativeSelect></label>
+  <label>Title (optional)<input maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder="Best chapter of …"/></label>
+  {error&&<p role="alert">{error}</p>}<button className="p-primary" disabled={busy||!book} onClick={go}>{busy?'Starting…':'Start bracket'}</button></DialogContent></Dialog>;
+}
+
+export function BracketPage({id,member,onSignIn,onBack,onOpenBook}:{id:string;member:boolean;onSignIn:()=>void;onBack:()=>void;onOpenBook:(id:string)=>void}){
+ const [b,setB]=useState<Full|null>(null),[error,setError]=useState(''),[picks,setPicks]=useState<(number|null)[]>([]),[view,setView]=useState<'mine'|'community'>('mine'),[busy,setBusy]=useState(false),[saved,setSaved]=useState(false),[reload,setReload]=useState(0);
+ useEffect(()=>{let off=false;(async()=>{try{const r=await fetch('/api/brackets?id='+encodeURIComponent(id),{cache:'no-store'}),d=await apiResponse<{bracket:Full;error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not load the bracket.');if(off)return;setB(d.bracket);setPicks(d.bracket.mine||Array(d.bracket.size-1).fill(null));if(d.bracket.mine)setSaved(true);if(!member||d.bracket.mine)setView(d.bracket.mine?'mine':'community')}catch(e){if(!off)setError(e instanceof Error?e.message:'Could not load the bracket.')}})();return()=>{off=true}},[id,reload,member]);
+ const rs=useMemo(()=>b?rounds(b.size):[],[b?.size]);
+ if(error)return <div className="br-page"><button className="br-back" onClick={onBack}><ArrowLeft size={16}/> Back</button><p role="alert">{error}</p></div>;
+ if(!b)return <div className="br-page"><p role="status">Loading bracket…</p></div>;
+ const pick=(m:number,ch:number|null)=>{if(ch===null||!member)return;setSaved(false);setPicks(p=>{const next=[...p];const old=next[m];next[m]=ch;// a changed pick clears later picks that relied on the old winner
+  if(old!==null&&old!==ch)for(let k=m+1;k<next.length;k++)if(next[k]===old)next[k]=null;return next})};
+ const done=picks.every(p=>p!==null),filled=picks.filter(p=>p!==null).length;
+ const submit=async()=>{setBusy(true);try{const r=await fetch('/api/brackets',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'enter',id:b.id,picks})}),d=await apiResponse<{error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not save.');setSaved(true);setReload(n=>n+1)}catch(e){setError(e instanceof Error?e.message:'Could not save.')}finally{setBusy(false)}};
+ const share=async()=>{const url=location.origin+location.pathname+'?bracket='+b.id;try{if(navigator.share)await navigator.share({title:b.title,url});else{await navigator.clipboard.writeText(url)}}catch{}};
+ const community=view==='community',myChamp=picks[picks.length-1];
+ const cell=(m:number,ch:number|null,other:number|null)=>{if(ch===null)return <span className="br-slot empty">—</span>;const avg=b.averages[String(ch)],band=scoreBand(avg);const counts=b.counts[m]||{},total=Object.values(counts).reduce((t,n)=>t+n,0),pct=total?Math.round((counts[ch]||0)/total*100):null;const won=community?(total>0&&(counts[ch]||0)>=(other!==null?counts[other]||0:0)&&(counts[ch]||0)>0):picks[m]===ch;
+  return <button type="button" className={'br-slot'+(won?' won':'')} disabled={community||!member} onClick={()=>pick(m,ch)} aria-pressed={!community?picks[m]===ch:undefined}><span className="br-ch">Ch {ch}</span>{avg!==undefined&&<span className="br-avg" style={{background:band?.color,color:band?.text}}>{avg.toFixed(1)}</span>}{community&&pct!==null&&<span className="br-pct">{pct}%</span>}</button>};
+ return <div className="br-page">
+  <button className="br-back" onClick={onBack}><ArrowLeft size={16} aria-hidden="true"/> Back</button>
+  <div className="br-head"><button type="button" className="br-head-art" onClick={()=>onOpenBook(b.book.id)} aria-label={'Open '+b.book.title}><BookArt book={b.book as any}/></button><div><p className="br-kicker">Bracket fight · {b.book.title}</p><h1>{b.title}</h1><p className="p-muted">{b.size} chapters · {b.entries} filled out · by {b.creator}</p><div className="br-champ"><Crown size={18} aria-hidden="true"/>{community?<>Community champion: <b>{b.champion?`Chapter ${b.champion}`:'no picks yet'}</b></>:<>Your champion: <b>{myChamp?`Chapter ${myChamp}`:'pick your way to the final'}</b></>}</div></div></div>
+  <div className="br-tabs" role="tablist"><button role="tab" aria-selected={!community} onClick={()=>member?setView('mine'):onSignIn()}>Your bracket</button><button role="tab" aria-selected={community} onClick={()=>setView('community')}>Community picks</button><button type="button" className="br-share" onClick={share}><Share2 size={15} aria-hidden="true"/> Share</button></div>
+  {!member&&<div className="br-join"><Sparkles size={18} aria-hidden="true"/><p><b>Filling out brackets is for Inner Circle members.</b> It’s free. Join and pick your winners.</p><button className="p-primary" onClick={onSignIn}>Join free</button></div>}
+  <p className="br-hint">{community?'Share of members who picked each chapter in each match.':'Tap the chapter you think wins each match. Scores are the readers’ chapter averages.'}</p>
+  <div className="br-board" style={{gridTemplateColumns:`repeat(${rs.length},minmax(118px,1fr))`}}>{rs.map((ms,r)=><div className="br-round" key={r}><h3>{roundName(r,rs.length)}</h3><div className="br-matches">{ms.map(m=>{const [a,c]=players(b.chapters,community?topPicks(b):picks,m);return <div className="br-match" key={m}>{cell(m,a,c)}{cell(m,c,a)}</div>})}</div></div>)}</div>
+  {!community&&member&&<div className="br-submit"><span>{filled} of {b.size-1} picks</span><button className="p-primary" disabled={!done||busy||saved} onClick={submit}>{saved?'Saved':busy?'Saving…':b.mine?'Update my bracket':'Lock in my bracket'}</button></div>}
+ </div>;
+}
+// Community view: each later match shows the chapters most picked to win the matches that feed it.
+function topPicks(b:Full){return (b.counts||[]).map(c=>{const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return top?Number(top[0]):null})}
+
+export function InnerCircle({member,signedIn,onJoin}:{member:Member;signedIn:boolean;onJoin:()=>void}){
+ const perks=['Founding member number, for the first 100','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
+ if(member)return <section className="ic-card ic-in" aria-label="Inner Circle membership"><span className="ic-mark" aria-hidden="true">✦</span><div><p className="ic-kicker">ChillyMZ Inner Circle</p><h2>{member.founding?'Founding member':'Member'} <span>#{member.number}</span></h2><p>Member since {new Date(member.since).toLocaleDateString(undefined,{month:'long',year:'numeric'})}.{member.founding&&member.spotsLeft>0?` ${member.spotsLeft} founding spots left. Invite a reader you rate.`:''}</p></div></section>;
+ return <section className="ic-card" aria-labelledby="ic-title"><span className="ic-mark" aria-hidden="true">✦</span><p className="ic-kicker">Free membership</p><h2 id="ic-title">The ChillyMZ Inner Circle</h2><p className="ic-lead">For readers who take chapters seriously. The first 100 members keep a founding number for good.</p><ul>{perks.map(p=><li key={p}>{p}</li>)}</ul><button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Join the Inner Circle'} →</button><p className="ic-fine">Free. No ads, ever.</p></section>;
+}
