@@ -19,7 +19,8 @@ export const OWNER_BONUS_XP=30000;
 export function progressOf(d:ProgressSource|null|undefined):Progress|undefined{
  if(!d)return undefined;
 // Always worked out in the browser so badge, streak and owner XP are included; the API's own figure only knows ratings.
- const base:Progress={...readerProgress(d.mine,[],new Map(d.books.filter(b=>!b.status||b.status==='approved').map(b=>[b.id,b.chapter_count]))),partial:true};
+ const member=!!(d.user as any)?.id&&!(d.user as any)?.anonymous;
+ const base:Progress={...readerProgress(d.mine,[],new Map(d.books.filter(b=>!b.status||b.status==='approved').map(b=>[b.id,b.chapter_count])),undefined,member),partial:true};
  const badgeXp=(badgesOf(d)||[]).filter(b=>b.earned).reduce((a,b)=>a+(b.xp||0),0);
  const streakXp=streakBonusXp([...d.mine.filter(r=>d.books.some(b=>b.id===r.book&&(!b.status||b.status==='approved'))).map(r=>r.date),...(d.activity||[])]);
  const inv=d.invites,bonus=badgeXp+streakXp+(d.user?.admin?OWNER_BONUS_XP:0)+(inv?(inv.chapters||0)*INVITE.perChapterXp:0);
