@@ -1032,3 +1032,6 @@ html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.
 .p-dialog.ea-dialog .ic-kicker{color:#e7c46d!important}
 .p-dialog.ea-dialog .ic-join{background:#e7c46d!important;color:#141210!important;border:0!important;width:auto}
 .p-dialog.ea-dialog .ic-join:hover{background:#f0d488!important}
+/* Header stays one line on phones: level pill shows just the level */
+@media (max-width:480px){.platform.live-reader .p-level-pill .p-level-bar,.platform.live-reader .p-level-pill .p-level-xp{display:none}.platform.live-reader .p-level-pill{padding:6px 10px;min-width:0}}
+.platform.live-reader .p-header{max-width:100%;overflow:hidden}
