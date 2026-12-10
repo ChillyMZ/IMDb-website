@@ -1093,3 +1093,5 @@ html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.
 .platform.live-reader .frame-list li.exclusive b{color:#f7d774}
 .platform.live-reader .frame-list li.exclusive small{color:#e8c25a!important}
 .platform.live-reader .frame-list li.exclusive .frame-sample{margin:6px 0 10px}
+
+.p-dialog .ea-later{display:block;margin:10px auto 0;background:none!important;border:0!important;color:#d9c48a!important;font-size:14px;text-decoration:underline;cursor:pointer}
