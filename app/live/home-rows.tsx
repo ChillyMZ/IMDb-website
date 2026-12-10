@@ -24,16 +24,20 @@ export function MiniGrid({grid}:{grid:(number|null)[]}){
  const cols=Math.min(10,Math.max(5,Math.ceil(Math.sqrt(grid.length*1.6))));
  return <div className="hx-grid" style={{gridTemplateColumns:`repeat(${cols},1fr)`}} aria-hidden="true">{grid.slice(0,100).map((v,i)=><i key={i} style={v===null?undefined:{background:scoreBand(v)?.color}}/>)}</div>;
 }
-export default function HomeRows({onOpen,onOpenReader}:{onOpen:(b:CatalogueBook)=>void;onOpenReader?:(id:string)=>void}){
+// One request feeds both halves of the home page (top: Top rated + Top readers, rest: Chapter charts).
+let homeLoad:Promise<Home|null>|null=null;
+const loadHome=()=>homeLoad||(homeLoad=(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);return r.ok?j:null}catch{return null}finally{setTimeout(()=>{homeLoad=null},30000)}})());
+export default function HomeRows({onOpen,onOpenReader,part='top'}:{onOpen:(b:CatalogueBook)=>void;onOpenReader?:(id:string)=>void;part?:'top'|'rest'}){
  const [d,setD]=useState<Home|null>(null);
- useEffect(()=>{let off=false;(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);if(r.ok&&!off)setD(j)}catch{}})();return()=>{off=true}},[]);
- if(!d)return <div className="hx-rows-loading" aria-hidden="true"/>;
+ useEffect(()=>{let off=false;loadHome().then(j=>{if(j&&!off)setD(j)});return()=>{off=true}},[]);
+ if(!d)return part==='top'?<div className="hx-rows-loading" aria-hidden="true"/>:null;
+ const top=part==='top';
  return <div className="hx-rows">
-  {d.popular.length>0&&<section className="hx-row" aria-labelledby="hx-pop"><div className="hx-head"><h2 id="hx-pop">Top rated</h2><p>The best-rated books on ChillyMZ, by chapter average</p></div>
+  {top&&d.popular.length>0&&<section className="hx-row" aria-labelledby="hx-pop"><div className="hx-head"><h2 id="hx-pop">Top rated</h2><p>The best-rated books on ChillyMZ, by chapter average</p></div>
    <ol className="hx-scroll hx-ranked">{d.popular.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpen(b)} aria-label={`${i+1}. ${b.title}`}><span className="hx-rank" aria-hidden="true">{i+1}</span><span className="hx-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.average!==null?`★ ${b.average.toFixed(1)} · `:''}{b.votes} ratings</small></button></li>)}</ol></section>}
-  {d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
+  {!top&&d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
    <ul className="hx-scroll hx-charts">{d.charts.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><b className="hx-chart-title">{b.title}</b><span className="hx-chart"><span className="hx-chart-art"><BookArt book={b}/></span><MiniGrid grid={b.grid||[]}/></span><small>{b.chapter_count} chapters · <span className="hx-star">★</span> {b.average?.toFixed(1)} · {b.votes} ratings</small></button></li>)}</ul></section>}
-  {d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers</h2><p>Most chapters rated on ChillyMZ</p></div>
+  {top&&d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers</h2><p>Most chapters rated on ChillyMZ</p></div>
    <ol className="hx-scroll hx-readers">{d.readers.map((r,i)=><li key={r.id}><button type="button" onClick={()=>onOpenReader?.(r.id)}><span className="hx-avatar"><Avatar name={r.name} look={r.look||{level:r.level,streak:0}} size="lg"/><i>{i+1}</i></span><b>{r.name}</b>{r.member&&<span className="ic-mini" title={r.member<=100?'Founding member':'Inner Circle member'}>✦ #{r.member}</span>}<small>{r.chapters} chapters</small><small>{r.books} {r.books===1?"book":"books"} · Level {r.level}</small></button></li>)}</ol></section>}
  </div>;
 }
