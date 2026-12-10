@@ -35,7 +35,7 @@ add('Percy Jackson and the Olympians',['The Lightning Thief','The Sea of Monster
 add('Red Rising saga',['Red Rising','Golden Son','Morning Star','Iron Gold','Dark Age','Light Bringer']);
 add('Dungeon Crawler Carl',["Carl's Doomsday Scenario","The Dungeon Anarchist's Cookbook",'The Gate of the Feral Gods','The Butcher\'s Masquerade']);
 add('Stormlight Archive',['The Way of Kings','Words of Radiance','Oathbringer','Rhythm of War','Wind and Truth']);
-add('Mistborn',['The Well of Ascension','The Hero of Ages']);
+add('Mistborn',['Mistborn: The Final Empire','The Well of Ascension','The Hero of Ages']);
 add('Cosmere Brandon Sanderson',['Elantris','Warbreaker']);
 add('A Song of Ice and Fire Game of Thrones',['A Clash of Kings','A Storm of Swords','A Feast for Crows','A Dance with Dragons']);
 add('The Hunger Games',['Catching Fire','Mockingjay','The Ballad of Songbirds and Snakes','Sunrise on the Reaping']);
@@ -51,4 +51,16 @@ add('Kingkiller Chronicle',['The Name of the Wind']);
 add('The Folk of the Air',['The Cruel Prince']);
 add('Hierarchy',['The Will of the Many','The Strength of the Few']);
 add('Alice in Wonderland',["Through the Looking-Glass","Alice's Adventures in Wonderland"]);
+add('Sun Eater',['Empire of Silence']);
+add('Malazan Book of the Fallen',['Gardens of the Moon']);
+add('The First Law',['The Blade Itself','Before They Are Hanged','Last Argument of Kings']);
+add('Liveship Traders Realm of the Elderlings',['Ship of Magic','The Mad Ship','Ship of Destiny']);
+add('Green Bone saga',['Jade City']);
+add('Broken Earth',['The Fifth Season']);
+add('Remembrance of Earth\'s Past',['The Three-Body Problem']);
+add('Poppy War',['The Poppy War']);
+add('Throne of Glass',['Throne of Glass']);
+add('Shadow Slave',['Shadow Slave, Book 1: Child of Shadows']);
+add('Harry Potter',['Harry Potter and the Chamber of Secrets']);
+add('Stephen King',['It','The Shining','The Stand','Pet Sematary','’Salem’s Lot','11/22/63']);
 export function seriesOf(title:string){return SERIES[title.normalize('NFKC').toLowerCase().trim()]||''}
