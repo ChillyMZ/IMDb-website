@@ -7,8 +7,8 @@ import {saveSession,supabaseBrowserConfig} from './supabase-browser';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 export const AUTH_EVENT='cmz-auth';
 export default function AuthModal(){
- const [open,setOpen]=useState(false),[mode,setMode]=useState<'signup'|'login'>('signup'),[name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[agreed,setAgreed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
- useEffect(()=>{const on=(e:Event)=>{const m=(e as CustomEvent).detail?.mode;setMode(m==='login'?'login':'signup');setMessage('');setOpen(true);trackEvent('signup_started')};(window as any).__cmzAuth=true;window.addEventListener(AUTH_EVENT,on);return()=>{(window as any).__cmzAuth=false;window.removeEventListener(AUTH_EVENT,on)}},[]);
+ const [open,setOpen]=useState(false),[mode,setMode]=useState<'signup'|'login'>('signup'),[name,setName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[agreed,setAgreed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[pitch,setPitch]=useState<{title?:string;lead?:string}>({});
+ useEffect(()=>{const on=(e:Event)=>{const d=(e as CustomEvent).detail||{},m=d.mode;setMode(m==='login'?'login':'signup');setPitch({title:d.title,lead:d.lead});setMessage('');setOpen(true);trackEvent('signup_started')};(window as any).__cmzAuth=true;window.addEventListener(AUTH_EVENT,on);return()=>{(window as any).__cmzAuth=false;window.removeEventListener(AUTH_EVENT,on)}},[]);
  const api=supabaseBrowserConfig.url,key=supabaseBrowserConfig.publishableKey,base=supabaseBrowserConfig.basePath();
  async function submit(e:FormEvent){e.preventDefault();if(mode==='signup'&&!agreed){setMessage('Tick the box to agree to the Terms of Service.');return}setBusy(true);setMessage('');try{
   const redirect=encodeURIComponent(location.origin+base+'login/');
@@ -19,8 +19,8 @@ export default function AuthModal(){
  }catch(err){trackEvent('action_error',{code:'auth_modal_'+mode});setMessage(err instanceof Error?err.message:'Could not sign in.')}finally{setBusy(false)}}
  const signup=mode==='signup';
  return <Dialog open={open} onOpenChange={v=>!busy&&setOpen(v)}><DialogContent className="p-dialog auth-modal">
-  <DialogTitle>{signup?'Create your free account':'Welcome back'}</DialogTitle>
-  <DialogDescription>{signup?'Your ratings so far come with you. Takes 20 seconds.':'Sign in to pick up where you left off.'}</DialogDescription>
+  <DialogTitle>{signup?pitch.title||'Create your free account':'Welcome back'}</DialogTitle>
+  <DialogDescription>{signup?pitch.lead||'Your ratings so far come with you. Takes 20 seconds.':'Sign in to pick up where you left off.'}</DialogDescription>
   <div className="am-switch" role="tablist"><button type="button" role="tab" aria-selected={signup} onClick={()=>{setMode('signup');setMessage('')}}>Create account</button><button type="button" role="tab" aria-selected={!signup} onClick={()=>{setMode('login');setMessage('')}}>Sign in</button></div>
   <form className="am-form" onSubmit={submit}>
    {signup&&<label>Display name<input maxLength={80} value={name} onChange={e=>setName(e.target.value)} autoComplete="nickname" required/></label>}
