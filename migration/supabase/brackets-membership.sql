@@ -23,3 +23,7 @@ grant select,insert,update,delete on chillymz.brackets, chillymz.bracket_entries
 alter table chillymz.profiles add column if not exists early_claimed timestamptz;
 update chillymz.profiles set early_claimed=member_since where member_since is not null and early_claimed is null;
 alter table chillymz.profiles add column if not exists frame text check (frame in ('bronze','silver','gold','diamond','platinum'));
+
+-- Exclusive Founder frame (Early Access pass only).
+alter table chillymz.profiles drop constraint if exists profiles_frame_check;
+alter table chillymz.profiles add constraint profiles_frame_check check (frame in ('bronze','silver','gold','diamond','platinum','founder'));
