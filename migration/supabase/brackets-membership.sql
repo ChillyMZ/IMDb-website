@@ -30,3 +30,7 @@ alter table chillymz.profiles add constraint profiles_frame_check check (frame i
 
 -- Badge the reader equipped in the shop.
 alter table chillymz.profiles add column if not exists badge text;
+
+-- Hexagon frame tiers.
+alter table chillymz.profiles drop constraint if exists profiles_frame_check;
+alter table chillymz.profiles add constraint profiles_frame_check check (frame in ('bronze','bronze2','bronze3','silver','silver2','silver3','gold','gold2','gold3','diamond','platinum','founder'));

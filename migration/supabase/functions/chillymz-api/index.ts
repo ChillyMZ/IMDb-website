@@ -48,7 +48,7 @@ async function core(req:Request){if(req.method==='GET'){const u=await who(req,tr
  // The badge a reader equips in the shop, shown on their avatar. Whether it is earned is checked when it is drawn.
  if(d.action==='badge'){needAccount();const b=String(d.badge||'');if(b&&!(b in BADGE_XP))throw new ApiError(400,'Unknown badge.');const {error:be}=await db.from('profiles').update({badge:b||null}).eq('id',u.id);if(be)throw be;return json(req,{ok:true})}
  // The profile frame a reader wears, shown on their avatar everywhere. Unlock rules are checked when it is drawn.
- if(d.action==='frame'){needAccount();const f=String(d.frame||'');if(f&&!['bronze','silver','gold','diamond','platinum','founder'].includes(f))throw new ApiError(400,'Unknown frame.');const {error:fe}=await db.from('profiles').update({frame:f||null}).eq('id',u.id);if(fe)throw fe;return json(req,{ok:true})}
+ if(d.action==='frame'){needAccount();const f=String(d.frame||'');if(f&&!['bronze','bronze2','bronze3','silver','silver2','silver3','gold','gold2','gold3','diamond','platinum','founder'].includes(f))throw new ApiError(400,'Unknown frame.');const {error:fe}=await db.from('profiles').update({frame:f||null}).eq('id',u.id);if(fe)throw fe;return json(req,{ok:true})}
  // Early access pass: "bought" for $0 before launch; switches on 2x XP, every frame and the Early Access badge.
  if(d.action==='claim-early'){needAccount();const {error:ce}=await db.from('profiles').update({early_claimed:new Date().toISOString()}).eq('id',u.id).is('early_claimed',null);if(ce)throw ce;return json(req,{ok:true,member:await memberOf(u.id)})}
  // Streak restore and push reminders need a real account (anonymous readers only rate).
