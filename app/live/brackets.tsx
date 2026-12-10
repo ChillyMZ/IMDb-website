@@ -5,6 +5,7 @@ import {apiResponse} from './api-response';
 import BookArt from './book-art';
 import BookPicker from './book-picker';
 import {scoreBand} from './score-bands';
+import {saveFrame} from './frames';
 import {NativeSelect} from '@/components/ui/native-select';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 type BookLite={id:string;title:string;author:string;cover:string;chapter_count:number;status:string};
@@ -79,6 +80,8 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
  const owned=!!member?.claimed&&stage!=='done';
  const perks:[string,string][]=[['2x XP','on every chapter you rate. XP earned before launch stays doubled.'],['Founder frame','an exclusive gold-winged frame XP can’t unlock, plus every other frame.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature','bracket fights, chapter charts, streaks and everything we add next.']];
  async function buy(){if(!member){onJoin();return}setStage('paying');setError('');const wait=new Promise(r=>setTimeout(r,1100));try{const r=await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'claim-early'})});const d=await apiResponse<{error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not claim the pass.');await wait;setStage('done');onClaimed?.()}catch(e){setStage('offer');setError(e instanceof Error?e.message:'Could not claim the pass.')}}
+ // The Founder frame goes into the reader's collection; they choose to put it on.
+ async function wear(){saveFrame('founder');try{await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'frame',frame:'founder'})})}catch{}onClaimed?.();onClose()}
  return <Dialog open={open} onOpenChange={v=>!v&&stage!=='paying'&&onClose()}><DialogContent className={'p-dialog ea-dialog'+(stage==='done'?' ea-done':'')}>
   {stage==='done'?<div className="ea-success" role="status">
     <div className="ea-burst" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{['--a' as any]:`${i*360/22}deg`,['--d' as any]:`${70+(i%4)*22}px`,['--t' as any]:`${(i%5)*40}ms`}}/>)}</div>
@@ -86,8 +89,9 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
     <p className="ic-kicker">Purchase complete</p><DialogTitle>Early Access unlocked</DialogTitle>
     <DialogDescription>Welcome in, {member?.founding?'Founding member':'member'} #{member?.number}.</DialogDescription>
     <div className="ea-receipt"><span>Early Access Pass</span><span><s>$4.99</s> $0.00</span></div>
-    <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>is on</span></li>)}</ul>
-    <button className="ic-join" onClick={onClose}>Start earning 2x XP</button>
+    <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>{t==='Founder frame'?'is in your collection':'is on'}</span></li>)}</ul>
+    <button className="ic-join" onClick={wear}>Put on the Founder frame</button>
+    <button className="ea-later" onClick={onClose}>Not now · Start earning 2x XP</button>
    </div>:<>
   <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p>
   <DialogTitle>{owned?'You own Early Access':'Early Access Pass'}</DialogTitle>
