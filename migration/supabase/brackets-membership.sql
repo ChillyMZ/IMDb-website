@@ -27,3 +27,6 @@ alter table chillymz.profiles add column if not exists frame text check (frame i
 -- Exclusive Founder frame (Early Access pass only).
 alter table chillymz.profiles drop constraint if exists profiles_frame_check;
 alter table chillymz.profiles add constraint profiles_frame_check check (frame in ('bronze','silver','gold','diamond','platinum','founder'));
+
+-- Badge the reader equipped in the shop.
+alter table chillymz.profiles add column if not exists badge text;
