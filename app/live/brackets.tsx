@@ -10,7 +10,7 @@ import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/u
 type BookLite={id:string;title:string;author:string;cover:string;chapter_count:number;status:string};
 type Summary={id:string;title:string;size:number;chapters:number[];creator:string;book:BookLite;entries:number;champion:number|null};
 type Full=Summary&{averages:Record<string,number>;counts:Record<string,number>[];mine:number[]|null};
-export type Member={number:number;since:string;founding:boolean;total:number;spotsLeft:number}|null;
+export type Member={number:number;since:string;founding:boolean;total:number;spotsLeft:number;claimed?:boolean}|null;
 
 // Matches run round by round: indexes 0..n/2-1 are round one, then round two, and the last index is the final.
 function rounds(size:number){const out:number[][]=[];let start=0,count=size/2;while(count>=1){out.push(Array.from({length:count},(_,i)=>start+i));start+=count;count/=2}return out}
@@ -72,13 +72,30 @@ export function InnerCircle({member,signedIn,onJoin}:{member:Member;signedIn:boo
  return <section className="ic-card" aria-labelledby="ic-title"><span className="ic-mark" aria-hidden="true">✦</span><p className="ic-kicker">Free membership</p><h2 id="ic-title">The ChillyMZ Inner Circle</h2><p className="ic-lead">For readers who take chapters seriously. The first 100 members keep a founding number for good.</p><ul>{perks.map(p=><li key={p}>{p}</li>)}</ul><button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Join the Inner Circle'} →</button><p className="ic-fine">Free. No ads, ever.</p></section>;
 }
 
-// Gold crown in the header: the pre-launch pitch. Every perk listed here is live for members.
-export function EarlyAccess({open,onClose,member,signedIn,onJoin}:{open:boolean;onClose:()=>void;member:Member;signedIn:boolean;onJoin:()=>void}){
- const perks:[string,string][]=[['2x XP','on every chapter you rate until launch. The bonus stays on your account after.'],['Custom profile','your name, bio and every profile frame unlocked from day one.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature, free','bracket fights, chapter charts, streaks and everything we add next.']];
- return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogContent className="p-dialog ea-dialog">
-  <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p><DialogTitle>{member?'You’re in early':'You’re here before launch'}</DialogTitle>
-  <DialogDescription>{member?`${member.founding?'Founding member':'Member'} #${member.number}. All early-access perks are on for your account.`:'ChillyMZ hasn’t officially launched. Readers who join now get every feature free, plus perks that end at launch.'}</DialogDescription>
+// Gold crown in the header: the Early Access pass, "bought" for $0 before launch. Claiming it switches on the perks listed.
+export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{open:boolean;onClose:()=>void;member:Member;signedIn:boolean;onJoin:()=>void;onClaimed?:()=>void}){
+ const [stage,setStage]=useState<'offer'|'paying'|'done'>('offer'),[error,setError]=useState('');
+ useEffect(()=>{if(open){setStage('offer');setError('')}},[open]);
+ const owned=!!member?.claimed&&stage!=='done';
+ const perks:[string,string][]=[['2x XP','on every chapter you rate. XP earned before launch stays doubled.'],['Custom profile','every profile frame unlocked, from Bronze to Platinum.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature','bracket fights, chapter charts, streaks and everything we add next.']];
+ async function buy(){if(!member){onJoin();return}setStage('paying');setError('');const wait=new Promise(r=>setTimeout(r,1100));try{const r=await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'claim-early'})});const d=await apiResponse<{error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not claim the pass.');await wait;setStage('done');onClaimed?.()}catch(e){setStage('offer');setError(e instanceof Error?e.message:'Could not claim the pass.')}}
+ return <Dialog open={open} onOpenChange={v=>!v&&stage!=='paying'&&onClose()}><DialogContent className={'p-dialog ea-dialog'+(stage==='done'?' ea-done':'')}>
+  {stage==='done'?<div className="ea-success" role="status">
+    <div className="ea-burst" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{['--a' as any]:`${i*360/22}deg`,['--d' as any]:`${70+(i%4)*22}px`,['--t' as any]:`${(i%5)*40}ms`}}/>)}</div>
+    <span className="ea-crown-big ea-pop" aria-hidden="true"><Crown size={34}/></span>
+    <p className="ic-kicker">Purchase complete</p><DialogTitle>Early Access unlocked</DialogTitle>
+    <DialogDescription>Welcome in, {member?.founding?'Founding member':'member'} #{member?.number}.</DialogDescription>
+    <div className="ea-receipt"><span>Early Access Pass</span><span><s>$4.99</s> $0.00</span></div>
+    <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>is on</span></li>)}</ul>
+    <button className="ic-join" onClick={onClose}>Start earning 2x XP</button>
+   </div>:<>
+  <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p>
+  <DialogTitle>{owned?'You own Early Access':'Early Access Pass'}</DialogTitle>
+  <DialogDescription>{owned?`${member!.founding?'Founding member':'Member'} #${member!.number}. Your perks are on.`:'ChillyMZ hasn’t launched yet. Readers who are here now get the pass free.'}</DialogDescription>
+  {!owned&&<div className="ea-price"><s aria-label="was $4.99">$4.99</s><b>$0.00</b><span>Pre-launch only</span></div>}
   <ul className="ea-perks">{perks.map(([t,d])=><li key={t}><b>{t}</b> <span>{d}</span></li>)}</ul>
-  {member?<button className="ic-join" onClick={onClose}>Back to reading</button>:<button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Claim early access, free'} →</button>}
-  <p className="ic-fine">Free. No ads, ever.</p></DialogContent></Dialog>;
+  {error&&<p role="alert" className="ea-error">{error}</p>}
+  {owned?<button className="ic-join ea-owned" onClick={onClose}>✓ Owned · Back to reading</button>:<button className="ic-join" disabled={stage==='paying'} onClick={buy}>{stage==='paying'?<><span className="ea-spin" aria-hidden="true"/>Processing…</>:signedIn||member?'Get it for $0.00':'Create free account & get it for $0.00'}</button>}
+  <p className="ic-fine">{owned?'Free. No ads, ever.':'No card needed. Nothing is charged. No ads, ever.'}</p></>}
+ </DialogContent></Dialog>;
 }
