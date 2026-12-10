@@ -1095,3 +1095,12 @@ html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.
 .platform.live-reader .frame-list li.exclusive .frame-sample{margin:6px 0 10px}
 
 .p-dialog .ea-later{display:block;margin:10px auto 0;background:none!important;border:0!important;color:#d9c48a!important;font-size:14px;text-decoration:underline;cursor:pointer}
+
+/* Equipped badge on the avatar (bottom-left corner); flame stays bottom-right */
+.avatar-wrap{position:relative}
+.avatar-badge{position:absolute;left:-6px;bottom:-4px;z-index:2;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff8e2;color:#9c7414;border:1.5px solid #fffdf8;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.av-lg .avatar-badge,.avatar-wrap-lg .avatar-badge{width:28px;height:28px;left:-2px;bottom:0;border-width:2px}
+.av-lg .avatar-badge svg,.avatar-wrap-lg .avatar-badge svg{width:15px;height:15px}
+.av-xs .avatar-badge{width:14px;height:14px;left:-5px;bottom:-4px}.av-xs .avatar-badge svg{width:8px;height:8px}
+.platform.live-reader .rs-equip{margin-top:8px;justify-self:start;padding:6px 14px;border-radius:999px;border:1px solid var(--accent,#2f6f78);background:transparent;color:var(--accent,#2f6f78);font-weight:700;font-size:13px;cursor:pointer}
+.platform.live-reader .rs-equip.on{background:var(--accent,#2f6f78);color:#fff}
