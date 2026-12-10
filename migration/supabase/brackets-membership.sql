@@ -19,3 +19,7 @@ create table if not exists chillymz.bracket_entries(
 alter table chillymz.brackets enable row level security;
 alter table chillymz.bracket_entries enable row level security;
 grant select,insert,update,delete on chillymz.brackets, chillymz.bracket_entries to service_role;
+-- Early access pass: claimed for $0 before launch. Members who joined before the pass existed own it already.
+alter table chillymz.profiles add column if not exists early_claimed timestamptz;
+update chillymz.profiles set early_claimed=member_since where member_since is not null and early_claimed is null;
+alter table chillymz.profiles add column if not exists frame text check (frame in ('bronze','silver','gold','diamond','platinum'));

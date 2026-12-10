@@ -10,9 +10,10 @@ function returnPath(){
  try{const u=new URL(raw,location.origin);return u.origin===location.origin&&u.pathname.startsWith(base)&&!u.pathname.includes('/login')?u.pathname+u.search+u.hash:base}catch{return base}
 }
 export default function LoginPage(){
- const [agreed,setAgreed]=useState(false),[googleOn,setGoogleOn]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[mode,setMode]=useState<Mode>('login'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ const [agreed,setAgreed]=useState(false),[googleOn,setGoogleOn]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[mode,setMode]=useState<Mode>('signup'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const api=supabaseBrowserConfig.url,key=supabaseBrowserConfig.publishableKey;
  useEffect(()=>{fetch(api+'/auth/v1/settings',{headers:{apikey:key}}).then(r=>r.ok?r.json():null).then(d=>setGoogleOn(!!d?.external?.google)).catch(()=>{})},[]);
+ useEffect(()=>{const m=new URLSearchParams(location.search).get('mode');if(m==='login'||m==='forgot')setMode(m)},[]);
  useEffect(()=>{
   const h=new URLSearchParams(location.hash.replace(/^#/,''));
   if(h.get('error_description')){setMessage(h.get('error_description')!);history.replaceState({},'',location.pathname+location.search);return}
@@ -43,5 +44,5 @@ export default function LoginPage(){
   {googleButton}
   <form className="auth-form" onSubmit={e=>{if(mode==='signup'&&!agreed){e.preventDefault();setMessage('Please agree to the Terms of Service first.');return}submit(e)}}>{mode==='signup'&&<label>Display name<input maxLength={80} value={name} onChange={e=>setName(e.target.value)} required/></label>}{mode!=='reset'&&<label>Email<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>}{mode!=='forgot'&&<label>Password<input type="password" minLength={8} autoComplete={mode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} required/></label>}{message&&<p role="status">{message}</p>}<button className={'auth-submit'+(mode==='signup'?' auth-create'+(agreed?'':' off'):'')} disabled={busy}>{busy?'Please wait…':mode==='forgot'?'Send reset link':mode==='reset'?'Save password':mode==='signup'?'Create Account':heading}</button></form>
   {mode==='login'&&<p className="auth-fine">By continuing, you agree to our <a href={base+'terms/'} target="_blank" rel="noopener">Terms of Service</a> and <a href={base+'privacy/'} target="_blank" rel="noopener">Privacy Policy</a>.</p>}
-  {mode==='login'&&<button onClick={()=>{setMessage('');setMode('forgot')}}>Forgot password?</button>}<button style={{marginTop:12}} onClick={()=>{setMessage('');setMode(mode==='login'?'signup':'login');if(mode==='login')trackEvent('signup_started')}}>{mode==='login'?'New here? Create an account':'Back to sign in'}</button><p><a href={base}>Browse books as a guest</a></p></section></main>;
+  {(mode==='login'||mode==='signup')&&<button onClick={()=>{setMessage('');setMode('forgot')}}>Forgot password?</button>}<button style={{marginTop:12}} onClick={()=>{setMessage('');setMode(mode==='login'?'signup':'login');if(mode==='login')trackEvent('signup_started')}}>{mode==='login'?'New here? Create an account':'Back to sign in'}</button><p><a href={base}>Browse books as a guest</a></p></section></main>;
 }
