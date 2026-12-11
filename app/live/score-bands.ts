@@ -4,7 +4,7 @@ export const scoreBands=[
  {min:9,color:'#006400',text:'#ffffff',label:'9.6–9 · Great'},
  {min:8,color:'#90EE90',text:'#142314',label:'8.9–8 · Good'},
  {min:7,color:'#FFD700',text:'#292200',label:'7.9–7 · Mid'},
- {min:5,color:'#FF0000',text:'#ffffff',label:'6.9–5 · Bad'},
+ {min:5,color:'#FF0000',text:'#1a0000',label:'6.9–5 · Bad'},
  {min:0,color:'#800080',text:'#ffffff',label:'Below 5 · Garbage'}
 ];
 export const scoreBand=(value:number|undefined)=>value===undefined?undefined:scoreBands.find(b=>value>=b.min);
