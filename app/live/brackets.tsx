@@ -68,8 +68,8 @@ export function BracketPage({id,member,onSignIn,onBack,onOpenBook}:{id:string;me
 function topPicks(b:Full){return (b.counts||[]).map(c=>{const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return top?Number(top[0]):null})}
 
 export function InnerCircle({member,signedIn,onJoin}:{member:Member;signedIn:boolean;onJoin:()=>void}){
- const perks=['Founding member number, for the first 100','2x XP on every chapter during early access','The exclusive Founder profile frame','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
- if(member)return <section className="ic-card ic-in" aria-label="Inner Circle membership"><span className="ic-mark" aria-hidden="true">✦</span><div><p className="ic-kicker">ChillyMZ Inner Circle</p><h2>{member.founding?'Founding member':'Member'} <span>#{member.number}</span></h2><p>Member since {new Date(member.since).toLocaleDateString(undefined,{month:'long',year:'numeric'})}.{member.founding&&member.spotsLeft>0?` ${member.spotsLeft} founding spots left. Invite a reader you rate.`:''}</p></div></section>;
+ const perks=['VIP member number, for the first 100','2x XP on every chapter during early access','The exclusive Founder profile frame','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
+ if(member)return <section className="ic-card ic-in" aria-label="Inner Circle membership"><span className="ic-mark" aria-hidden="true">✦</span><div><p className="ic-kicker">ChillyMZ Inner Circle</p><h2>{member.founding?'VIP':'Member'} <span>#{member.number}</span></h2><p>Member since {new Date(member.since).toLocaleDateString(undefined,{month:'long',year:'numeric'})}.{member.founding&&member.spotsLeft>0?` ${member.spotsLeft} founding spots left. Invite a reader you rate.`:''}</p></div></section>;
  return <section className="ic-card" aria-labelledby="ic-title"><span className="ic-mark" aria-hidden="true">✦</span><p className="ic-kicker">Free membership</p><h2 id="ic-title">The ChillyMZ Inner Circle</h2><p className="ic-lead">For readers who take chapters seriously. The first 100 members keep a founding number for good.</p><ul>{perks.map(p=><li key={p}>{p}</li>)}</ul><button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Join the Inner Circle'} →</button><p className="ic-fine">Free. No ads, ever.</p></section>;
 }
 
@@ -87,7 +87,7 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
     <div className="ea-burst" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{['--a' as any]:`${i*360/22}deg`,['--d' as any]:`${70+(i%4)*22}px`,['--t' as any]:`${(i%5)*40}ms`}}/>)}</div>
     <span className="ea-crown-big ea-pop" aria-hidden="true"><Crown size={34}/></span>
     <p className="ic-kicker">Purchase complete</p><DialogTitle>Early Access unlocked</DialogTitle>
-    <DialogDescription>Welcome in, {member?.founding?'Founding member':'member'} #{member?.number}.</DialogDescription>
+    <DialogDescription>Welcome in, {member?.founding?'VIP':'member'} #{member?.number}.</DialogDescription>
     <div className="ea-receipt"><span>Early Access Pass</span><span><s>$4.99</s> $0.00</span></div>
     <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>{t==='Founder frame'?'is in your collection':'is on'}</span></li>)}</ul>
     <button className="ic-join" onClick={wear}>Put on the Founder frame</button>
@@ -95,7 +95,7 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
    </div>:<>
   <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p>
   <DialogTitle>{owned?'You own Early Access':'Early Access Pass'}</DialogTitle>
-  <DialogDescription>{owned?`${member!.founding?'Founding member':'Member'} #${member!.number}. Your perks are on.`:'ChillyMZ hasn’t launched yet. Readers who are here now get the pass free.'}</DialogDescription>
+  <DialogDescription>{owned?`${member!.founding?'VIP':'Member'} #${member!.number}. Your perks are on.`:'ChillyMZ hasn’t launched yet. Readers who are here now get the pass free.'}</DialogDescription>
   {!owned&&<div className="ea-price"><s aria-label="was $4.99">$4.99</s><b>$0.00</b><span>Pre-launch only</span></div>}
   <ul className="ea-perks">{perks.map(([t,d])=><li key={t}><b>{t}</b> <span>{d}</span></li>)}</ul>
   {error&&<p role="alert" className="ea-error">{error}</p>}
