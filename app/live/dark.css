@@ -1,0 +1,14 @@
+/* Dark theme. Tokens first, then hand fixes. Hard-coded colours from brand.css are
+   remapped in dark-generated.css (scripts/gen-dark-css.py). Score bands and the
+   Early Access gold stay as they are. */
+html[data-theme=dark]:has(.live-reader){color-scheme:dark;background:#151311}
+html[data-theme=dark] body:has(.live-reader){background:#151311;color:#e6dfd3}
+html[data-theme=dark] .platform.live-reader,html[data-theme=dark] .p-dialog{
+  --ink:#f3ede2;--bg:#151311;--surface:#1e1b18;--surface-2:#28241f;--line:#34302a;--line-strong:#4a443c;
+  --text:#e6dfd3;--muted:#aaa294;--paper:#f3ede2;
+  --accent:#2f6f78;--accent-dark:#3b8590;--on-accent:#ffffff;
+  --gold:#7cc0c8;--primary:#2f6f78;--ring:#7cc0c8;
+}
+html[data-theme=dark] .platform.live-reader :is(button,a,[role=tab],summary):focus-visible,
+html[data-theme=dark] .platform.live-reader .hx-try button:focus-visible{outline-color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .hx-readers li:first-child .hx-avatar i{color:#1c1a17}
