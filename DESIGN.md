@@ -24,6 +24,22 @@ An editorial book site, not a tech dashboard. Warm paper background, ink text, a
 
 Early Access gold: `#f7d774` to `#b8861c` gradients on dark `#14110b` to `#2a2418` surfaces. Only for the crown, the pass dialog, the Founder frame and Early Access badges.
 
+### Dark mode
+
+Follows the phone's setting until the reader taps the sun/moon button in the header; their choice is saved on the device (`cmz-theme`). Set on `<html data-theme>` before paint, so there's no flash.
+
+| Token | Dark value |
+|---|---|
+| `--bg` | `#151311` |
+| `--surface` / `--surface-2` | `#1e1b18` / `#28241f` |
+| `--line` / `--line-strong` | `#34302a` / `#4a443c` |
+| `--paper` / `--text` / `--muted` | `#f3ede2` / `#e6dfd3` / `#aaa294` |
+| Accent text and links | `#7cc0c8` (fills stay `#2f6f78` with white text) |
+
+- Hard-coded colours in brand.css get dark twins in `app/live/dark-generated.css`. After changing brand.css, run `python3 scripts/gen-dark-css.py app/live/brand.css > app/live/dark-generated.css`. Hand fixes go in `app/live/dark.css`.
+- Score bands, Early Access gold and the frames look the same in both themes.
+- Check every UI change in both themes.
+
 ### Score bands (fixed, never restyle)
 
 Every chapter score uses these colours, everywhere: grids, chips, sliders and share cards.
