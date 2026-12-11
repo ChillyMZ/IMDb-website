@@ -34,7 +34,7 @@ Every chapter score uses these colours, everywhere: grids, chips, sliders and sh
 | 9 to 9.6 | `#006400` | `#ffffff` | Great |
 | 8 to 8.9 | `#90EE90` | `#142314` | Good |
 | 7 to 7.9 | `#FFD700` | `#292200` | Mid |
-| 5 to 6.9 | `#FF0000` | `#ffffff` | Bad |
+| 5 to 6.9 | `#FF0000` | `#1a0000` | Bad |
 | Below 5 | `#800080` | `#ffffff` | Garbage |
 
 ## Type
