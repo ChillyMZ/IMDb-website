@@ -52,7 +52,7 @@ export function installApiProxy(){
    // behind the key it was handed) and the function answers 503. The same read succeeds a moment later, so reads try again.
    const method=String(opts.method||'GET').toUpperCase();
    for(const wait of [400,1200]){if(response.status!==503||(method!=='GET'&&method!=='HEAD'))break;await new Promise(r=>setTimeout(r,wait));response=await originalFetch!(target.href,opts);}
-   if(endpoint!=='analytics'){let action:any;try{if(typeof init?.body==='string')action=JSON.parse(init.body)}catch{}if(!response.ok)trackEvent('action_error',{code:endpoint.replace(/[^a-z0-9_-]/gi,'')+':'+response.status});else if(action?.action==='rate'&&endpoint==='core')trackEvent('rating_saved',{book:action.book,chapter:action.chapter});else if(endpoint==='community'&&action?.action==='post')trackEvent('discussion_posted');else if(endpoint==='community'&&action?.action==='comment')trackEvent('reply_posted');}
+   if(endpoint!=='analytics'){let action:any;try{if(typeof init?.body==='string')action=JSON.parse(init.body)}catch{}if(!response.ok)trackEvent('action_error',{code:endpoint.replace(/[^a-z0-9_-]/gi,'')+':'+response.status});else if(action?.action==='rate'&&endpoint==='core')trackEvent('rating_saved',{book:action.book,chapter:action.chapter});else if(action?.action==='rate_many'&&endpoint==='core')trackEvent('rating_saved',{book:action.book,chapter:action.ratings?.[0]?.chapter});else if(endpoint==='community'&&action?.action==='post')trackEvent('discussion_posted');else if(endpoint==='community'&&action?.action==='comment')trackEvent('reply_posted');}
    return response;
   }
   return originalFetch!(input as any,init);
