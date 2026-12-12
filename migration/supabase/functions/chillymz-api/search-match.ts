@@ -62,5 +62,9 @@ add('Poppy War',['The Poppy War']);
 add('Throne of Glass',['Throne of Glass']);
 add('Shadow Slave',['Shadow Slave, Book 1: Child of Shadows']);
 add('Harry Potter',['Harry Potter and the Chamber of Secrets']);
+add('El camino de los reyes',['The Way of Kings']);
+add('The Faithful and the Fallen',['Malice']);
+add('Farseer Realm of the Elderlings',["Assassin's Apprentice"]);
+add('Dorian Gray',['The Picture of Dorian Gray']);
 add('Stephen King',['It','The Shining','The Stand','Pet Sematary','’Salem’s Lot','11/22/63']);
 export function seriesOf(title:string){return SERIES[title.normalize('NFKC').toLowerCase().trim()]||''}
