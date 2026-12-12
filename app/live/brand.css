@@ -775,8 +775,8 @@ html body .consent-banner .consent-noads{display:inline-block;margin:6px 0 2px;f
 /* Quiet "rate this book" prompt under the score: the grid stays the main thing */
 .platform.live-reader .board-rate{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding-top:12px;border-top:1px solid #e4ddd0}
 .platform.live-reader .board-rate span{font-size:13px;color:#6e675d}
-.platform.live-reader .board-rate button{align-self:stretch;justify-content:center;background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important;border-radius:3px!important;padding:12px 16px!important;min-height:48px!important;font-size:16px!important;font-weight:600}
-.platform.live-reader .board-rate button:hover{background:var(--accent-dark)!important}
+.platform.live-reader .board-rate button.p-primary{align-self:stretch;justify-content:center;background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important;border-radius:3px!important;padding:12px 16px!important;min-height:48px!important;font-size:16px!important;font-weight:600}
+.platform.live-reader .board-rate button.p-primary:hover{background:var(--accent-dark)!important}
 /* Notifications bell */
 .notif{position:relative;display:inline-flex;align-items:center}
 .platform.live-reader .notif .notif-bell{position:relative;display:grid;place-items:center;width:40px;height:40px;min-height:0!important;padding:0!important;border-radius:50%!important;border:0!important;background:transparent!important;color:#2a2723!important;cursor:pointer}
@@ -1151,3 +1151,20 @@ html{scroll-padding-top:72px}
 /* Book titles: break between words, not inside them; step down on very narrow phones */
 .platform.live-reader .rating-board h1{overflow-wrap:break-word;hyphens:manual}
 @media(max-width:380px){.platform.live-reader .rating-board h1{font-size:28px;line-height:1.15}}
+/* Quick-rate: a whole book on one screen */
+.platform.live-reader .board-rate .quick-rate-link{all:unset;cursor:pointer;align-self:center;font-size:14px;font-weight:600;color:#2f6f78;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.platform.live-reader .board-rate .quick-rate-link:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
+.p-dialog.p-dialog.quick-rate{display:flex!important;flex-direction:column;max-height:min(90dvh,820px);overflow:hidden;padding-bottom:0}
+.p-dialog.quick-rate h2{padding-right:48px;font-size:22px;line-height:1.25}
+.p-dialog .qr-list{list-style:none;margin:8px -20px 0;padding:4px 20px 8px;display:grid;gap:6px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
+.p-dialog .qr-list li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:6px}
+.p-dialog .qr-ch{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.p-dialog .qr-scores{display:flex;gap:3px}
+.p-dialog.p-dialog .qr-scores button{flex:1 1 0;min-width:0;height:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:3px;background:var(--surface-2);color:var(--text);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:none;transition:transform .12s ease-out}
+.p-dialog.p-dialog .qr-scores button:active{transform:scale(.94)}
+.p-dialog.p-dialog .qr-scores button.on{font-weight:800}
+.p-dialog .qr-foot{flex:none;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.p-dialog .qr-note{flex:1;min-width:0;font-size:13px;color:var(--muted)}
+.p-dialog .qr-note.warn{color:#a2342a}
+.p-dialog .qr-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.p-dialog.p-dialog .qr-scores button{transition:none}}
