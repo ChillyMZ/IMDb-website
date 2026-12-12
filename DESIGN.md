@@ -4,7 +4,7 @@ The source of truth for how the ChillyMZ ratings site looks and moves. Read it b
 
 ## Direction
 
-An editorial book site, not a tech dashboard. Warm paper background, ink text, a serif for titles, the system sans for interface text, and one accent colour (the teal of the Jace Halloway cover title). Calm and readable first. Gold is reserved for Early Access and the Founder frame, so it keeps meaning something.
+An editorial book site, not a tech dashboard. Warm paper background, ink text, a serif for titles, the system sans for interface text, and one accent colour (the teal of the Jace Halloway cover title). Calm and readable first. Gold is reserved for Early Access and the VIP frame, so it keeps meaning something.
 
 95% of visitors are on phones, mostly inside the Instagram and TikTok in-app browsers. Design for a 390px wide screen first, then widen.
 
@@ -22,7 +22,7 @@ An editorial book site, not a tech dashboard. Warm paper background, ink text, a
 | `--accent` / `--accent-dark` | `#2f6f78` / `#245860` | Actions, links, the avatar fill |
 | `--on-accent` | `#ffffff` | Text on the accent |
 
-Early Access gold: `#f7d774` to `#b8861c` gradients on dark `#14110b` to `#2a2418` surfaces. Only for the crown, the pass dialog, the Founder frame and Early Access badges.
+Early Access gold: `#f7d774` to `#b8861c` gradients on dark `#14110b` to `#2a2418` surfaces. Only for the crown, the pass dialog, the VIP frame and Early Access badges.
 
 ### Dark mode
 
@@ -72,7 +72,7 @@ Every chapter score uses these colours, everywhere: grids, chips, sliders and sh
 Use `app/live/avatar.tsx` for every profile picture: header, profile, top readers, community, comments.
 
 - Initial on the accent fill.
-- The frame the reader chose, or their highest unlocked one. Hexagon frames: Bronze, Silver and Gold in three tiers each, then Diamond and Platinum. The Founder frame (gold wings, sapphire) is Early Access only. Frames need XP; the pass never unlocks the XP frames.
+- The frame the reader chose, or their highest unlocked one. Hexagon frames: Bronze, Silver and Gold in three tiers each, then Diamond and Platinum. The VIP frame (gold wings, sapphire) is Early Access only. Frames need XP; the pass never unlocks the XP frames.
 - Equipped badge: small gold circle, bottom-left. Streak flame: bottom-right.
 - Never add badge icons to the header: it overflows on phones.
 
