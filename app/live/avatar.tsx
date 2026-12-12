@@ -5,7 +5,7 @@ import {wornFrame} from './frames';
 import {flameTier,type Badge} from './stats';
 import {BadgeIcon} from './reader-stats';
 
-// `frame` is the frame the reader chose; `early` (Early Access pass) unlocks the Founder frame.
+// `frame` is the frame the reader chose; `early` (Early Access pass) unlocks the VIP frame.
 export type Look={level:number;streak:number;frame?:string|null;early?:boolean;badge?:string|null};
 // The badge a reader equipped in the shop, pinned to the avatar's corner.
 export const AvatarBadge=({id}:{id?:string|null})=>id?<span className="avatar-badge" title="Equipped badge"><BadgeIcon id={id as Badge['id']} size={11}/></span>:null;

@@ -68,7 +68,7 @@ export function BracketPage({id,member,onSignIn,onBack,onOpenBook}:{id:string;me
 function topPicks(b:Full){return (b.counts||[]).map(c=>{const top=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return top?Number(top[0]):null})}
 
 export function InnerCircle({member,signedIn,onJoin}:{member:Member;signedIn:boolean;onJoin:()=>void}){
- const perks=['VIP member number, for the first 100','2x XP on every chapter during early access','The exclusive Founder profile frame','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
+ const perks=['VIP member number, for the first 100','2x XP on every chapter during early access','The exclusive VIP profile frame','Gold member mark on your profile and leaderboards','Fill out bracket fights and start your own','Keep your XP, level and streak on every device','Post, follow readers and invite friends'];
  if(member)return <section className="ic-card ic-in" aria-label="Inner Circle membership"><span className="ic-mark" aria-hidden="true">✦</span><div><p className="ic-kicker">ChillyMZ Inner Circle</p><h2>{member.founding?'VIP':'Member'} <span>#{member.number}</span></h2><p>Member since {new Date(member.since).toLocaleDateString(undefined,{month:'long',year:'numeric'})}.{member.founding&&member.spotsLeft>0?` ${member.spotsLeft} founding spots left. Invite a reader you rate.`:''}</p></div></section>;
  return <section className="ic-card" aria-labelledby="ic-title"><span className="ic-mark" aria-hidden="true">✦</span><p className="ic-kicker">Free membership</p><h2 id="ic-title">The ChillyMZ Inner Circle</h2><p className="ic-lead">For readers who take chapters seriously. The first 100 members keep a founding number for good.</p><ul>{perks.map(p=><li key={p}>{p}</li>)}</ul><button className="ic-join" onClick={onJoin}>{signedIn?'Finish joining':'Join the Inner Circle'} →</button><p className="ic-fine">Free. No ads, ever.</p></section>;
 }
@@ -78,9 +78,9 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
  const [stage,setStage]=useState<'offer'|'paying'|'done'>('offer'),[error,setError]=useState('');
  useEffect(()=>{if(open){setStage('offer');setError('')}},[open]);
  const owned=!!member?.claimed&&stage!=='done';
- const perks:[string,string][]=[['2x XP','on every chapter you rate. XP earned before launch stays doubled.'],['Founder frame','an exclusive gold-winged frame only Early Access members can wear.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature','bracket fights, chapter charts, streaks and everything we add next.']];
+ const perks:[string,string][]=[['2x XP','on every chapter you rate. XP earned before launch stays doubled.'],['VIP frame','an exclusive gold-winged frame only Early Access members can wear.'],['Early Access badge','a gold crown on your profile that later members can’t get.'],['Founding number','the first 100 members keep their number for good.'],['Every feature','bracket fights, chapter charts, streaks and everything we add next.']];
  async function buy(){if(!member){onJoin();return}setStage('paying');setError('');const wait=new Promise(r=>setTimeout(r,1100));try{const r=await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'claim-early'})});const d=await apiResponse<{error?:string}>(r);if(!r.ok)throw Error(d.error||'Could not claim the pass.');await wait;setStage('done');onClaimed?.()}catch(e){setStage('offer');setError(e instanceof Error?e.message:'Could not claim the pass.')}}
- // The Founder frame goes into the reader's collection; they choose to put it on.
+ // The VIP frame goes into the reader's collection; they choose to put it on.
  async function wear(){saveFrame('founder');try{await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'frame',frame:'founder'})})}catch{}onClaimed?.();onClose()}
  return <Dialog open={open} onOpenChange={v=>!v&&stage!=='paying'&&onClose()}><DialogContent className={'p-dialog ea-dialog'+(stage==='done'?' ea-done':'')}>
   {stage==='done'?<div className="ea-success" role="status">
@@ -89,8 +89,8 @@ export function EarlyAccess({open,onClose,member,signedIn,onJoin,onClaimed}:{ope
     <p className="ic-kicker">Purchase complete</p><DialogTitle>Early Access unlocked</DialogTitle>
     <DialogDescription>Welcome in, {member?.founding?'VIP':'member'} #{member?.number}.</DialogDescription>
     <div className="ea-receipt"><span>Early Access Pass</span><span><s>$4.99</s> $0.00</span></div>
-    <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>{t==='Founder frame'?'is in your collection':'is on'}</span></li>)}</ul>
-    <button className="ic-join" onClick={wear}>Put on the Founder frame</button>
+    <ul className="ea-perks ea-perks-on">{perks.slice(0,3).map(([t],i)=><li key={t} style={{animationDelay:`${500+i*160}ms`}}><b>{t}</b> <span>{t==='VIP frame'?'is in your collection':'is on'}</span></li>)}</ul>
+    <button className="ic-join" onClick={wear}>Put on the VIP frame</button>
     <button className="ea-later" onClick={onClose}>Not now · Start earning 2x XP</button>
    </div>:<>
   <span className="ea-crown-big" aria-hidden="true"><Crown size={34}/></span><p className="ic-kicker">Early access · pre-launch</p>

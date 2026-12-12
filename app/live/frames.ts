@@ -15,7 +15,7 @@ export const FRAMES:Frame[]=[
  {id:'gold3',name:'Gold III',level:50},
  {id:'diamond',name:'Diamond',level:100},
  {id:'platinum',name:'Platinum',level:500},
- {id:'founder',name:'Founder',level:Infinity,exclusive:true},
+ {id:'founder',name:'VIP',level:Infinity,exclusive:true},
 ];
 export const frameOpen=(f:Frame,level:number,early=false)=>f.exclusive?early:level>=f.level;
 export const frameFor=(level:number)=>[...FRAMES].reverse().find(f=>level>=f.level)||FRAMES[0];
