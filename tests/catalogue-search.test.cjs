@@ -9,3 +9,8 @@ test('exact titles rank first and unrelated or short typos stay excluded',()=>{
  assert.equal(api.searchRank('go','Red Rising','Pierce Brown'),null);
  assert.equal(api.searchRank('the martian','The Hunger Games','Suzanne Collins'),null);
 });
+test('Spanish title and new series names find their books',()=>{
+ assert.notEqual(api.searchRank('el camino de los reyes','The Way of Kings','Brandon Sanderson '+api.seriesOf('The Way of Kings')),null);
+ assert.notEqual(api.searchRank('farseer',"Assassin's Apprentice",'Robin Hobb '+api.seriesOf("Assassin's Apprentice")),null);
+ assert.equal(api.searchRank('malice','Malice','John Gwynne'),0);
+});
