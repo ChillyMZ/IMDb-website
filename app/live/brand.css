@@ -1051,6 +1051,8 @@ html body .cmz-consent .cc-row+.cc-primary,html body .cmz-consent label.cc-row+.
 .am-form .am-agree input{width:18px;height:18px;margin-top:1px;accent-color:#2f6f78;flex:none}
 .am-form .am-agree a{color:#2f6f78}
 .am-msg{margin:0;font-size:14px;color:#8a3b12}
+.am-legal{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--muted,#6e675d);text-wrap:pretty}
+.am-legal a{color:var(--accent,#2f6f78)}
 .am-submit{height:48px;font-size:16px!important;font-weight:700}
 .am-forgot{display:block;text-align:center;margin-top:10px;font-size:14px;color:#2f6f78}
 /* Early access pass purchase */
