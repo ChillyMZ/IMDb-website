@@ -228,3 +228,8 @@ html[data-theme=dark] .platform.live-reader :is(button,html[data-theme=dark] a,h
 html[data-theme=dark] .platform.live-reader .board-rate .quick-rate-link{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .board-rate .quick-rate-link:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .p-dialog .qr-note.warn{color:#ef8a7e}
+html[data-theme=dark] .platform.live-reader .since-card{border-left:3px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .since-card h2{color:#aaa294}
+html[data-theme=dark] .platform.live-reader .since-close{color:#aaa294}
+html[data-theme=dark] .platform.live-reader .since-card li button>span:last-child{color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .since-card li button:focus-visible,html[data-theme=dark] .platform.live-reader .since-close:focus-visible{outline:2px solid #4f9aa3}

@@ -1168,3 +1168,15 @@ html{scroll-padding-top:72px}
 .p-dialog .qr-note.warn{color:#a2342a}
 .p-dialog .qr-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.p-dialog.p-dialog .qr-scores button{transition:none}}
+/* Since your last visit */
+.platform.live-reader .since-card{margin:20px 0 28px;background:var(--surface);border:1px solid var(--line);border-left:3px solid #2f6f78;border-radius:4px;padding:12px 8px 6px 16px;text-align:left}
+.platform.live-reader .since-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.platform.live-reader .since-card h2{margin:0;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6e675d}
+.platform.live-reader .since-close{all:unset;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#6e675d}
+.platform.live-reader .since-close:hover{background:var(--surface-2)}
+.platform.live-reader .since-card ul{list-style:none;margin:0;padding:0}
+.platform.live-reader .since-card li+li{border-top:1px solid var(--line)}
+.platform.live-reader .since-card li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 8px 10px 0;min-height:44px;font-size:15px;line-height:1.4;color:var(--text)}
+.platform.live-reader .since-card li button>span:last-child{color:#2f6f78;font-weight:700;flex:none}
+.platform.live-reader .since-card li button:focus-visible,.platform.live-reader .since-close:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
+.platform.live-reader .since-card b{color:var(--paper)}
