@@ -25,3 +25,16 @@ export default function RatingCompare({result,title,onClose,floating=false,onSha
   {result.othersCount>0&&<small className="rc-note">Based on {result.othersCount} other reader{result.othersCount===1?'':'s'}</small>}
  </div>;
 }
+
+// Small card at the top after saving: your score next to other readers', XP, and a share link.
+// It sits over the page for a few seconds and never pushes the next chapter down.
+export function CompareToast({result,title,xp,onTake,onShare,onClose}:{result:Comparison;title?:string;xp?:string;onTake?:()=>void;onShare?:()=>void;onClose:()=>void}){
+ const other=result.others??result.estimate,you=scoreBand(result.mine),them=other===undefined?undefined:scoreBand(other);
+ return <div className={"reward-toast compare-toast"+(result.finished?" ct-long":"")}>
+  <span className="ct-chips" aria-hidden="true"><b style={{background:you?.color,color:you?.text}}>{result.mine.toFixed(1)}</b>{other!==undefined&&<b className="ct-them" style={{background:them?.color,color:them?.text}}>{other.toFixed(1)}</b>}</span>
+  <span className="rt-text"><b>Chapter {result.chapter} saved{title?` · ${title}`:''}</b><small>{other!==undefined?`You ${result.mine.toFixed(1)}, ${result.others!==undefined?'readers':'ChillyMZ estimate'} ${other.toFixed(1)}. `:''}{xp||''}</small>
+   {(onTake||(result.finished&&onShare))&&<span className="ct-actions">{result.finished&&onShare?<button type="button" onClick={onShare}>Share my grid</button>:onTake&&<button type="button" onClick={onTake}>Share this take</button>}</span>}
+  </span>
+  <button type="button" className="ct-close" aria-label="Dismiss" onClick={onClose}>×</button>
+ </div>;
+}

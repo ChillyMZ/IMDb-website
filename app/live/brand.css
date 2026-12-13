@@ -1224,3 +1224,16 @@ html{scroll-padding-top:72px}
 .platform.live-reader .reading-card{margin:0 0 20px}
 .platform.live-reader .reading-card .reading-remove{all:unset;cursor:pointer;display:block;margin-top:10px;font-size:14px;color:#6e675d;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 .platform.live-reader .reading-card .reading-remove:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
+/* After saving a rating: score card in the same small top stack (taps work: share, dismiss) */
+.reward-toast.compare-toast{pointer-events:auto;align-items:flex-start;padding:10px 8px 10px 12px}
+.compare-toast .ct-chips{flex:none;display:flex;gap:4px;padding-top:1px}
+.compare-toast .ct-chips b{min-width:38px;padding:5px 6px;border-radius:4px;font-size:14px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.compare-toast .ct-chips .ct-them{opacity:.85}
+.compare-toast .rt-text{flex:1}
+.platform.live-reader .compare-toast .ct-actions button{all:unset;cursor:pointer;margin-top:4px;font-size:14px;font-weight:600;color:#2f6f78;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.platform.live-reader .compare-toast .ct-close{all:unset;cursor:pointer;flex:none;width:32px;height:32px;display:grid;place-items:center;font-size:20px;line-height:1;color:#6e675d;border-radius:3px}
+.platform.live-reader .compare-toast button:focus-visible{outline:2px solid #2f6f78;outline-offset:2px}
+.p-dialog .reward-toasts{top:8px}
+.reward-toast.compare-toast{animation:rt-in .22s ease-out both,rt-out .2s ease-in 4.8s forwards}
+.reward-toast.compare-toast.ct-long{animation:rt-in .22s ease-out both,rt-out .2s ease-in 9.8s forwards}
+@media (prefers-reduced-motion:reduce){.reward-toast.compare-toast{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 4.85s forwards}.reward-toast.compare-toast.ct-long{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 9.85s forwards}}

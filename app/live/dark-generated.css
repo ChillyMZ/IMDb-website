@@ -252,3 +252,6 @@ html[data-theme=dark] .platform.live-reader .board-rate .reading-toggle.on{color
 html[data-theme=dark] .platform.live-reader .board-rate .reading-toggle:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .platform.live-reader .reading-card .reading-remove{color:#aaa294}
 html[data-theme=dark] .platform.live-reader .reading-card .reading-remove:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .compare-toast .ct-actions button{color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .compare-toast .ct-close{color:#aaa294}
+html[data-theme=dark] .platform.live-reader .compare-toast button:focus-visible{outline:2px solid #4f9aa3}
