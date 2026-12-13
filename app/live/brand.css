@@ -1217,3 +1217,10 @@ html{scroll-padding-top:72px}
 .guest-tab .p-primary{width:100%}
 .guest-tab .gt-note{margin:10px 0 0;font-size:14px;color:var(--muted,#6e675d);text-align:center}
 .platform.live-reader .guest-tab .gt-browse{display:block;margin:14px auto 0;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;font-weight:500;padding:8px;font-size:15px;color:var(--accent,#2f6f78);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Reading list: "Reading this now?" on book pages, "You're reading" card at the top of home */
+.platform.live-reader .board-rate .reading-toggle{all:unset;cursor:pointer;align-self:center;text-align:center;font-size:14px;font-weight:600;color:#2f6f78;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.platform.live-reader .board-rate .reading-toggle.on{color:#6e675d;font-weight:500}
+.platform.live-reader .board-rate .reading-toggle:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
+.platform.live-reader .reading-card{margin:0 0 20px}
+.platform.live-reader .reading-card .reading-remove{all:unset;cursor:pointer;display:block;margin-top:10px;font-size:14px;color:#6e675d;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.platform.live-reader .reading-card .reading-remove:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
