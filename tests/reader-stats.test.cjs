@@ -83,7 +83,7 @@ test('XP caps ratings at 20 per day, gives reviews no XP, and counts finished bo
  assert.equal(progress.readerProgress([],reviews,books).xp,0); // reviews earn no XP
 });
 
-test('comparison card reports XP gained, level-ups and the daily limit',()=>{
+test('XP lines for the reward card; the comparison card stays free of XP',()=>{
  const before={xp:90,level:1,levelXp:0,nextXp:100,ratingsToday:3,ratingCap:20,finished:0};
  const up=stats.xpGain(before,{...before,xp:100,level:2,levelXp:100,nextXp:250,ratingsToday:4},true);
  assert.equal(stats.xpLine(up),'+10 XP · Level up! You’re now Level 2.');
@@ -94,7 +94,7 @@ test('comparison card reports XP gained, level-ups and the daily limit',()=>{
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  const Compare=load('app/live/rating-compare.tsx').default,Stats=load('app/live/reader-stats.tsx').default;
  const card=renderToStaticMarkup(React.createElement(Compare,{result:{...stats.compareRating(5,8.5,{average:7.85,count:3}),xp:up},onClose(){}}));
- assert.match(card,/Level up! You’re now Level 2/);
+ assert.doesNotMatch(card,/XP|Level up|streak/i,'XP and streaks go to the small reward card, not the result box');
  const page=renderToStaticMarkup(React.createElement(Stats,{name:'Mia',progress:{xp:320,level:3,levelXp:250,nextXp:450,ratingsToday:4,ratingCap:20,finished:1},mine:[{book:'a',chapter:1,score:9,date:'2026-11-10T10:00:00Z'}],books:[{id:'a',title:'Alpha',author:'X',chapter_count:3}],onOpen(){},onBrowse(){}}));
  assert.match(page,/Level 3/);assert.match(page,/320 XP/);assert.match(page,/130 XP to Level 4/);assert.match(page,/4 of 20 chapters earning XP/);
 });

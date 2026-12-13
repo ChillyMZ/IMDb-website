@@ -1196,3 +1196,15 @@ html{scroll-padding-top:72px}
 .platform.live-reader .hx-split i{display:block;height:100%}
 .platform.live-reader .hx-split .hx-loved{background:#006400}
 .platform.live-reader .hx-split .hx-disliked{background:#FF0000}
+/* Reward toast: streaks and badges as a small card at the top that never blocks the page */
+.reward-toasts{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;z-index:100;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;pointer-events:none}
+.reward-toast{display:flex;align-items:center;gap:12px;width:100%;max-width:360px;background:var(--surface,#fffdf8);border:1px solid var(--line-strong,#cfc6b6);border-radius:4px;padding:10px 14px;box-shadow:0 6px 20px rgba(28,26,23,.14);animation:rt-in .22s ease-out both,rt-out .2s ease-in 3.3s forwards}
+.rt-ic{flex:none;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--surface-2,#efe9dd)}
+.rt-flame{color:#d9480f}
+.rt-text{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rt-text b{font-size:15px;line-height:1.3;color:var(--paper,#1c1a17)}
+.rt-text small{font-size:14px;line-height:1.35;color:var(--muted,#6e675d)}
+@keyframes rt-in{from{opacity:0;transform:translateY(-8px)}}
+@keyframes rt-out{to{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.reward-toast{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 3.35s forwards}@keyframes rt-fade-in{from{opacity:0}}@keyframes rt-fade-out{to{opacity:0}}}
+.rt-xp{color:var(--accent,#2f6f78)}
