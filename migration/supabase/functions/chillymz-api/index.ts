@@ -1,6 +1,7 @@
 // Deployed automatically by .github/workflows/deploy-supabase-functions.yml when this folder changes on main. 
 import {searchRank,seriesOf} from './search-match.ts';
 import {readerPulse,type Pulse} from './pulse.ts';
+import {mostArgued} from './argued.ts';
 import {readerProgress,type Progress} from './progress.ts';
 import {readerBadges,type Badge} from './badges.ts';
 import {starterScores} from './starter-scores.ts';
@@ -80,7 +81,8 @@ async function home(req:Request){if(req.method!=='GET')throw new ApiError(405,'M
  const popular=all.filter((b:any)=>b.votes>=10&&b.average!==null).sort((a:any,b:any)=>b.average-a.average||b.votes-a.votes).slice(0,10);
  const charts=all.filter((b:any)=>b.rated>=3).sort((a:any,b:any)=>b.votes-a.votes).slice(0,12);
  const top=[...readers.entries()].sort((a,b)=>b[1].chapters-a[1].chapters).slice(0,10),lk=await looks(top.map(t=>t[0])),nums=await memberNumbers();
- return json(req,{popular:popular.map(({grid,...b}:any)=>b),charts,readers:top.map(([id,e])=>({id,name:(prof.get(id) as any).name,chapters:e.chapters,books:e.books.size,level:lk[id]?.level||1,member:nums.get(id)||null,look:lk[id]||null}))})}
+ const argued=mostArgued((ratings||[]).filter((r:any)=>byId.has(r.book)).map((r:any)=>({book:r.book,chapter:r.chapter,score:r.score/10}))).map(a=>{const {grid,...b}:any=all.find((x:any)=>x.id===a.book);return {...a,info:b}});
+ return json(req,{popular:popular.map(({grid,...b}:any)=>b),charts,argued,readers:top.map(([id,e])=>({id,name:(prof.get(id) as any).name,chapters:e.chapters,books:e.books.size,level:lk[id]?.level||1,member:nums.get(id)||null,look:lk[id]||null}))})}
 
 // Inner Circle: free membership for readers with an account. Member numbers follow sign-up order; the first 100 are founding members.
 const FOUNDING=100;

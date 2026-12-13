@@ -233,3 +233,5 @@ html[data-theme=dark] .platform.live-reader .since-card h2{color:#aaa294}
 html[data-theme=dark] .platform.live-reader .since-close{color:#aaa294}
 html[data-theme=dark] .platform.live-reader .since-card li button>span:last-child{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .since-card li button:focus-visible,html[data-theme=dark] .platform.live-reader .since-close:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .hx-argued button:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .hx-arg-body small{color:#aaa294}
