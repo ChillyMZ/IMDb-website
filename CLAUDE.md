@@ -7,7 +7,7 @@ Chapter-by-chapter book ratings. Next.js static export, deployed to GitHub Pages
 ## Working here
 
 - Build: `GITHUB_ACTIONS=true npx next build` (basePath `/IMDb-website`).
-- Tests: `node --test tests/static-auth.test.cjs tests/seo-pages.test.cjs tests/visit-analytics.test.cjs tests/reader-stats.test.cjs tests/catalogue-search.test.cjs tests/reminders.test.cjs`. The other test files need a database.
+- Tests: `node --test tests/static-auth.test.cjs tests/seo-pages.test.cjs tests/visit-analytics.test.cjs tests/reader-stats.test.cjs tests/catalogue-search.test.cjs tests/reminders.test.cjs tests/reader-pulse.test.cjs`. The other test files need a database.
 - Styles: add to `app/live/brand.css`, using the tokens in DESIGN.md.
 - Check every UI change on a 390px wide phone screen.
 - Local test runs talk to the live database: block or clean up any test ratings.
