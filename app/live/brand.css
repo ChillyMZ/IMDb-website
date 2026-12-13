@@ -1208,3 +1208,12 @@ html{scroll-padding-top:72px}
 @keyframes rt-out{to{opacity:0;transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.reward-toast{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 3.35s forwards}@keyframes rt-fade-in{from{opacity:0}}@keyframes rt-fade-out{to{opacity:0}}}
 .rt-xp{color:var(--accent,#2f6f78)}
+/* Diary and Profile for visitors without an account */
+.guest-tab{max-width:520px;margin:8px auto 24px;padding:24px 20px}
+.guest-tab .eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted,#6e675d)}
+.guest-tab h1{margin:0 0 6px}
+.guest-tab .gt-lead{margin:0 0 14px;font-size:16px;color:var(--text,#2a2723)}
+.platform.live-reader .guest-tab ul{list-style:disc;margin:0 0 20px;padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--text,#2a2723)}
+.guest-tab .p-primary{width:100%}
+.guest-tab .gt-note{margin:10px 0 0;font-size:14px;color:var(--muted,#6e675d);text-align:center}
+.platform.live-reader .guest-tab .gt-browse{display:block;margin:14px auto 0;border:0;border-radius:0;background:none;box-shadow:none;min-height:0;font-weight:500;padding:8px;font-size:15px;color:var(--accent,#2f6f78);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
