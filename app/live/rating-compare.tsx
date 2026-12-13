@@ -1,6 +1,6 @@
 "use client";
 import {scoreBand,scoreBands} from './score-bands';
-import {verdict,xpLine,chillymzLine,type Comparison} from './stats';
+import {verdict,chillymzLine,type Comparison} from './stats';
 
 // Score scale behind the two markers, built from the canonical bands (lowest first).
 const scale='linear-gradient(90deg,'+[...scoreBands].reverse().map((b,i,all)=>`${b.color} ${b.min*10}% ${(all[i+1]?.min??10)*10}%`).join(',')+')';
@@ -19,8 +19,7 @@ export default function RatingCompare({result,title,onClose,floating=false,onSha
   {other!==undefined&&<div className="rc-scale" style={{background:scale}} aria-hidden="true"><i className="rc-them" style={{left:other*10+'%'}}/><i className="rc-you" style={{left:result.mine*10+'%'}}/></div>}
   {result.chillymz!==undefined&&<p className="rc-cmz-line">{chillymzLine(result)}</p>}
   <p className="rc-verdict">{verdict(result)}{result.finished?' And that’s every chapter of this book rated!':''}</p>
-  {xpLine(result.xp)&&<p className={'rc-xp'+(result.xp?.levelUp?' level-up':'')}>{xpLine(result.xp)}</p>}
-  {!!result.streak&&<p className="rc-xp rc-streak">🔥 {result.streak}-day streak! +{50*Math.min(result.streak,10)} XP</p>}{!!result.badges?.length&&<p className="rc-xp rc-badge">Badge unlocked: {result.badges.join(', ')}</p>}
+  {/* XP, streak and badges show in the small reward card at the top of the screen, not here. */}
   {onTake&&<button type="button" className="rc-take" onClick={onTake}>Share this take to your story</button>}
   {result.finished&&onShare&&<button type="button" className="p-primary rc-share" onClick={onShare}>Share my grid to Instagram</button>}
   {result.othersCount>0&&<small className="rc-note">Based on {result.othersCount} other reader{result.othersCount===1?'':'s'}</small>}

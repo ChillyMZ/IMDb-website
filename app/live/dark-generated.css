@@ -237,3 +237,8 @@ html[data-theme=dark] .platform.live-reader .since-card li button>span:last-chil
 html[data-theme=dark] .platform.live-reader .since-card li button:focus-visible,html[data-theme=dark] .platform.live-reader .since-close:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .platform.live-reader .hx-argued button:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .platform.live-reader .hx-arg-body small{color:#aaa294}
+html[data-theme=dark] .reward-toast{background:var(--surface,#1e1b18);border:1px solid var(--line-strong,#4a443c)}
+html[data-theme=dark] .rt-ic{background:var(--surface-2,#28241f)}
+html[data-theme=dark] .rt-text b{color:var(--paper,#f3ede2)}
+html[data-theme=dark] .rt-text small{color:var(--muted,#aaa294)}
+html[data-theme=dark] .rt-xp{color:#7cc0c8}
