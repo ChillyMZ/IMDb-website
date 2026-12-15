@@ -1248,3 +1248,11 @@ html{scroll-padding-top:72px}
 .p-dialog .qr-slide.unset input[type=range]{opacity:.35}
 .p-dialog .qr-slide.unset input[type=range]:active{opacity:1}
 .p-dialog .qr-val{display:block;text-align:center;padding:6px 0;border-radius:4px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--muted)}
+
+/* Book page score: vote count beside the stars, weighted (IMDb) score under it */
+.board-count{font-family:var(--sans,inherit);font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.platform.live-reader .board-weighted{margin:8px 0 0;text-align:start}
+.platform.live-reader .board-weighted p{margin:0}
+.platform.live-reader .board-weighted .bw-line{font-size:15px;color:var(--text)}
+.platform.live-reader .board-weighted b{color:var(--paper);font-variant-numeric:tabular-nums}
+.platform.live-reader .board-weighted .bw-note{font-size:13px;color:var(--muted);line-height:1.4}
