@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {scoreBands} from './score-bands';
+import {SLIDER_MAX,toPos,toScore,pct,keyStep} from './slider-scale';
 
 type Rating={chapter:number;score:number};
 type Props={
@@ -54,7 +55,7 @@ export default function QuickRate({open,onClose,title,count,mine,save,onLimit,li
       <DialogDescription>Slide to score each chapter you remember, like 8.4 or 6.7, and skip the rest.</DialogDescription>
       <ol className="qr-list">{Array.from({length:count},(_,i)=>{const n=i+1,v=picked[n];return <li key={n}>
         <span className="qr-ch">C{n}</span>
-        <div className={'qr-slide'+(v===undefined?' unset':'')} style={{'--pct':(((v??7)-.1)/9.9*100)+'%','--band':v===undefined?'var(--line-strong)':band(v).color} as CSSProperties}><input type="range" min="0.1" max="10" step="0.1" value={v??7} aria-label={`Chapter ${n} score out of 10`} aria-valuetext={v===undefined?'Not rated':`${v.toFixed(1)} out of 10`} onChange={e=>pick(n,Math.round(Number(e.target.value)*10)/10)} onPointerUp={e=>{if(v===undefined)pick(n,Math.round(Number(e.currentTarget.value)*10)/10)}}/><b className="qr-val" style={v!==undefined?{background:band(v).color,color:band(v).text}:undefined}>{v===undefined?'–':v.toFixed(1)}</b></div>
+        <div className={'qr-slide'+(v===undefined?' unset':'')} style={{'--pct':pct(v??7)+'%','--band':v===undefined?'var(--line-strong)':band(v).color} as CSSProperties}><input type="range" min="0" max={SLIDER_MAX} step="1" value={toPos(v??7)} aria-label={`Chapter ${n} score out of 10`} aria-valuetext={v===undefined?'Not rated':`${v.toFixed(1)} out of 10`} onKeyDown={e=>{const nv=keyStep(e.key,v??7);if(nv!==null){e.preventDefault();pick(n,nv)}}} onChange={e=>pick(n,toScore(Number(e.target.value)))} onPointerUp={e=>{if(v===undefined)pick(n,toScore(Number(e.currentTarget.value)))}}/><b className="qr-val" style={v!==undefined?{background:band(v).color,color:band(v).text}:undefined}>{v===undefined?'–':v.toFixed(1)}</b></div>
       </li>})}</ol>
       <div className="qr-foot">
         <span role="status" className={'qr-note'+(status==='error'||status==='limited'||status==='quick'?' warn':'')}>{note}</span>
