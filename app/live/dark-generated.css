@@ -255,3 +255,4 @@ html[data-theme=dark] .platform.live-reader .reading-card .reading-remove:focus-
 html[data-theme=dark] .platform.live-reader .compare-toast .ct-actions button{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .compare-toast .ct-close{color:#aaa294}
 html[data-theme=dark] .platform.live-reader .compare-toast button:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .p-dialog.p-dialog .qr-slide input[type=range]:focus-visible{outline:2px solid #4f9aa3}

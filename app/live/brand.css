@@ -1237,3 +1237,14 @@ html{scroll-padding-top:72px}
 .reward-toast.compare-toast{animation:rt-in .22s ease-out both,rt-out .2s ease-in 4.8s forwards}
 .reward-toast.compare-toast.ct-long{animation:rt-in .22s ease-out both,rt-out .2s ease-in 9.8s forwards}
 @media (prefers-reduced-motion:reduce){.reward-toast.compare-toast{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 4.85s forwards}.reward-toast.compare-toast.ct-long{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 9.85s forwards}}
+
+/* Quick-rate: one slider per chapter (0.1–10, one decimal) so whole books don't come out as blocks of the same number. Same score-band track as the chapter slider. */
+.p-dialog .qr-slide{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px}
+.p-dialog.p-dialog .qr-slide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px!important;min-height:0!important;margin:17px 0!important;padding:0!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:linear-gradient(90deg,#800080 0 49.5%,#FF0000 49.5% 69.7%,#FFD700 69.7% 79.8%,#90EE90 79.8% 89.9%,#006400 89.9% 96.97%,#00E5FF 96.97% 100%)!important;touch-action:pan-y;cursor:pointer}
+.p-dialog .qr-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--band);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.p-dialog .qr-slide input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--band);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.p-dialog.p-dialog .qr-slide input[type=range]:focus{outline:none}
+.p-dialog.p-dialog .qr-slide input[type=range]:focus-visible{outline:2px solid #2f6f78;outline-offset:4px}
+.p-dialog .qr-slide.unset input[type=range]{opacity:.35}
+.p-dialog .qr-slide.unset input[type=range]:active{opacity:1}
+.p-dialog .qr-val{display:block;text-align:center;padding:6px 0;border-radius:4px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--muted)}
