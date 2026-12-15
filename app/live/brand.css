@@ -1269,3 +1269,7 @@ html{scroll-padding-top:72px}
 .platform.live-reader .board-weighted .bw-line{font-size:15px;color:var(--text)}
 .platform.live-reader .board-weighted b{color:var(--paper);font-variant-numeric:tabular-nums}
 .platform.live-reader .board-weighted .bw-note{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* Chapter rating dialog: big chapter number with the total, so readers always know where they are */
+.p-dialog.p-dialog h2.ch-title{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.15;letter-spacing:-0.01em;color:var(--paper);font-variant-numeric:tabular-nums}
+.p-dialog.p-dialog h2.ch-title .ch-of{font-size:22px;color:var(--muted)}
