@@ -66,5 +66,6 @@ add('El camino de los reyes',['The Way of Kings']);
 add('The Faithful and the Fallen',['Malice']);
 add('Farseer Realm of the Elderlings',["Assassin's Apprentice"]);
 add('Dorian Gray',['The Picture of Dorian Gray']);
+add('The Witcher Geralt',['Blood of Elves','Baptism of Fire','The Last Wish']);
 add('Stephen King',['It','The Shining','The Stand','Pet Sematary','’Salem’s Lot','11/22/63']);
 export function seriesOf(title:string){return SERIES[title.normalize('NFKC').toLowerCase().trim()]||''}
