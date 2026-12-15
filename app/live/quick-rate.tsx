@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '@/components/ui/dialog';
 import {scoreBands} from './score-bands';
 
@@ -15,7 +15,7 @@ type Props={
 
 const band=(v:number)=>scoreBands.find(b=>v>=b.min)||scoreBands[scoreBands.length-1];
 
-// Rate a whole finished book on one screen: tap a whole score per chapter, skip the rest.
+// Rate a whole finished book on one screen: slide an exact score (one decimal) per chapter, skip the rest.
 // Changes save on their own a moment after the last tap, so nothing is lost on close.
 export default function QuickRate({open,onClose,title,count,mine,save,onLimit,limitInfo}:Props){
   const [picked,setPicked]=useState<Record<number,number>>({});
@@ -51,11 +51,10 @@ export default function QuickRate({open,onClose,title,count,mine,save,onLimit,li
   return <Dialog open={open} onOpenChange={v=>{if(!v)void close()}}>
     <DialogContent className="p-dialog quick-rate">
       <DialogTitle>Quick-rate {title}</DialogTitle>
-      <DialogDescription>Tap a score for each chapter you remember and skip the rest. For exact scores like 8.4, open the chapter instead.</DialogDescription>
-      <ol className="qr-list">{Array.from({length:count},(_,i)=>{const n=i+1,v=picked[n],exact=v!==undefined&&!Number.isInteger(v);return <li key={n}>
+      <DialogDescription>Slide to score each chapter you remember, like 8.4 or 6.7, and skip the rest.</DialogDescription>
+      <ol className="qr-list">{Array.from({length:count},(_,i)=>{const n=i+1,v=picked[n];return <li key={n}>
         <span className="qr-ch">C{n}</span>
-        <div className="qr-scores" role="radiogroup" aria-label={`Chapter ${n} score`}>{Array.from({length:10},(_,j)=>{const s=j+1,on=v!==undefined&&Math.round(v)===s,b=band(s);
-          return <button key={s} type="button" role="radio" aria-checked={on} aria-label={`${s} out of 10`} className={on?'on':''} style={on?{background:b.color,color:b.text,borderColor:b.color}:undefined} onClick={()=>pick(n,s)}>{on&&exact?v.toFixed(1):s}</button>})}</div>
+        <div className={'qr-slide'+(v===undefined?' unset':'')} style={{'--pct':(((v??7)-.1)/9.9*100)+'%','--band':v===undefined?'var(--line-strong)':band(v).color} as CSSProperties}><input type="range" min="0.1" max="10" step="0.1" value={v??7} aria-label={`Chapter ${n} score out of 10`} aria-valuetext={v===undefined?'Not rated':`${v.toFixed(1)} out of 10`} onChange={e=>pick(n,Math.round(Number(e.target.value)*10)/10)} onPointerUp={e=>{if(v===undefined)pick(n,Math.round(Number(e.currentTarget.value)*10)/10)}}/><b className="qr-val" style={v!==undefined?{background:band(v).color,color:band(v).text}:undefined}>{v===undefined?'–':v.toFixed(1)}</b></div>
       </li>})}</ol>
       <div className="qr-foot">
         <span role="status" className={'qr-note'+(status==='error'||status==='limited'||status==='quick'?' warn':'')}>{note}</span>
