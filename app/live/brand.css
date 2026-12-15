@@ -1273,3 +1273,9 @@ html{scroll-padding-top:72px}
 /* Chapter rating dialog: big chapter number with the total, so readers always know where they are */
 .p-dialog.p-dialog h2.ch-title{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.15;letter-spacing:-0.01em;color:var(--paper);font-variant-numeric:tabular-nums}
 .p-dialog.p-dialog h2.ch-title .ch-of{font-size:22px;color:var(--muted)}
+
+/* Example previews: shown only while a thread or chapter has no real posts. Faded, dashed, labelled. */
+.example-preview{margin:10px 0;padding:10px 12px 4px;border:1px dashed var(--line-strong);border-radius:4px;opacity:.78}
+.example-preview .example-tag{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.example-preview .thread-replies{margin:6px 0}
+.example-preview .chapter-review{margin:0 0 8px}
