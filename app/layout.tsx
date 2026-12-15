@@ -22,5 +22,5 @@ export const metadata: Metadata = {
 export const viewport={themeColor:[{media:"(prefers-color-scheme: light)",color:"#2f6f78"},{media:"(prefers-color-scheme: dark)",color:"#151311"}]};
 
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}}/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap"/></head><body><SupabaseBootstrap/><a href="#main-content" className="skip-link">Skip to content</a>{children}<CookiePreferences/></body></html>;
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}}/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400..700;1,500&display=swap"/></head><body><SupabaseBootstrap/><a href="#main-content" className="skip-link">Skip to content</a>{children}<CookiePreferences/></body></html>;
 }
