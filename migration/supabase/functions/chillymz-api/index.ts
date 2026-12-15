@@ -156,12 +156,24 @@ async function moderation(req:Request){const u=(await who(req))!;if(req.method==
 
 // Notifications for the signed-in reader (last 30 days): new followers, replies to their discussions,
 // and friends who joined from their invite. Read/unread is tracked in the browser.
+async function wishesFilled(user:string,since:string,skip:string[]){
+ const [{data:asks,error:e1},{data:mine,error:e2},{data:fresh,error:e3}]=await Promise.all([db.from('search_queries').select('query,created').eq('reader',user).eq('results',0).gte('created',since).limit(100),db.from('books').select('id,title,created').eq('owner',user).in('status',['pending','filled']),db.from('books').select('id,title,author,created,approved_at').eq('status','approved').or(`created.gte.${since},approved_at.gte.${since}`).limit(500)]);
+ if(e1||e2||e3)return [];
+ const norm=(t:string)=>t.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim(),out=new Map<string,any>();
+ for(const b of fresh||[]){if(skip.includes(b.id))continue;const at=b.approved_at||b.created;
+  const req=(mine||[]).find((r:any)=>norm(r.title)===norm(b.title)&&r.created<at);
+  if(req){out.set(b.id,{id:'book:'+b.id,type:'book',at,user:b.id,name:'',title:b.title});continue}
+  const hay=((/^martin e\.? zoller$/i.test(String(b.author||'').trim())?b.author+' ChillyMZ':b.author||'')+' '+seriesOf(b.title)).trim();
+  if((asks||[]).some((q:any)=>norm(q.query).length>=4&&q.created<at&&searchRank(q.query,b.title,hay)!==null))out.set(b.id,{id:'found:'+b.id,type:'found',at,user:b.id,name:'',title:b.title})}
+ return [...out.values()]}
 async function notifications(req:Request){if(req.method!=='GET')throw new ApiError(405,'Method not allowed.');const u=(await who(req))!;const since=new Date(Date.now()-30*86400000).toISOString();
  const [{data:fol,error:e1},{data:posts,error:e2},{data:refs,error:e3},{data:added,error:e4}]=await Promise.all([db.from('follows').select('follower,created').eq('followee',u.id).gte('created',since).order('created',{ascending:false}).limit(50),db.from('discussions').select('id,title').eq('user',u.id),db.from('referrals').select('invitee,created').eq('inviter',u.id).gte('created',since).limit(50),db.from('books').select('id,title,approved_at').eq('owner',u.id).eq('status','approved').gte('approved_at',since).limit(20)]);if(e1||e2||e3||e4)throw e1||e2||e3||e4;
+ // Books that went public after this reader asked for them: a request filled by another copy, or a search that found nothing at the time.
+ const found=await wishesFilled(u.id,since,(added||[]).map((b:any)=>b.id));
  let replies:any[]=[];const titles=new Map((posts||[]).map((p:any)=>[p.id,p.title]));if(titles.size){const {data,error}=await db.from('comments').select('id,post,user,created').in('post',[...titles.keys()]).neq('user',u.id).gte('created',since).order('created',{ascending:false}).limit(50);if(error)throw error;replies=data||[]}
  const people=[...new Set([...(fol||[]).map((f:any)=>f.follower),...replies.map((r:any)=>r.user),...(refs||[]).map((r:any)=>r.invitee)])];const names=new Map<string,string>();
  if(people.length){const {data,error}=await db.from('profiles').select('id,name,anonymous').in('id',people);if(error)throw error;for(const p of data||[])names.set(p.id,p.anonymous?'A guest reader':p.name||'A reader')}
- const items=[...(added||[]).map((b:any)=>({id:'book:'+b.id,type:'book',at:b.approved_at,user:b.id,name:'',title:b.title})),...(fol||[]).map((f:any)=>({id:'follow:'+f.follower+':'+f.created,type:'follow',at:f.created,user:f.follower,name:names.get(f.follower)||'A reader'})),
+ const items=[...(added||[]).map((b:any)=>({id:'book:'+b.id,type:'book',at:b.approved_at,user:b.id,name:'',title:b.title})),...found,...(fol||[]).map((f:any)=>({id:'follow:'+f.follower+':'+f.created,type:'follow',at:f.created,user:f.follower,name:names.get(f.follower)||'A reader'})),
   ...replies.map((r:any)=>({id:'reply:'+r.id,type:'reply',at:r.created,user:r.user,name:names.get(r.user)||'A reader',post:r.post,title:titles.get(r.post)||'your discussion'})),
   ...(refs||[]).map((r:any)=>({id:'invite:'+r.invitee,type:'invite',at:r.created,user:r.invitee,name:names.get(r.invitee)||'A friend'}))].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,40);
  return json(req,{items})}
