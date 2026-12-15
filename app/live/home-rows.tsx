@@ -27,10 +27,13 @@ export function MiniGrid({grid}:{grid:(number|null)[]}){
 }
 // One request feeds both halves of the home page (top: Top rated + Top readers, rest: Chapter charts).
 let homeLoad:Promise<Home|null>|null=null;
-const loadHome=()=>homeLoad||(homeLoad=(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);return r.ok?j:null}catch{return null}finally{setTimeout(()=>{homeLoad=null},30000)}})());
+// The last copy is kept on the phone so a returning visitor sees the rows at once; the fresh copy replaces it when it arrives.
+const HOME_KEY='cmz-home-v1';
+const savedHome=():Home|null=>{try{const v=JSON.parse(localStorage.getItem(HOME_KEY)||'null');return v&&Date.now()-v.at<7*864e5?v.home:null}catch{return null}};
+const loadHome=()=>homeLoad||(homeLoad=(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);if(r.ok){try{localStorage.setItem(HOME_KEY,JSON.stringify({at:Date.now(),home:j}))}catch{}}return r.ok?j:null}catch{return null}finally{setTimeout(()=>{homeLoad=null},30000)}})());
 export default function HomeRows({onOpen,onOpenReader,part='top'}:{onOpen:(b:CatalogueBook,chapter?:number)=>void;onOpenReader?:(id:string)=>void;part?:'top'|'rest'}){
  const [d,setD]=useState<Home|null>(null);
- useEffect(()=>{let off=false;loadHome().then(j=>{if(j&&!off)setD(j)});return()=>{off=true}},[]);
+ useEffect(()=>{let off=false;const c=savedHome();if(c)setD(c);loadHome().then(j=>{if(j&&!off)setD(j)});return()=>{off=true}},[]);
  if(!d)return part==='top'?<div className="hx-rows-loading" aria-hidden="true"/>:null;
  const top=part==='top';
  return <div className="hx-rows">

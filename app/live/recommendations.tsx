@@ -11,10 +11,10 @@ type Pick={book:CatalogueBook;reason:string;score:number};
 const KEY='cmz-catalogue-all';
 
 async function allBooks():Promise<CatalogueBook[]>{
- try{const c=JSON.parse(sessionStorage.getItem(KEY)||'null');if(c&&Date.now()-c.at<10*60000)return c.books}catch{}
+ try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Date.now()-c.at<60*60000)return c.books}catch{}
  const out:CatalogueBook[]=[];
- for(let page=1;page<=20;page++){const r=await fetch('/api/catalogue?'+new URLSearchParams({q:'',sort:'Popular',page:String(page)}),{cache:'no-store'});if(!r.ok)break;const d=await r.json();out.push(...(d.books||[]));if(page>=(d.pages||1))break}
- try{sessionStorage.setItem(KEY,JSON.stringify({at:Date.now(),books:out}))}catch{}
+ for(let page=1;page<=20;page++){const r=await fetch('/api/catalogue?'+new URLSearchParams({q:'',sort:'Popular',page:String(page),per:'200'}),{cache:'no-store'});if(!r.ok)break;const d=await r.json();out.push(...(d.books||[]));if(page>=(d.pages||1))break}
+ try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),books:out}))}catch{}
  return out;
 }
 const fmt=(n:number)=>n.toFixed(1);
