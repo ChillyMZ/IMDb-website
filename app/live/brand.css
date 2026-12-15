@@ -1158,8 +1158,8 @@ html{scroll-padding-top:72px}
 .platform.live-reader .board-rate .quick-rate-link:focus-visible{outline:2px solid #2f6f78;outline-offset:2px;border-radius:2px}
 .p-dialog.p-dialog.quick-rate{display:flex!important;flex-direction:column;max-height:min(90dvh,820px);overflow:hidden;padding-bottom:0}
 .p-dialog.quick-rate h2{padding-right:48px;font-size:22px;line-height:1.25}
-.p-dialog .qr-list{list-style:none;margin:8px -20px 0;padding:4px 20px 8px;display:grid;gap:6px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
-.p-dialog .qr-list li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:6px}
+.p-dialog .qr-list{list-style:none;margin:8px -20px 0;padding:4px 20px 8px;display:grid;gap:0;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
+.p-dialog .qr-list li{display:block;padding:6px 0 2px;border-bottom:1px solid var(--line)}
 .p-dialog .qr-ch{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .p-dialog .qr-scores{display:flex;gap:3px}
 .p-dialog.p-dialog .qr-scores button{flex:1 1 0;min-width:0;height:38px;min-height:38px;padding:0;border:1px solid var(--line);border-radius:3px;background:var(--surface-2);color:var(--text);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:none;transition:transform .12s ease-out}
@@ -1239,15 +1239,28 @@ html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){.reward-toast.compare-toast{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 4.85s forwards}.reward-toast.compare-toast.ct-long{animation:rt-fade-in .15s ease-out both,rt-fade-out .15s ease-in 9.85s forwards}}
 
 /* Quick-rate: one slider per chapter (0.1–10, one decimal) so whole books don't come out as blocks of the same number. Same score-band track as the chapter slider. */
-.p-dialog .qr-slide{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px}
-.p-dialog.p-dialog .qr-slide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px!important;min-height:0!important;margin:17px 0!important;padding:0!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:linear-gradient(90deg,#800080 0 calc(14px + (100% - 28px)*0.2),#FF0000 calc(14px + (100% - 28px)*0.2) calc(14px + (100% - 28px)*0.52),#FFD700 calc(14px + (100% - 28px)*0.52) calc(14px + (100% - 28px)*0.68),#90EE90 calc(14px + (100% - 28px)*0.68) calc(14px + (100% - 28px)*0.84),#006400 calc(14px + (100% - 28px)*0.84) calc(14px + (100% - 28px)*0.952),#00E5FF calc(14px + (100% - 28px)*0.952) 100%)!important;touch-action:pan-y;cursor:pointer}
-.p-dialog .qr-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid var(--band);box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.p-dialog .qr-slide input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--band);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* Quick-rate rows: label and exact controls on top, a full-width bar underneath */
+.p-dialog .qr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.p-dialog .qr-ch{font-size:14px;font-weight:700;color:var(--paper);font-variant-numeric:tabular-nums}
+.p-dialog .qr-hint{font-size:13px;color:var(--muted)}
+.p-dialog .qr-ctrl{display:flex;align-items:center;gap:6px}
+.p-dialog.p-dialog .qr-step,.p-dialog.p-dialog .qr-clear{flex:none;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:3px;background:transparent;color:var(--text);font-size:20px;font-weight:600;line-height:1;box-shadow:none;transition:transform .12s ease-out}
+.p-dialog.p-dialog .qr-step:active,.p-dialog.p-dialog .qr-clear:active{transform:scale(.94)}
+.p-dialog.p-dialog .qr-step:disabled{opacity:.35}
+.p-dialog.p-dialog .qr-clear{border-color:transparent;color:var(--muted);font-size:24px}
+.p-dialog .qr-val{display:block;min-width:52px;text-align:center;padding:8px 0;border-radius:4px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.p-dialog .qr-slide{display:block}
+.p-dialog.p-dialog .qr-slide input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:14px!important;min-height:0!important;margin:12px 0 14px!important;padding:0!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:linear-gradient(90deg,#800080 0 calc(17px + (100% - 34px)*0.2),#FF0000 calc(17px + (100% - 34px)*0.2) calc(17px + (100% - 34px)*0.52),#FFD700 calc(17px + (100% - 34px)*0.52) calc(17px + (100% - 34px)*0.68),#90EE90 calc(17px + (100% - 34px)*0.68) calc(17px + (100% - 34px)*0.84),#006400 calc(17px + (100% - 34px)*0.84) calc(17px + (100% - 34px)*0.952),#00E5FF calc(17px + (100% - 34px)*0.952) 100%)!important;touch-action:pan-y;cursor:pointer}
+.p-dialog .qr-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--band);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.p-dialog .qr-slide input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--band);box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .p-dialog.p-dialog .qr-slide input[type=range]:focus{outline:none}
 .p-dialog.p-dialog .qr-slide input[type=range]:focus-visible{outline:2px solid #2f6f78;outline-offset:4px}
-.p-dialog .qr-slide.unset input[type=range]{opacity:.35}
-.p-dialog .qr-slide.unset input[type=range]:active{opacity:1}
-.p-dialog .qr-val{display:block;text-align:center;padding:6px 0;border-radius:4px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--muted)}
+.p-dialog .qr-list li.unset .qr-slide input[type=range]{opacity:.4}
+.p-dialog .qr-list li.unset .qr-slide input[type=range]:active{opacity:1}
+.p-dialog.p-dialog .qr-cancel{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:3px;background:transparent;color:var(--text);font-size:15px;font-weight:600;box-shadow:none}
+.p-dialog .qr-foot .p-primary{min-height:44px;flex:none}
+.p-dialog .qr-foot .p-primary:disabled{opacity:.45}
+@media(prefers-reduced-motion:reduce){.p-dialog.p-dialog .qr-step,.p-dialog.p-dialog .qr-clear{transition:none}}
 
 /* Book page score: vote count beside the stars, weighted (IMDb) score under it */
 .board-count{font-family:var(--sans,inherit);font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
