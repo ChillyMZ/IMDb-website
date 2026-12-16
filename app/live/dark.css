@@ -12,3 +12,8 @@ html[data-theme=dark] .platform.live-reader,html[data-theme=dark] .p-dialog{
 html[data-theme=dark] .platform.live-reader :is(button,a,[role=tab],summary):focus-visible,
 html[data-theme=dark] .platform.live-reader .hx-try button:focus-visible{outline-color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .hx-readers li:first-child .hx-avatar i{color:#1c1a17}
+:root[data-theme="dark"] .idea-status.st-planned,:root[data-theme="dark"] .poll-result.lead i{background:#1f3a3e;color:#a9dbe0}
+:root[data-theme="dark"] .idea-status.st-done{background:#1f3a1f;color:#b7e3b7}
+:root[data-theme="dark"] .idea-status.st-declined{background:#3e2421;color:#f0c2bb}
+:root[data-theme="dark"] .idea-status.st-review{background:#3a321b;color:#ecd9a0}
+:root[data-theme="dark"] .ideas-err{color:#f2b8b5}
