@@ -1341,3 +1341,37 @@ html{scroll-padding-top:72px}
 .yr-teaser{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 .yr-teaser p{margin:0;flex:1 1 200px}
 .yr-teaser .wr-close{background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:inherit;padding:4px 8px;min-width:44px;min-height:44px}
+/* Chapter of the Week */
+.cotw{margin:0 0 16px}
+.cotw-main{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.cotw-cover{all:unset;cursor:pointer;display:block;width:72px;aspect-ratio:2/3;border-radius:3px;overflow:hidden}
+.cotw-cover:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cotw h2{margin:0 0 6px;font-size:22px;line-height:1.25;text-wrap:balance}
+.cotw h2 span{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;font-weight:600;color:var(--muted);margin-top:2px}
+.cotw-stat{margin:0 0 10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cotw-score{font-style:normal;font-weight:700;padding:1px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+.cotw-btn{width:100%}
+.cotw-last{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.cotw-edit{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cotw-edit label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.yr-open{min-height:40px}
+/* Add to Home Screen prompt (after the third rating, once) */
+.a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:16px 16px 12px;box-shadow:0 8px 24px rgba(28,26,23,.14)}
+@media (prefers-reduced-motion:no-preference){.a2hs{animation:a2hs-in .22s ease-out both}}
+@keyframes a2hs-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.a2hs h2{margin:0 32px 6px 0;font-size:20px;line-height:1.25}
+.a2hs p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--text)}
+.a2hs ol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.6}
+.a2hs .a2hs-note{color:var(--muted)}
+.a2hs-x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+.a2hs-btn{width:100%;min-height:40px}
+.a2hs-later{all:unset;cursor:pointer;display:block;margin:8px auto 0;padding:6px 8px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.a2hs-later:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cotw-edit input{font-size:16px;min-height:40px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);color:var(--text)}
+.cotw-cover{width:72px;height:108px}
+.cotw-cover>*{width:100%!important;height:100%!important;max-width:100%!important}
+.cotw-cover img{width:100%!important;height:100%!important;object-fit:cover}
+.a2hs ol{list-style:decimal!important}
+.a2hs ol li{display:list-item!important}
+.a2hs .a2hs-later{border:0!important;background:none!important;box-shadow:none!important;min-height:0}
+.platform.live-reader .cotw-cover{padding:0!important;border:0!important;background:none!important;min-height:0!important;box-shadow:none!important;width:72px!important;height:108px!important}

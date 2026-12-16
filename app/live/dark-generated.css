@@ -262,3 +262,5 @@ html[data-theme=dark] .owner-edit-btn{color:#7cc0c8}
 html[data-theme=dark] .goal-presets button.on{border-color:#4f9aa3!important;color:var(--on-accent)!important}
 html[data-theme=dark] .goal-remove,html[data-theme=dark] .goal-change{color:#7cc0c8}
 html[data-theme=dark] .goal-remove:focus-visible,html[data-theme=dark] .goal-change:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .cotw-cover:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .a2hs-later:focus-visible{outline:2px solid #4f9aa3}

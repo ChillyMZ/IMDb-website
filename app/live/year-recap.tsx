@@ -87,5 +87,5 @@ export function YearRecapTeaser({mine,year,onOpen}:{mine:Rating[];year:number;on
  const key='cmz-yr-teaser-'+year,[hidden,setHidden]=useState(()=>{try{return !!localStorage.getItem(key)}catch{return false}});
  const n=useMemo(()=>mine.filter(r=>new Date(r.date).getFullYear()===year).length,[mine,year]);
  if(hidden||!n)return null;
- return <div className="p-panel yr-teaser"><p><b>Your {year} recap is ready.</b> {n.toLocaleString()} {n===1?'chapter':'chapters'} rated this year.</p><button type="button" className="p-primary" onClick={onOpen}>See my {year}</button><button type="button" className="wr-close" aria-label="Dismiss recap" onClick={()=>{try{localStorage.setItem(key,'1')}catch{}setHidden(true)}}>×</button></div>;
+ return <div className="p-panel yr-teaser"><p><b>Your {year} recap is ready.</b> {n.toLocaleString()} {n===1?'chapter':'chapters'} rated this year.</p><button type="button" className="yr-open" onClick={onOpen}>See my {year}</button><button type="button" className="wr-close" aria-label="Dismiss recap" onClick={()=>{try{localStorage.setItem(key,'1')}catch{}setHidden(true)}}>×</button></div>;
 }
