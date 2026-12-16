@@ -1298,3 +1298,46 @@ html{scroll-padding-top:72px}
 @media(max-width:640px){.platform.live-reader .reader-rename{grid-column:1/-1;width:100%}}
 .owner-edit-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 10px;font-size:14px;color:var(--accent);background:transparent;border:1px solid var(--line-strong);border-radius:3px;white-space:nowrap;flex-shrink:0}
 .owner-edit-btn:hover{background:var(--surface-2)}
+/* Yearly reading goal */
+.goal-card{margin:0 0 16px}
+.goal-kicker{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.goal-card h2,.year-recap h2{margin:4px 0 12px}
+.goal-card h2 b{font-weight:600;font-variant-numeric:tabular-nums}
+.goal-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.goal-presets button{min-width:56px;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px!important;background:transparent;color:var(--text);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.goal-presets button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
+.goal-custom{display:grid;gap:4px;max-width:200px;font-size:14px;color:var(--muted)}
+.goal-custom input{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);color:var(--text)}
+.goal-note{font-size:14px;color:var(--muted);margin:10px 0}
+.goal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.goal-remove,.goal-change{all:unset;cursor:pointer;display:inline-block;margin-top:12px;padding:6px 2px;font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.goal-remove{color:var(--muted)}
+.goal-remove:focus-visible,.goal-change:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.goal-bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.goal-bar span{display:block;height:100%;background:var(--accent);transform-origin:left center;transition:transform .25s ease-out}
+.goal-meta{margin:8px 0 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.goal-cheer{margin:12px 0 0;padding:10px 12px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.goal-cheer{animation:goal-cheer .6s ease-out both}}
+@keyframes goal-cheer{0%{opacity:0;transform:scale(.96)}60%{opacity:1;transform:scale(1.02)}100%{transform:scale(1)}}
+.goal-books{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.goal-books li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.goal-books li b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goal-books li span{color:var(--muted);flex-shrink:0}
+.goal-books .goal-more{color:var(--muted)}
+/* Annual recap */
+.year-recap{margin:0 0 16px}
+.yr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(min-width:600px){.yr-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.yr-stats div{background:var(--surface-2);border-radius:4px;padding:12px 10px;display:flex;flex-direction:column}
+.yr-stats b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.yr-stats span{font-size:13px;color:var(--muted)}
+.yr-list{margin:0 0 14px;display:grid;gap:10px}
+.yr-list div{display:grid;gap:2px}
+.yr-list dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.yr-list dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.yr-list dd span{color:var(--muted)}
+.yr-score{font-style:normal;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:6px}
+.yr-share{width:100%}
+.yr-teaser{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.yr-teaser p{margin:0;flex:1 1 200px}
+.yr-teaser .wr-close{background:none;border:0;font-size:1.4rem;line-height:1;cursor:pointer;color:inherit;padding:4px 8px;min-width:44px;min-height:44px}
