@@ -1417,3 +1417,67 @@ html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){.cs-tile{transition:none}}
 .platform.live-reader .cs-avg{all:unset;cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:-4px 0 4px;min-height:32px;display:inline-flex;align-items:center}
 .platform.live-reader .cs-avg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Community switch: Discussions | Ideas & polls */
+.comm-switch{display:flex;gap:4px;padding:4px;margin:0 0 16px;background:var(--surface-2);border-radius:999px;width:max-content;max-width:100%}
+.platform.live-reader .comm-switch button{border:0!important;background:transparent!important;border-radius:999px!important;padding:8px 16px!important;min-height:40px;font-size:14px;font-weight:600;color:var(--muted)!important}
+.platform.live-reader .comm-switch button.on{background:var(--surface)!important;color:var(--paper)!important;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* Ideas & polls */
+.ideas{max-width:760px}
+.ideas-head p{color:var(--muted);font-size:15px;line-height:1.5;margin:6px 0 18px}
+.ideas-err{color:#b3261e}
+.ideas-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 10px}
+.ideas-bar h2{margin:0}
+.platform.live-reader .ideas-bar .p-primary{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ideas-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.ideas-filters::-webkit-scrollbar{display:none}
+.platform.live-reader .ideas-filters button{flex-shrink:0;border-radius:999px!important;padding:6px 12px!important;min-height:34px;font-size:13px;border:1px solid var(--line-strong)!important;background:transparent!important;color:var(--text)!important}
+.platform.live-reader .ideas-filters button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
+.ideas-sort{display:flex;gap:6px;margin-inline-start:auto;padding-inline-start:8px}
+.ideas-list,.ideas-corrections ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.idea,.correction,.poll{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+.idea.held{opacity:.7;border-style:dashed}
+.platform.live-reader .idea-vote{flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:48px;min-height:56px;padding:4px!important;border:1px solid var(--line-strong)!important;border-radius:4px!important;background:transparent!important;color:var(--text)!important;align-self:flex-start}
+.platform.live-reader .idea-vote b{font-size:15px;font-variant-numeric:tabular-nums}
+.platform.live-reader .idea-vote.on{border-color:var(--accent)!important;background:var(--accent)!important;color:var(--on-accent)!important}
+.idea-body{min-width:0;flex:1}
+.idea-body h3{font-family:inherit;font-size:16px;font-weight:600;margin:4px 0;line-height:1.35;overflow-wrap:break-word}
+.idea-body p,.correction p{font-size:14px;line-height:1.5;margin:4px 0;color:var(--text);overflow-wrap:break-word}
+.idea-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--muted);align-items:center}
+.idea-status{font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface-2);color:var(--text)}
+.idea-status.st-planned{background:#dcebed;color:#1d4b52}
+.idea-status.st-done{background:#dcefdc;color:#1c4a1c}
+.idea-status.st-declined{background:#efe3e1;color:#6a2a22}
+.idea-status.st-review{background:#f3ecd8;color:#5a4610}
+.idea-note{background:var(--surface-2);border-radius:4px;padding:6px 8px}
+.idea-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.platform.live-reader .idea-actions button{font-size:13px;padding:4px 10px!important;min-height:32px}
+.idea-edit{margin-top:8px}
+.platform.live-reader .idea-hide{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+.ideas-empty{color:var(--muted);font-size:14px}
+.ideas-corrections{margin-top:28px}
+.correction{flex-direction:column;gap:4px}
+.correction s{color:var(--muted)}
+.correction-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.correction-act input{flex:1 1 180px;min-width:0;font-size:16px}
+.platform.live-reader .correction-act button{display:inline-flex;align-items:center;gap:4px}
+.polls{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.poll{flex-direction:column;gap:8px}
+.poll-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.poll h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px;line-height:1.3;margin:0}
+.poll ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.platform.live-reader .poll-option,.platform.live-reader .poll-result{width:100%;text-align:start;min-height:44px;padding:10px 12px!important;border:1px solid var(--line-strong)!important;border-radius:3px!important;background:transparent!important;color:var(--text)!important;font-size:15px}
+.platform.live-reader .poll-result{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;isolation:isolate}
+.poll-result i{position:absolute;inset:0;background:var(--surface-2);transform-origin:left;z-index:-1;transition:transform .25s ease-out}
+.poll-result.lead i{background:#dcebed}
+.poll-result span{display:flex;align-items:center;gap:6px;min-width:0}
+.poll-result b{font-variant-numeric:tabular-nums}
+.platform.live-reader .poll-result.mine{border-color:var(--accent)!important}
+.poll-total{font-size:13px;color:var(--muted);margin:0}
+.poll-new{margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){.poll-result i{transition:none}}
+.platform.live-reader .ideas .live-form label,.idea-dialog .live-form label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px;font-size:14px;font-weight:600}
+.idea-dialog .live-form{display:flex;flex-direction:column;gap:14px;background:none;border:0;padding:0}
+.idea-dialog input,.idea-dialog textarea,.ideas .live-form input,.ideas .live-form textarea{font-size:16px;width:100%}
+.ideas-head h1{margin:0}
