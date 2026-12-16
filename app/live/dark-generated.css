@@ -264,3 +264,4 @@ html[data-theme=dark] .goal-remove,html[data-theme=dark] .goal-change{color:#7cc
 html[data-theme=dark] .goal-remove:focus-visible,html[data-theme=dark] .goal-change:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .cotw-cover:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .a2hs-later:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .we-preview iframe{background:#151311}
