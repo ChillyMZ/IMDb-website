@@ -6,10 +6,11 @@ import BookArt from './book-art';
 import {scoreBand} from './score-bands';
 import type {CatalogueBook} from './catalogue';
 import Avatar,{type Look} from './avatar';
+import {UpcomingCritic,type Upcoming} from './critic-score';
 type Card=CatalogueBook&{average:number|null;votes:number;rated:number;week:number;grid?:(number|null)[]};
 type Reader={id:string;name:string;chapters:number;books:number;level:number;member?:number|null;look?:Look|null};
 type Argued={book:string;chapter:number;count:number;average:number;loved:number;disliked:number;info:Card};
-type Home={popular:Card[];charts:Card[];readers:Reader[];argued?:Argued[]};
+type Home={upcoming?:Upcoming[];popular:Card[];charts:Card[];readers:Reader[];argued?:Argued[]};
 // Home page in rows: a search hero, books rated most this week, chapter-grid previews and the week's top readers.
 export function HomeHero({onOpen}:{onOpen:(b:CatalogueBook)=>void}){
  const [q,setQ]=useState(''),[hits,setHits]=useState<CatalogueBook[]>([]),box=useRef<HTMLDivElement>(null);
@@ -39,6 +40,7 @@ export default function HomeRows({onOpen,onOpenReader,part='top'}:{onOpen:(b:Cat
  return <div className="hx-rows">
   {top&&d.popular.length>0&&<section className="hx-row" aria-labelledby="hx-pop"><div className="hx-head"><h2 id="hx-pop">Top rated</h2><p>Weighted by how many readers rated each book, so a few perfect scores can’t top the list.</p></div>
    <ol className="hx-scroll hx-ranked">{d.popular.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpen(b)} aria-label={`${i+1}. ${b.title}`}><span className="hx-rank" aria-hidden="true">{i+1}</span><span className="hx-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.average!==null?`★ ${b.average.toFixed(1)} · `:''}{b.votes} ratings</small></button></li>)}</ol></section>}
+  {top&&!!d.upcoming?.length&&<UpcomingCritic items={d.upcoming} onOpen={b=>onOpen(b)}/>}
   {!top&&!!d.argued?.length&&<section className="hx-row" aria-labelledby="hx-argued"><div className="hx-head"><h2 id="hx-argued">Most argued chapters</h2><p>Readers can’t agree on these. Open one and say where you stand.</p></div>
    <ul className="hx-argued">{d.argued.map(a=><li key={a.book+a.chapter}><button type="button" onClick={()=>onOpen(a.info as unknown as CatalogueBook,a.chapter)}><span className="hx-cover"><BookArt book={a.info as unknown as CatalogueBook}/></span><span className="hx-arg-body"><b>{a.info.title} · Chapter {a.chapter}</b><span className="hx-split" aria-label={`${a.loved}% gave 8 or more, ${a.disliked}% gave under 7`}><i className="hx-loved" style={{width:a.loved+'%'}}/><i className="hx-mid" style={{width:Math.max(0,100-a.loved-a.disliked)+'%'}}/><i className="hx-disliked" style={{width:a.disliked+'%'}}/></span><small>{a.loved}% loved it · {a.disliked}% didn’t · {a.count} ratings</small></span></button></li>)}</ul></section>}
   {!top&&d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
