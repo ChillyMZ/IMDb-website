@@ -1571,8 +1571,6 @@ html{scroll-padding-top:72px}
 .cs-soon{font-size:19px}
 
 /* Home: critic row covers match the other rows */
-.hx-upcoming button{width:120px}
-.hx-upcoming .hx-cover{width:100%}
 
 /* Catalogue on phones: search on its own row, filters side by side, three books per row */
 @media(max-width:600px){
@@ -1661,3 +1659,9 @@ html{scroll-padding-top:72px}
 @keyframes rx-bar{to{transform:scaleX(1)}}
 @keyframes rx-fade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rx-in,.rx-months i,.rx-bands i{animation:none;opacity:1;transform:none}.rx-kicker.rx-in{opacity:.75}.rx-bars i.now{animation:none;transform:scaleX(1)}.rx-backdrop{animation:none}.rx-phone{transition:none}}
+/* Critic scores coming soon: compact cards, not full covers */
+.platform.live-reader .hx-scroll.hx-upcoming{gap:10px}
+.platform.live-reader .hx-scroll.hx-upcoming button{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;width:230px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.platform.live-reader .hx-scroll.hx-upcoming .hx-cover{grid-row:1/3;width:44px;margin:0;border-radius:3px;box-shadow:none}
+.platform.live-reader .hx-scroll.hx-upcoming b{font-size:14px;align-self:end;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.platform.live-reader .hx-scroll.hx-upcoming small{align-self:start;color:var(--accent);font-weight:600}
