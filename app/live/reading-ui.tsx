@@ -10,7 +10,7 @@ export function useReadingList(){const [ids,setIds]=useState<ReadingBook[]>([]);
 export function ReadingToggle({book}:{book:ReadingBook}){
  const list=useReadingList(),id=book.id,on=list.some(b=>b.id===id);
  return <button type="button" className={'reading-toggle'+(on?' on':'')} aria-pressed={on} onClick={()=>{if(on){removeReading(id)}else{addReading(book);trackEvent('click',{code:'reading_add'})}}}>
-  {on?'Saved for your next visit · Undo':'Reading this now? Save it for next time'}
+  {on?'✓ Saved for later':'Save for later'}
  </button>;
 }
 

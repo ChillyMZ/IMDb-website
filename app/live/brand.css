@@ -563,7 +563,7 @@ body:has(.live-reader) .cookie-banner>p:last-child,body:has(.authors) .cookie-ba
 .platform.live-reader .talk-filters select{height:42px;border-radius:999px}
 .platform.live-reader .talk-topics{gap:8px!important;margin:10px 0 16px!important;padding-bottom:4px}
 .platform.live-reader .talk-topics button{padding:6px 14px!important;min-height:34px!important;border:1px solid var(--line-strong)!important;border-radius:999px!important;background:var(--surface)!important;color:var(--text)!important;font-size:13px!important;box-shadow:none!important}
-.platform.live-reader .talk-topics button[aria-pressed=true]{background:var(--paper)!important;border-color:var(--paper)!important;color:#fff!important}
+.platform.live-reader .talk-topics button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
 /* Cards */
 .platform.live-reader .talk-card{display:block!important;margin:0 0 12px;padding:16px 18px 10px!important;background:var(--surface);border:1px solid var(--line)!important;border-radius:12px;transition:border-color .15s,box-shadow .15s}
 .platform.live-reader .talk-card:hover{border-color:var(--line-strong)!important;box-shadow:0 4px 18px rgba(28,26,23,.06)}
@@ -1558,3 +1558,35 @@ html{scroll-padding-top:72px}
 .parts-name b{font-size:15px;color:var(--paper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .parts-name small{font-size:13px;color:var(--muted)}
 .parts-score{flex-shrink:0;min-width:44px;text-align:center;font-weight:700;font-size:15px;border-radius:999px;padding:4px 10px;background:var(--surface-2);font-variant-numeric:tabular-nums}
+
+/* Polish pass: book page actions as one chip row */
+.platform.live-reader .board-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.platform.live-reader .board-more.solo{margin-top:14px;justify-content:flex-start}
+.platform.live-reader .board-rate .board-more .quick-rate-link,.platform.live-reader .board-rate .board-more .reading-toggle,.platform.live-reader .board-more .quick-rate-link{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;color:var(--text);text-decoration:none;white-space:nowrap}
+.platform.live-reader .board-more .reading-toggle.on{border-color:var(--accent);color:var(--accent)}
+.platform.live-reader .board-more button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.platform.live-reader .board-rate{gap:10px}
+
+/* Critic tiles: calmer when there's no score */
+.cs-soon{font-size:19px}
+
+/* Home: critic row covers match the other rows */
+.hx-upcoming button{width:120px}
+.hx-upcoming .hx-cover{width:100%}
+
+/* Catalogue on phones: search on its own row, filters side by side, three books per row */
+@media(max-width:600px){
+ .platform.live-reader .catalogue-search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}
+ .platform.live-reader .catalogue-search>label:first-child{grid-column:1/-1}
+ .platform.live-reader .catalogue-add{display:none!important}
+ .platform.live-reader .p-books{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important}
+ .platform.live-reader .p-tile>b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .platform.live-reader .p-tile small{font-size:12px;line-height:1.3}
+ .platform.live-reader .p-tile small:not(.p-tile-score){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* Row under the chapter grid: one primary, quiet download */
+.grid-actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:14px 0 6px}
+.grid-actions .grid-export{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.grid-progress{display:flex;flex-direction:column;gap:6px;margin:14px 0 18px;font-size:14px;color:var(--muted)}
+.grid-progress progress{width:100%;max-width:360px;height:6px}
+@media (max-width:480px){.grid-actions>button{flex:1 1 auto}}

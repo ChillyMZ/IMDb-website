@@ -39,27 +39,27 @@ export default function ReaderStats({name,progress,mine,books,onOpen,onBrowse}:P
   finally{setBusy(false)}
  }
  if(!s.total)return <section className="reader-stats"><div className="rs-head"><div><h1>Reading stats</h1></div></div><div className="p-panel"><p>Rate your first chapter and your reading stats will appear here: favourite chapters, harshest takes, streaks and a card you can share.</p><button className="p-primary" onClick={onBrowse}>Find a book to rate</button></div></section>;
- const recent=showAll?s.recent:s.recent.slice(0,15);
+ const recent=showAll?s.recent:s.recent.slice(0,6);
  const bookList=<article className="p-panel rs-reading"><h2>Your books</h2>{s.progress.map(p=>{const next=nextUnrated(p.book.chapter_count,mine.filter(r=>r.book===p.book.id));return <button type="button" key={p.book.id} className="rs-book" onClick={()=>onOpen(p.book.id,next)}><span className="rs-name">{p.book.title}</span><span className="rs-sub">{p.finished?'Finished · ':''}{p.rated} / {p.book.chapter_count} chapters · avg {p.average.toFixed(1)}</span><progress value={p.rated} max={p.book.chapter_count}/>{next>0&&<span className="rs-next">Continue · Chapter {next}</span>}</button>})}</article>;
  return <section className="reader-stats rs-layout">
   <div className="rs-head">
    <div><h1>Reading stats</h1><p className="rs-sub">{name||'Reader'}</p></div>
    <div className="rs-actions">
-    {canShare&&<button className="p-primary" disabled={busy} onClick={()=>card(true)}>Share stats card</button>}
-    <button className={canShare?'':'p-primary'} disabled={busy} onClick={()=>card(false)}>{busy?'Creating image…':'Download stats card'}</button>
+    {canShare&&<button disabled={busy} onClick={()=>card(true)}>Share stats card</button>}
+    <button disabled={busy} onClick={()=>card(false)}>{busy?'Creating image…':'Download stats card'}</button>
    </div>
   </div>
   {message&&<p role="status" className="rs-message">{message}</p>}
   <dl className="rs-summary">
    <div><dt>Chapters rated</dt><dd>{s.total}</dd></div>
-   <div><dt>Books</dt><dd>{s.books}{s.finished>0&&<small> · {s.finished} finished</small>}</dd></div>
+   <div><dt>Books started</dt><dd>{s.books}{s.finished>0&&<small> · {s.finished} finished</small>}</dd></div>
    <div><dt>Average score</dt><dd>{s.average?.toFixed(2)??'—'}</dd></div>
    <div><dt>Day streak</dt><dd>{s.current}<small> · best {s.best}</small></dd></div>
   </dl>
   <div className="rs-columns">
    <div className="rs-main">
     {bookList}
-    <article className="p-panel"><h2>Diary</h2><ol className="rs-list">{recent.map(r=><li key={r.book+r.chapter}>{chapterRow(r,new Date(r.date).toLocaleDateString())}</li>)}</ol>{s.recent.length>15&&<button type="button" onClick={()=>setShowAll(v=>!v)}>{showAll?'Show fewer':'Show all '+s.recent.length+' ratings'}</button>}</article>
+    <article className="p-panel"><h2>Diary</h2><ol className="rs-list">{recent.map(r=><li key={r.book+r.chapter}>{chapterRow(r,new Date(r.date).toLocaleDateString())}</li>)}</ol>{s.recent.length>6&&<button type="button" onClick={()=>setShowAll(v=>!v)}>{showAll?'Show fewer':'Show all '+s.recent.length+' ratings'}</button>}</article>
    </div>
    <aside className="rs-side">
     {progress&&<article className="p-panel rs-level-panel"><h2>Your level</h2><Level p={progress}/></article>}

@@ -82,6 +82,7 @@ html[data-theme=dark] .platform.live-reader .top3-edit button.picking .top3-cove
 html[data-theme=dark] .platform.live-reader .talk-composer:hover{border-color:#4f9aa3!important}
 html[data-theme=dark] .platform.live-reader .tc-post{color:#fff}
 html[data-theme=dark] .platform.live-reader .talk-avatar{color:#fff!important}
+html[data-theme=dark] .platform.live-reader .talk-topics button[aria-pressed=true]{border-color:#4f9aa3!important;color:var(--on-accent)!important}
 html[data-theme=dark] .platform.live-reader .talk-card:hover{box-shadow:0 4px 18px rgba(255,255,255,.07)}
 html[data-theme=dark] .platform.live-reader .tc-topic{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .tc-spoiler{background:#3a1d1a;color:#ef8a7e}
@@ -284,3 +285,5 @@ html[data-theme=dark] .ci-desc summary{color:#7cc0c8}
 html[data-theme=dark] .ci-edit summary{color:#7cc0c8}
 html[data-theme=dark] .manga-pill{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .parts-list button:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .board-more .reading-toggle.on{border-color:#4f9aa3;color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .board-more button:focus-visible{outline:2px solid #4f9aa3}
