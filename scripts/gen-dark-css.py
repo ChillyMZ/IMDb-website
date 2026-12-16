@@ -13,7 +13,7 @@ BG={'#fffdf8':'#1e1b18','#f6f2ea':'#151311','#efe9dd':'#28241f','#efe8dc':'#2824
 BORDER={'var(--accent)':'#4f9aa3','var(--accent-dark)':'#4f9aa3','#e4ddd0':'#34302a','#cfc6b6':'#4a443c','#d8d0c2':'#3f3a33','#f6f1e7':'#1e1b18','#f6f2ea':'#151311','#fffdf8':'#1e1b18','#fff':'#1e1b18',
  '#2f6f78':'#4f9aa3','#f0c9a8':'#6a3d22','#f0b48a':'#6a3d22','rgba(31,27,22,.1)':'rgba(255,255,255,.1)','rgba(31,27,22,.25)':'rgba(255,255,255,.2)','rgba(28,26,23,.25)':'rgba(255,255,255,.2)'}
 SHADOW={'#fffdf8':'#1e1b18','#fff':'#1e1b18','#f6f2ea':'#151311','rgba(28,26,23,.06)':'rgba(255,255,255,.07)','rgba(28,26,23,.08)':'rgba(255,255,255,.08)','#e4ddd0':'#34302a'}
-SKIP=re.compile(r'ea-|founder|frame-(?!list)|band|score-|rs-tick-|sc-|streak-celebrate|hexart|rate-slider input\[type=range\]::|switch\]::after|cookie')
+SKIP=re.compile(r'ea-|rx-|founder|frame-(?!list)|band|score-|rs-tick-|sc-|streak-celebrate|hexart|rate-slider input\[type=range\]::|switch\]::after|cookie')
 COL=re.compile(r'var\(--accent(?:-dark)?(?:,[^)]*)?\)|#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)')
 def kind(n):
   if n in('color','fill','stroke','caret-color','-webkit-text-fill-color','text-decoration-color'):return TEXT

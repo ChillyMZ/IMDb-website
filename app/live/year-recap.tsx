@@ -1,15 +1,16 @@
 'use client';
 // Annual recap ("your year in chapters"): shown from 1 December to 31 January for the year
 // that's ending. Built from the reader's own ratings; shareable as a story image.
-import {useMemo,useState} from 'react';
-import {scoreBand} from './score-bands';
+import {useEffect,useMemo,useState} from 'react';
+import {RecapStory} from './recap-story';
+import {scoreBand,scoreBands} from './score-bands';
 import {shareStory} from './story-card';
 import {finishedBooks,finishedIn,type Finished} from './reading-goal';
 
 type Rating={book:string;chapter:number;score:number;date:string};
-type Book={id:string;title:string;author:string;chapter_count:number;status?:string};
+type Book={id:string;title:string;author:string;chapter_count:number;status?:string;cover?:string};
 export type YearRecap={year:number;chapters:number;books:number;finished:number;average?:number;cinema:number;streak:number;
- favBook?:{title:string;author:string;average:number;chapters:number};favAuthor?:{name:string;chapters:number};
+ favBook?:{title:string;author:string;average:number;chapters:number;cover?:string};months:number[];bands:number[];high:number;favAuthor?:{name:string;chapters:number};
  best?:{title:string;chapter:number;score:number};month?:{name:string;chapters:number}};
 
 // Recap year for a date: December shows this year, January shows last year, otherwise none.
@@ -20,7 +21,7 @@ export function yearRecapFor(mine:Rating[],books:Book[],finished:Finished[],year
  const rs=mine.filter(r=>new Date(r.date).getFullYear()===year),byId=new Map(books.map(b=>[b.id,b]));
  const per=new Map<string,Rating[]>();for(const r of rs)per.set(r.book,[...(per.get(r.book)||[]),r]);
  // Favourite book: highest average with at least 3 chapters rated this year.
- let favBook:YearRecap['favBook'];for(const [id,list] of per){const b=byId.get(id);if(!b||list.length<3)continue;const avg=list.reduce((s,r)=>s+r.score,0)/list.length;if(!favBook||avg>favBook.average||(avg===favBook.average&&list.length>favBook.chapters))favBook={title:b.title,author:b.author,average:avg,chapters:list.length}}
+ let favBook:YearRecap['favBook'];for(const [id,list] of per){const b=byId.get(id);if(!b||list.length<3)continue;const avg=list.reduce((s,r)=>s+r.score,0)/list.length;if(!favBook||avg>favBook.average||(avg===favBook.average&&list.length>favBook.chapters))favBook={title:b.title,author:b.author,average:avg,chapters:list.length,cover:b.cover}}
  const authors=new Map<string,number>();for(const r of rs){const a=byId.get(r.book)?.author;if(a)authors.set(a,(authors.get(a)||0)+1)}
  const topA=[...authors].sort((a,b)=>b[1]-a[1])[0];
  const top=[...rs].sort((a,b)=>b.score-a.score||a.date.localeCompare(b.date))[0],tb=top&&byId.get(top.book);
@@ -28,12 +29,12 @@ export function yearRecapFor(mine:Rating[],books:Book[],finished:Finished[],year
  const days=[...new Set(rs.map(r=>dayKey(r.date)))].map(k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m,d).getTime()}).sort((a,b)=>a-b);
  let streak=0,run=0;for(let i=0;i<days.length;i++){run=i&&Math.round((days[i]-days[i-1])/86400000)===1?run+1:1;streak=Math.max(streak,run)}
  return {year,chapters:rs.length,books:per.size,finished:finishedIn(finishedBooks(mine,books,finished),year).length,
-  average:rs.length?rs.reduce((s,r)=>s+r.score,0)/rs.length:undefined,cinema:rs.filter(r=>r.score>=9.7).length,streak,favBook,
+  months,bands:scoreBands.map(b=>rs.filter(r=>scoreBand(r.score)===b).length),high:rs.filter(r=>r.score>=9).length,average:rs.length?rs.reduce((s,r)=>s+r.score,0)/rs.length:undefined,cinema:rs.filter(r=>r.score>=9.7).length,streak,favBook,
   favAuthor:topA&&{name:topA[0],chapters:topA[1]},best:top&&tb?{title:tb.title,chapter:top.chapter,score:top.score}:undefined,
   month:rs.length?{name:new Date(year,mi,1).toLocaleDateString(undefined,{month:'long'}),chapters:months[mi]}:undefined};
 }
 
-async function recapImage(r:YearRecap,name:string):Promise<File>{
+export async function recapImage(r:YearRecap,name:string):Promise<File>{
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');if(!c)throw Error('Image export is unavailable.');
  const paper='#f6f2ea',card='#fffdf8',ink='#1c1a17',muted='#6e675d',teal='#2f6f78',line='#cfc6b6',serif='"Newsreader", Georgia, serif',sans='-apple-system, "Segoe UI", Roboto, Arial, sans-serif';
  const t=(s:string,x:number,y:number,font:string,color=ink,align:CanvasTextAlign='left')=>{c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y)};
@@ -59,26 +60,17 @@ async function recapImage(r:YearRecap,name:string):Promise<File>{
 export function YearRecapCard({mine,books,finished,name,year}:{mine:Rating[];books:Book[];finished:Finished[];name:string;year:number}){
  const r=useMemo(()=>yearRecapFor(mine,books,finished,year),[mine,books,finished,year]);
  const [busy,setBusy]=useState(false),[msg,setMsg]=useState('');
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{try{if(sessionStorage.getItem('cmz-play-recap')){sessionStorage.removeItem('cmz-play-recap');setOpen(true)}}catch{}},[]);
  if(!r.chapters)return null;
  async function share(){setBusy(true);setMsg('');try{const how=await shareStory(await recapImage(r,name),`My ${year} on ChillyMZ`);if(how!=='cancelled')setMsg(how==='shared'?'Shared.':'Image saved. Post it to your story.')}catch(e){setMsg(e instanceof Error?e.message:'Could not create the image.')}finally{setBusy(false)}}
- const b=r.best&&scoreBand(r.best.score);
- return <section className="p-panel year-recap" aria-labelledby="yr-h">
-  <span className="goal-kicker">Your {year} recap</span>
+ return <section className="year-recap rx-launch" aria-labelledby="yr-h">
+  <span className="rx-launch-kicker">Your {year} recap</span>
   <h2 id="yr-h">Your {year} in chapters</h2>
-  <div className="yr-stats">
-   <div><b>{r.chapters.toLocaleString()}</b><span>{r.chapters===1?'chapter rated':'chapters rated'}</span></div>
-   <div><b>{r.finished}</b><span>{r.finished===1?'book finished':'books finished'}</span></div>
-   <div><b>{r.average!==undefined?r.average.toFixed(1):'–'}</b><span>average score</span></div>
-   <div><b>{r.streak}</b><span>day best streak</span></div>
-  </div>
-  <dl className="yr-list">
-   {r.best&&<div><dt>Top chapter</dt><dd><i className="yr-score" style={{background:b?.color,color:b?.text}}>{r.best.score.toFixed(1)}</i>{r.best.title}, chapter {r.best.chapter}</dd></div>}
-   {r.favBook&&<div><dt>Favourite book</dt><dd>{r.favBook.title} <span>· {r.favBook.average.toFixed(1)} over {r.favBook.chapters} chapters</span></dd></div>}
-   {r.favAuthor&&<div><dt>Most-read author</dt><dd>{r.favAuthor.name} <span>· {r.favAuthor.chapters} chapters</span></dd></div>}
-   {r.month&&<div><dt>Busiest month</dt><dd>{r.month.name} <span>· {r.month.chapters} chapters</span></dd></div>}
-   {r.cinema>0&&<div><dt>Cinema chapters</dt><dd>{r.cinema} rated 9.7 or higher</dd></div>}
-  </dl>
-  <button type="button" className="yr-share" disabled={busy} onClick={share}>{busy?'Creating…':`Share my ${year}`}</button>{msg&&<p className="wr-msg" role="status">{msg}</p>}
+  <p className="rx-launch-stats"><b>{r.chapters.toLocaleString()}</b> chapters <span aria-hidden="true">·</span> <b>{r.books}</b> books <span aria-hidden="true">·</span> <b>{r.average!==undefined?r.average.toFixed(1):'–'}</b> average</p>
+  <div className="rx-launch-actions"><button type="button" className="rx-play" onClick={()=>setOpen(true)}>▶ Play my {year}</button><button type="button" className="rx-launch-share" disabled={busy} onClick={share}>{busy?'Creating…':'Share image'}</button></div>
+  {msg&&!open&&<p className="wr-msg" role="status">{msg}</p>}
+  {open&&<RecapStory recap={r} name={name} busy={busy} msg={msg} onShare={share} onClose={()=>setOpen(false)}/>}
  </section>;
 }
 
@@ -87,5 +79,5 @@ export function YearRecapTeaser({mine,year,onOpen}:{mine:Rating[];year:number;on
  const key='cmz-yr-teaser-'+year,[hidden,setHidden]=useState(()=>{try{return !!localStorage.getItem(key)}catch{return false}});
  const n=useMemo(()=>mine.filter(r=>new Date(r.date).getFullYear()===year).length,[mine,year]);
  if(hidden||!n)return null;
- return <div className="p-panel yr-teaser"><p><b>Your {year} recap is ready.</b> {n.toLocaleString()} {n===1?'chapter':'chapters'} rated this year.</p><button type="button" className="yr-open" onClick={onOpen}>See my {year}</button><button type="button" className="wr-close" aria-label="Dismiss recap" onClick={()=>{try{localStorage.setItem(key,'1')}catch{}setHidden(true)}}>×</button></div>;
+ return <div className="p-panel yr-teaser"><p><b>Your {year} recap is ready.</b> {n.toLocaleString()} {n===1?'chapter':'chapters'} rated this year.</p><button type="button" className="yr-open" onClick={onOpen}>▶ Play my {year}</button><button type="button" className="wr-close" aria-label="Dismiss recap" onClick={()=>{try{localStorage.setItem(key,'1')}catch{}setHidden(true)}}>×</button></div>;
 }
