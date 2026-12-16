@@ -1289,3 +1289,10 @@ html{scroll-padding-top:72px}
 .example-form input,.example-form textarea{font-size:16px}
 .example-actions{display:flex;justify-content:flex-end;gap:8px}
 .example-preview:has(.example-form){opacity:1}
+/* Owner edit dialog (rename readers, edit posts, replies, reviews) */
+.owner-edit label{display:grid;gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.owner-edit input,.owner-edit textarea{width:100%;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;padding:8px 10px}
+.owner-edit textarea{resize:vertical;line-height:1.5}
+.owner-edit-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.platform.live-reader .reader-rename{white-space:nowrap}
+@media(max-width:640px){.platform.live-reader .reader-rename{grid-column:1/-1;width:100%}}

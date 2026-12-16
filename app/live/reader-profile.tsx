@@ -7,9 +7,10 @@ import BookArt from './book-art';
 import {BadgeIcon} from './reader-stats';
 import {badgesOf,progressOf,streakStatus,flameTier} from './stats';
 import {frameFor} from './frames';
+import {OwnerEdit} from './safety';
 
 type Book={id:string;title:string;author:string;chapter_count:number;status?:string;cover?:string};
-type ReaderData={reader:{id:string;name:string;bio:string};ratings:{book:string;chapter:number;score:number;date:string}[];books:Book[];top:string[];followers:number;following:number;followed:boolean;me:boolean;admin?:boolean;badges?:any[];invites?:{friends:number;pending?:number;invited:boolean}};
+type ReaderData={reader:{id:string;name:string;bio:string};ratings:{book:string;chapter:number;score:number;date:string}[];books:Book[];top:string[];followers:number;following:number;followed:boolean;me:boolean;admin?:boolean;viewerAdmin?:boolean;badges?:any[];invites?:{friends:number;pending?:number;invited:boolean}};
 
 export function useReader(id:string,revision=0){
  const [data,setData]=useState<ReaderData|null>(null),[error,setError]=useState('');
@@ -18,7 +19,7 @@ export function useReader(id:string,revision=0){
 }
 
 export default function ReaderProfile({id,signedIn,onBack,onOpenBook,onSignIn}:{id:string;signedIn:boolean;onBack:()=>void;onOpenBook:(id:string)=>void;onSignIn:()=>void}){
- const [rev,setRev]=useState(0),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');
+ const [rev,setRev]=useState(0),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[renaming,setRenaming]=useState(false);
  const {data,error}=useReader(id,rev);
  if(error)return <div className="reader-page"><button type="button" className="shop-back" onClick={onBack}>← Back</button><div className="p-panel"><p>{error}</p></div></div>;
  if(!data)return <div className="reader-page"><p role="status">Loading reader…</p></div>;
@@ -35,8 +36,10 @@ export default function ReaderProfile({id,signedIn,onBack,onOpenBook,onSignIn}:{
     <p className="reader-meta"><b>Level {p.level}</b> · {p.xp.toLocaleString()} XP · {frame.name} frame</p>
     <p className="reader-counts"><span><b>{data.followers}</b> {data.followers===1?'follower':'followers'}</span><span><b>{data.following}</b> following</span><span><b>{data.ratings.length}</b> chapters rated</span></p></div>
    {!data.me&&<button className={data.followed?'reader-follow following':'p-primary reader-follow'} disabled={busy} onClick={follow}>{data.followed?<><UserCheck size={16} aria-hidden="true"/> Following</>:<><UserPlus size={16} aria-hidden="true"/> Follow</>}</button>}
+   {data.viewerAdmin&&<button type="button" className="reader-rename" onClick={()=>setRenaming(true)}>Rename reader</button>}
    {msg&&<p role="alert">{msg}</p>}
   </section>
+  {data.viewerAdmin&&<OwnerEdit kind="profile" target={data.reader.id} current={{name:data.reader.name,bio:data.reader.bio}} open={renaming} onOpenChange={setRenaming} onSaved={()=>setRev(n=>n+1)}/>}
   <section className="p-panel"><h2>Top 3 books</h2>{top.length?<ol className="top3">{top.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpenBook(b.id)}><span className="top3-rank">{i+1}</span><span className="top3-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.author}</small></button></li>)}</ol>:<p className="p-muted">{data.me?'Pick your Top 3 on your profile.':'No Top 3 picked yet.'}</p>}</section>
   <section className="p-panel"><h2>Badges <span className="rs-sub rs-inline">{badges.length} earned</span></h2>{badges.length?<ul className="reader-badges">{badges.map(b=><li key={b.id} title={b.description}><span className="rs-badge-icon"><BadgeIcon id={b.id} size={18}/></span>{b.name}</li>)}</ul>:<p className="p-muted">No badges yet.</p>}</section>
  </div>;
