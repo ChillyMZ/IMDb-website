@@ -1296,3 +1296,5 @@ html{scroll-padding-top:72px}
 .owner-edit-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .platform.live-reader .reader-rename{white-space:nowrap}
 @media(max-width:640px){.platform.live-reader .reader-rename{grid-column:1/-1;width:100%}}
+.owner-edit-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 10px;font-size:14px;color:var(--accent);background:transparent;border:1px solid var(--line-strong);border-radius:3px;white-space:nowrap;flex-shrink:0}
+.owner-edit-btn:hover{background:var(--surface-2)}
