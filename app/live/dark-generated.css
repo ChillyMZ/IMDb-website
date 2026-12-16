@@ -278,3 +278,5 @@ html[data-theme=dark] .platform.live-reader .cs-avg:focus-visible{outline:2px so
 html[data-theme=dark] .platform.live-reader .ideas-filters button.on{border-color:#4f9aa3!important;color:var(--on-accent)!important}
 html[data-theme=dark] .poll-kicker{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .poll-result.mine{border-color:#4f9aa3!important}
+html[data-theme=dark] .platform.live-reader .af-who:focus-visible,html[data-theme=dark] .platform.live-reader .af-name:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .af-open{color:#7cc0c8}
