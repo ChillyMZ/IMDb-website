@@ -78,7 +78,7 @@ export function YearRecapCard({mine,books,finished,name,year}:{mine:Rating[];boo
    {r.month&&<div><dt>Busiest month</dt><dd>{r.month.name} <span>· {r.month.chapters} chapters</span></dd></div>}
    {r.cinema>0&&<div><dt>Cinema chapters</dt><dd>{r.cinema} rated 9.7 or higher</dd></div>}
   </dl>
-  <button type="button" className="p-primary yr-share" disabled={busy} onClick={share}>{busy?'Creating…':`Share my ${year}`}</button>{msg&&<p className="wr-msg" role="status">{msg}</p>}
+  <button type="button" className="yr-share" disabled={busy} onClick={share}>{busy?'Creating…':`Share my ${year}`}</button>{msg&&<p className="wr-msg" role="status">{msg}</p>}
  </section>;
 }
 

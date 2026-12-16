@@ -6,6 +6,7 @@ type Book={id:string;title:string;author:string;chapter_count:number};
 
 const MONTH=new Intl.DateTimeFormat(undefined,{month:'short'});
 const DAY=new Intl.DateTimeFormat(undefined,{weekday:'long'});
+const DAYS=new Intl.DateTimeFormat(undefined,{weekday:'short'});
 
 // Deeper Diary numbers: books, averages, authors, months and habits.
 export default function ReadingStats({mine,books,finished}:{mine:Rating[];books:Book[];finished:Finished[]}){
@@ -24,9 +25,9 @@ export default function ReadingStats({mine,books,finished}:{mine:Rating[];books:
  const peak=Math.max(1,...months.map(m=>m.n)),busiest=[...months].sort((a,b)=>b.n-a.n)[0];
  const days=Array(7).fill(0);for(const r of mine){const d=new Date(r.date);if(!isNaN(d.getTime()))days[d.getDay()]++}
  const topDay=days.indexOf(Math.max(...days)),dayName=DAY.format(new Date(2024,0,7+topDay));
- const tiles:[string,string][]=[['Books started',String(byBook.size)],['Books finished',String(done.length)],['Chapters rated',mine.length.toLocaleString()],['Average chapter',avg.toFixed(1)],['Average book',bookAvg.toFixed(1)],['Favourite day',dayName]];
+ const tiles:[string,string][]=[['Books finished',String(done.length)],['Average book',bookAvg.toFixed(1)],['Usually rates on',DAYS.format(new Date(2024,0,7+topDay))]];void avg;void dayName;
  return <section className="p-panel reading-stats" aria-labelledby="rs2-h">
-  <h2 id="rs2-h">Your reading in numbers</h2>
+  <h2 id="rs2-h">Your reading habits</h2>
   <dl className="rs2-tiles">{tiles.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   <h3>Chapters rated, last 12 months</h3>
   <div className="rs2-months" role="img" aria-label={months.map(m=>`${m.label}: ${m.n}`).join(', ')}>{months.map(m=><div key={m.key}><i style={{transform:`scaleY(${m.n/peak})`}}/><span>{m.label.slice(0,1)}</span></div>)}</div>

@@ -65,5 +65,5 @@ export function GoalCard({year,goal,done,onSave}:{year:number;goal?:Goal;done:Do
 
 // Book page: mark the book finished (counts toward the reader's goal).
 export function FinishToggle({on,busy,onToggle}:{on:boolean;busy:boolean;onToggle:()=>void}){
- return <button type="button" className={'reading-toggle'+(on?' on':'')} aria-pressed={on} disabled={busy} onClick={onToggle}>{on?'Marked finished · Undo':'Finished this book? Mark it finished'}</button>;
+ return <button type="button" className={'reading-toggle'+(on?' on':'')} aria-pressed={on} disabled={busy} onClick={onToggle}>{on?'✓ Finished':'Mark finished'}</button>;
 }

@@ -62,7 +62,7 @@ export function WeekRecap({recap,name,label,onDismiss,compact=false}:{recap:Reca
    <div><b>{recap.streak}</b><span>day streak</span></div>
   </div>
   {recap.best&&<p className="wr-best">Best chapter: <i style={{background:b?.color,color:b?.text}}>{recap.best.score.toFixed(1)}</i> {recap.best.title}, chapter {recap.best.chapter}</p>}
-  <button type="button" className="p-primary wr-share" disabled={busy} onClick={share}>{busy?'Creating…':'Share my week'}</button>{msg&&<p className="wr-msg" role="status">{msg}</p>}
+  <button type="button" className="wr-share" disabled={busy} onClick={share}>{busy?'Creating…':'Share my week'}</button>{msg&&<p className="wr-msg" role="status">{msg}</p>}
  </section>;
 }
 
