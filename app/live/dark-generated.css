@@ -282,3 +282,5 @@ html[data-theme=dark] .platform.live-reader .af-who:focus-visible,html[data-them
 html[data-theme=dark] .platform.live-reader .af-open{color:#7cc0c8}
 html[data-theme=dark] .ci-desc summary{color:#7cc0c8}
 html[data-theme=dark] .ci-edit summary{color:#7cc0c8}
+html[data-theme=dark] .manga-pill{color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .parts-list button:focus-visible{outline:2px solid #4f9aa3}

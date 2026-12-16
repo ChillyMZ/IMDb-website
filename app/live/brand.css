@@ -1543,3 +1543,18 @@ html{scroll-padding-top:72px}
 .rs2-cols li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .rs2-cols li b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .rs2-cols li span{color:var(--muted);white-space:nowrap}
+
+/* Manga: type pill, arcs and volumes */
+.manga-pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--surface-2);color:var(--accent);margin:2px 0 6px}
+.platform.live-reader section.parts{display:block;margin:20px 0}
+.parts-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.parts-head h2{margin:0}
+.parts-head .ideas-filters{margin:0}
+.parts-note{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.parts-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.platform.live-reader .parts-list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;min-height:52px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.platform.live-reader .parts-list button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.parts-name{display:flex;flex-direction:column;min-width:0}
+.parts-name b{font-size:15px;color:var(--paper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parts-name small{font-size:13px;color:var(--muted)}
+.parts-score{flex-shrink:0;min-width:44px;text-align:center;font-weight:700;font-size:15px;border-radius:999px;padding:4px 10px;background:var(--surface-2);font-variant-numeric:tabular-nums}
