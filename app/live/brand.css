@@ -1375,3 +1375,10 @@ html{scroll-padding-top:72px}
 .a2hs ol li{display:list-item!important}
 .a2hs .a2hs-later{border:0!important;background:none!important;box-shadow:none!important;min-height:0}
 .platform.live-reader .cotw-cover{padding:0!important;border:0!important;background:none!important;min-height:0!important;box-shadow:none!important;width:72px!important;height:108px!important}
+/* Weekly email (profile) */
+.weekly-email p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.we-toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--text);cursor:pointer}
+.we-toggle input{width:22px;height:22px;accent-color:var(--accent);flex-shrink:0}
+.we-preview iframe{width:100%;height:60vh;border:1px solid var(--line);border-radius:4px;background:#f6f2ea}
+.platform.live-reader .we-toggle{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px}
+.platform.live-reader .we-toggle span{color:var(--text);font-size:16px}
