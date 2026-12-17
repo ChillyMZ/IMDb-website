@@ -1701,6 +1701,7 @@ html{scroll-padding-top:72px}
 .platform.live-reader .rr-chapters{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;max-height:360px;overflow-y:auto}
 .platform.live-reader .rr-chapters li{display:grid;grid-template-columns:44px 48px minmax(0,1fr);align-items:center;gap:8px;font-size:13px;padding:4px 6px;border-radius:3px}
 .platform.live-reader .rr-chapters li.fast{background:var(--surface-2)}
+.platform.live-reader .rr-chapters li.hid{opacity:.55}
 .platform.live-reader .rr-chapters li.fast .rr-gap{color:var(--ink);font-weight:700}
 .platform.live-reader .rr-gap{display:flex;flex-direction:column;color:var(--muted);font-variant-numeric:tabular-nums}
 .platform.live-reader .rr-gap small{font-size:12px;font-weight:400;color:var(--muted)}
