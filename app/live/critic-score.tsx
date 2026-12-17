@@ -42,7 +42,7 @@ export default function CriticTiles({critic,audience,readers,votes,cmzCount,cmzA
     <button type="button" className="cs-main" aria-pressed={mode==='Community'} onClick={()=>onMode('Community')}>
      <span className="cs-label">Audience</span>
      {audience!==null?<Score value={audience}/>:<span className="cs-soon">No ratings yet</span>}
-     <span className="cs-sub">{readers>0?`${readers} ${readers===1?'reader':'readers'} · ${votes.toLocaleString()} ${votes===1?'rating':'ratings'}`:'Yours can be the first.'}</span>
+     <span className="cs-sub">{readers>0?`${readers} ${readers===1?'reader':'readers'} · ${votes.toLocaleString()} ${votes===1?'rating':'ratings'}`:votes>0?`${votes.toLocaleString()} ${votes===1?'rating':'ratings'} · no score yet`:'Yours can be the first.'}</span>
     </button>
    </div>
   </div>
