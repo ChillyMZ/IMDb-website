@@ -5,15 +5,15 @@ import {useCallback,useEffect,useState} from 'react';
 import {apiResponse} from './api-response';
 import {scoreBand} from './score-bands';
 
-type Rt={chapter:number;score:number;date:string;gap:number|null;others:number|null;counted:boolean};
-type Group={book:string;title:string;n:number;avg:number;gap:number|null;pace:number;veryFast:number;minutes:number;counted:boolean;level:number;why:string[];ratings:Rt[]};
+type Rt={chapter:number;score:number;date:string;gap:number|null;others:number|null;counted:boolean;hidden?:boolean};
+type Group={book:string;title:string;n:number;avg:number;gap:number|null;pace:number;veryFast:number;minutes:number;counted:boolean;hidden?:number;level:number;why:string[];ratings:Rt[]};
 type Detail={user:{id:string;name:string;owner:boolean};books:Group[];warnings:{id:string;decision:string;state:string;created:string;appeal:string;appeal_state:string}[];paused:{until:string;reason:string}|null;removed:{batch:string;book:string;title:string;count:number;at:string}[]};
 type ListRow={user:string;name:string;level:number;ratings:number;books:{book:string;title:string;n:number;avg:number;gap:number|null;level:number;counted:boolean;why:string[]}[]};
 
 const LEVEL=['Looks fine','Worth a check','Likely fake'];
 const FAST=6;
-const isFast=(r:Rt)=>r.gap!==null&&r.gap>0&&r.gap<FAST;
-const DEFAULT_WARNING='Some of your ratings didn’t look genuine (lots of chapters rated seconds apart, or the same extreme score on every chapter), so they’ve been removed. Please only rate chapters you’ve actually read. If it happens again, your account will be paused.';
+const isFast=(r:Rt)=>!r.hidden&&r.gap!==null&&r.gap>0&&r.gap<FAST;
+const DEFAULT_WARNING='Some of your ratings didn’t look genuine (lots of chapters rated seconds apart, or the same extreme score on every chapter), so they no longer count toward chapter scores. Please only rate chapters you’ve actually read. If it happens again, your account will be paused.';
 
 async function post(body:object){const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await apiResponse<any>(r);if(!r.ok)throw Error(d.error||'Could not save.');return d}
 const Chip=({s}:{s:number})=>{const b=scoreBand(s);return <i className="rr-chip" style={{background:b?.color,color:b?.text}}>{s.toFixed(1)}</i>};
@@ -52,25 +52,25 @@ export function OwnerRatings({user,onChanged}:{user:string;onChanged?:()=>void})
   {d.user.owner&&<p className="rr-note">This is an owner account. Its ratings never count toward audience scores.</p>}
   {d.paused&&<p className="rr-note">Account paused until {new Date(d.paused.until).toLocaleDateString()}. {d.paused.reason} <button type="button" className="rr-link" disabled={!!busy} onClick={()=>act('unpause',{action:'unpause',user},()=>setMsg('Pause lifted.'))}>Lift pause</button></p>}
   {d.warnings.length>0&&<p className="rr-note">Warned {d.warnings.length} {d.warnings.length===1?'time':'times'}, last on {new Date(d.warnings[0].created).toLocaleDateString()}{d.warnings[0].appeal_state==='pending'?' · appeal waiting in the moderation queue':''}.</p>}
-  {undo&&<p className="rr-undo" role="status">Removed {undo.count} {undo.count===1?'rating':'ratings'}. <button type="button" className="rr-link" disabled={!!busy} onClick={()=>act('undo',{action:'undo',batch:undo.batch},r=>{setUndo(null);setMsg(`Restored ${r.restored} ratings.`)})}>Undo</button></p>}
+  {undo&&<p className="rr-undo" role="status">Hid {undo.count} {undo.count===1?'rating':'ratings'} from chapter scores. The book’s overall score and count stay the same, and they still see their own scores. <button type="button" className="rr-link" disabled={!!busy} onClick={()=>act('undo',{action:'undo',batch:undo.batch},r=>{setUndo(null);setMsg(`${r.restored} ratings count toward chapters again.`)})}>Undo</button></p>}
   {msg&&<p className="rr-msg" role="status">{msg}</p>}
-  <ul className="rr-groups">{d.books.map(b=>{const fast=b.ratings.filter(isFast).map(r=>r.chapter),k=b.book;return <li key={k} className={'rr-group rr-g'+b.level}>
+  <ul className="rr-groups">{d.books.map(b=>{const fast=b.ratings.filter(isFast).map(r=>r.chapter),k=b.book,shown=b.n-(b.hidden||0);return <li key={k} className={'rr-group rr-g'+b.level}>
    <div className="rr-g-head"><b>{b.title}</b><Level n={b.level}/></div>
-   <p className="rr-g-meta">{b.n} rated · avg {b.avg.toFixed(1)}{b.gap!==null?` · ${b.gap>0?'+':''}${b.gap.toFixed(1)} vs everyone`:''}{b.minutes>0?` · ${b.minutes} min`:''} · {b.counted?'counts toward scores':'not counted'}</p>
+   <p className="rr-g-meta">{b.n} rated · avg {b.avg.toFixed(1)}{b.gap!==null?` · ${b.gap>0?'+':''}${b.gap.toFixed(1)} vs everyone`:''}{b.minutes>0?` · ${b.minutes} min`:''} · {b.counted?'counts toward scores':'not counted'}{b.hidden?<> · <b>{b.hidden===b.n?'all':b.hidden} hidden from chapter scores</b></>:''}</p>
    {b.why.length>0&&<p className="rr-why">{b.why.join(' · ')}</p>}
    <div className="rr-actions">
-    {fast.length>0&&fast.length<b.n&&(confirm===k+':fast'
-     ?<button type="button" className="rr-danger" disabled={!!busy} onClick={()=>act(k,{action:'remove',user,book:k,chapters:fast,reason:'Rated seconds apart'},r=>setUndo({batch:r.batch,count:r.removed}))}>{busy===k?'Removing…':`Confirm: remove ${fast.length}`}</button>
-     :<button type="button" disabled={!!busy} onClick={()=>setConfirm(k+':fast')}>Remove {fast.length} fast {fast.length===1?'rating':'ratings'}</button>)}
-    {confirm===k+':all'
-     ?<button type="button" className="rr-danger" disabled={!!busy} onClick={()=>act(k,{action:'remove',user,book:k,reason:b.why.join(', ')||'Removed by owner'},r=>setUndo({batch:r.batch,count:r.removed}))}>{busy===k?'Removing…':`Confirm: remove all ${b.n}`}</button>
-     :<button type="button" disabled={!!busy} onClick={()=>setConfirm(k+':all')}>Remove all {b.n}</button>}
+    {fast.length>0&&fast.length<shown&&(confirm===k+':fast'
+     ?<button type="button" className="rr-danger" disabled={!!busy} onClick={()=>act(k,{action:'remove',user,book:k,chapters:fast,reason:'Rated seconds apart'},r=>setUndo({batch:r.batch,count:r.removed}))}>{busy===k?'Hiding…':`Confirm: hide ${fast.length}`}</button>
+     :<button type="button" disabled={!!busy} onClick={()=>setConfirm(k+':fast')}>Hide {fast.length} fast {fast.length===1?'rating':'ratings'}</button>)}
+    {shown>0&&(confirm===k+':all'
+     ?<button type="button" className="rr-danger" disabled={!!busy} onClick={()=>act(k,{action:'remove',user,book:k,reason:b.why.join(', ')||'Removed by owner'},r=>setUndo({batch:r.batch,count:r.removed}))}>{busy===k?'Hiding…':`Confirm: hide all ${shown}`}</button>
+     :<button type="button" disabled={!!busy} onClick={()=>setConfirm(k+':all')}>Hide {shown===b.n?'all ':''}{shown}{shown===b.n?'':' left'}</button>)}
     {confirm.startsWith(k+':')&&<button type="button" className="rr-link" onClick={()=>setConfirm('')}>Cancel</button>}
     <button type="button" className="rr-link" aria-expanded={open===k} onClick={()=>setOpen(open===k?'':k)}>{open===k?'Hide chapters':'See every chapter'}</button>
    </div>
-   {open===k&&<ol className="rr-chapters">{[...b.ratings].sort((x,y)=>x.chapter-y.chapter).map(r=><li key={r.chapter} className={isFast(r)?'fast':''}><span>Ch {r.chapter}</span><Chip s={r.score}/><span className="rr-gap">{r.gap===null?'First rating':r.gap===0?'Quick-rate':`${r.gap}s after previous`}<small>{r.others!==null?`Others: ${r.others.toFixed(1)}`:'No other ratings yet'}</small></span></li>)}</ol>}
+   {open===k&&<ol className="rr-chapters">{[...b.ratings].sort((x,y)=>x.chapter-y.chapter).map(r=><li key={r.chapter} className={(isFast(r)?'fast':'')+(r.hidden?' hid':'')}><span>Ch {r.chapter}</span><Chip s={r.score}/><span className="rr-gap">{r.gap===null?'First rating':r.gap===0?'Quick-rate':`${r.gap}s after previous`}<small>{r.hidden?'Hidden from chapter scores · ':''}{r.others!==null?`Others: ${r.others.toFixed(1)}`:'No other ratings yet'}</small></span></li>)}</ol>}
   </li>})}</ul>
-  {d.removed.length>0&&<details className="rr-removed"><summary>Removed earlier ({d.removed.reduce((s,r)=>s+r.count,0)})</summary><ul>{d.removed.map(r=><li key={r.batch}>{r.count} on {r.title} · {new Date(r.at).toLocaleDateString()} <button type="button" className="rr-link" disabled={!!busy} onClick={()=>act('undo'+r.batch,{action:'undo',batch:r.batch},x=>setMsg(`Restored ${x.restored} ratings.`))}>Restore</button></li>)}</ul></details>}
+  {d.removed.length>0&&<details className="rr-removed"><summary>Hidden from chapter scores ({d.removed.reduce((s,r)=>s+r.count,0)})</summary><ul>{d.removed.map(r=><li key={r.batch}>{r.count} on {r.title} {r.batch&&<button type="button" className="rr-link" disabled={!!busy} onClick={()=>act('undo'+r.batch,{action:'undo',batch:r.batch},x=>setMsg(`${x.restored} ratings count toward chapters again.`))}>Show again</button>}</li>)}</ul></details>}
   {!d.user.owner&&<div className="rr-reader-actions">
    {warnOpen?<div className="rr-warn"><label>Warning the reader will see<textarea rows={5} maxLength={1000} value={warnText} onChange={e=>setWarnText(e.target.value)}/></label>
     <div className="rr-actions"><button type="button" className="p-primary" disabled={!!busy||!warnText.trim()} onClick={()=>act('warn',{action:'warn',user,message:warnText.trim(),summary},()=>{setWarnOpen(false);setMsg('Warning sent. They’ll see it next time they open the site.')})}>{busy==='warn'?'Sending…':'Send warning'}</button><button type="button" className="rr-link" onClick={()=>setWarnOpen(false)}>Cancel</button></div></div>
