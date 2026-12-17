@@ -32,20 +32,22 @@ let homeLoad:Promise<Home|null>|null=null;
 const HOME_KEY='cmz-home-v1';
 const savedHome=():Home|null=>{try{const v=JSON.parse(localStorage.getItem(HOME_KEY)||'null');return v&&Date.now()-v.at<7*864e5?v.home:null}catch{return null}};
 const loadHome=()=>homeLoad||(homeLoad=(async()=>{try{const r=await fetch('/api/home'),j=await apiResponse<Home>(r);if(r.ok){try{localStorage.setItem(HOME_KEY,JSON.stringify({at:Date.now(),home:j}))}catch{}}return r.ok?j:null}catch{return null}finally{setTimeout(()=>{homeLoad=null},30000)}})());
-export default function HomeRows({onOpen,onOpenReader,part='top'}:{onOpen:(b:CatalogueBook,chapter?:number)=>void;onOpenReader?:(id:string)=>void;part?:'top'|'rest'}){
+export default function HomeRows({onOpen,onOpenReader,part='shelf'}:{onOpen:(b:CatalogueBook,chapter?:number)=>void;onOpenReader?:(id:string)=>void;part?:'shelf'|'critic'|'social'}){
  const [d,setD]=useState<Home|null>(null);
  useEffect(()=>{let off=false;const c=savedHome();if(c)setD(c);loadHome().then(j=>{if(j&&!off)setD(j)});return()=>{off=true}},[]);
- if(!d)return part==='top'?<div className="hx-rows-loading" aria-hidden="true"/>:null;
- const top=part==='top';
+ if(!d)return part==='shelf'?<div className="hx-rows-loading" aria-hidden="true"/>:null;
+ const top=part==='shelf',social=part==='social';
+ if(part==='critic')return d.upcoming?.length?<UpcomingCritic items={d.upcoming} onOpen={b=>onOpen(b)}/>:null;
  return <div className="hx-rows">
   {top&&d.popular.length>0&&<section className="hx-row" aria-labelledby="hx-pop"><div className="hx-head"><h2 id="hx-pop">Top rated</h2><p>Weighted by how many readers rated each book, so a few perfect scores can’t top the list.</p></div>
    <ol className="hx-scroll hx-ranked">{d.popular.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpen(b)} aria-label={`${i+1}. ${b.title}`}><span className="hx-rank" aria-hidden="true">{i+1}</span><span className="hx-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.average!==null?`★ ${b.average.toFixed(1)} · `:''}{b.votes} ratings</small></button></li>)}</ol></section>}
-  {top&&!!d.upcoming?.length&&<UpcomingCritic items={d.upcoming} onOpen={b=>onOpen(b)}/>}
-  {!top&&!!d.argued?.length&&<section className="hx-row" aria-labelledby="hx-argued"><div className="hx-head"><h2 id="hx-argued">Most argued chapters</h2><p>Readers can’t agree on these. Open one and say where you stand.</p></div>
-   <ul className="hx-argued">{d.argued.map(a=><li key={a.book+a.chapter}><button type="button" onClick={()=>onOpen(a.info as unknown as CatalogueBook,a.chapter)}><span className="hx-cover"><BookArt book={a.info as unknown as CatalogueBook}/></span><span className="hx-arg-body"><b>{a.info.title} · Chapter {a.chapter}</b><span className="hx-split" aria-label={`${a.loved}% gave 8 or more, ${a.disliked}% gave under 7`}><i className="hx-loved" style={{width:a.loved+'%'}}/><i className="hx-mid" style={{width:Math.max(0,100-a.loved-a.disliked)+'%'}}/><i className="hx-disliked" style={{width:a.disliked+'%'}}/></span><small>{a.loved}% loved it · {a.disliked}% didn’t · {a.count} ratings</small></span></button></li>)}</ul></section>}
-  {!top&&d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
-   <ul className="hx-scroll hx-charts">{d.charts.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><b className="hx-chart-title">{b.title}</b><span className="hx-chart"><span className="hx-chart-art"><BookArt book={b}/></span><MiniGrid grid={b.grid||[]}/></span><small>{b.chapter_count} chapters · <span className="hx-star">★</span> {b.average?.toFixed(1)} · {b.votes} ratings</small></button></li>)}</ul></section>}
-  {top&&d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers</h2><p>Most chapters rated on ChillyMZ</p></div>
+  
+  {social&&d.readers.length>0&&<section className="hx-row" aria-labelledby="hx-readers"><div className="hx-head"><h2 id="hx-readers">Top readers</h2><p>Most chapters rated on ChillyMZ</p></div>
    <ol className="hx-scroll hx-readers">{d.readers.map((r,i)=><li key={r.id}><button type="button" onClick={()=>onOpenReader?.(r.id)}><span className="hx-avatar"><Avatar name={r.name} look={r.look||{level:r.level,streak:0}} size="lg"/><i>{i+1}</i></span><b>{r.name}</b>{r.member&&<span className="ic-mini" title={r.member<=100?'VIP member':'Inner Circle member'}>✦ #{r.member}</span>}<small>{r.chapters} chapters</small><small>{r.books} {r.books===1?"book":"books"} · Level {r.level}</small></button></li>)}</ol></section>}
+  {social&&!!d.argued?.length&&<section className="hx-row" aria-labelledby="hx-argued"><div className="hx-head"><h2 id="hx-argued">Most argued chapters</h2><p>Readers can’t agree on these. Open one and say where you stand.</p></div>
+   <ul className="hx-argued">{d.argued.map(a=><li key={a.book+a.chapter}><button type="button" onClick={()=>onOpen(a.info as unknown as CatalogueBook,a.chapter)}><span className="hx-cover"><BookArt book={a.info as unknown as CatalogueBook}/></span><span className="hx-arg-body"><b>{a.info.title} · Chapter {a.chapter}</b><span className="hx-split" aria-label={`${a.loved}% gave 8 or more, ${a.disliked}% gave under 7`}><i className="hx-loved" style={{width:a.loved+'%'}}/><i className="hx-mid" style={{width:Math.max(0,100-a.loved-a.disliked)+'%'}}/><i className="hx-disliked" style={{width:a.disliked+'%'}}/></span><small>{a.loved}% loved it · {a.disliked}% didn’t · {a.count} ratings</small></span></button></li>)}</ul></section>}
+  {social&&d.charts.length>0&&<section className="hx-row" aria-labelledby="hx-charts"><div className="hx-head"><h2 id="hx-charts">Chapter charts</h2><p>See how readers rate each book, chapter by chapter</p></div>
+   <ul className="hx-scroll hx-charts">{d.charts.map(b=><li key={b.id}><button type="button" onClick={()=>onOpen(b)}><b className="hx-chart-title">{b.title}</b><span className="hx-chart"><span className="hx-chart-art"><BookArt book={b}/></span><MiniGrid grid={b.grid||[]}/></span><small>{b.chapter_count} chapters · <span className="hx-star">★</span> {b.average?.toFixed(1)} · {b.votes} ratings</small></button></li>)}</ul></section>}
+
  </div>;
 }
