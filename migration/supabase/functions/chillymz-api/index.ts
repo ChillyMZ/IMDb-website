@@ -38,7 +38,7 @@ async function ownerIds(){const [{data:a,error:e1},{data:l,error:e2}]=await Prom
 async function approvedBook(id:string){const {data,error}=await db.from('books').select('*').eq('id',id).eq('status','approved').maybeSingle();if(error)throw error;return data}
 const ANON_DAILY_RATINGS=40;
 // Rating speed limits (the owner is exempt). Quick-rate: 10 chapters per 5 minutes. Single saves: more than 25 in a minute pauses rating for 3 minutes.
-const QUICK_LIMIT=10,QUICK_WINDOW=300,BURST_LIMIT=25,BURST_WINDOW=60,COOLDOWN=180;
+const QUICK_LIMIT=10,QUICK_WINDOW=300,BURST_LIMIT=10,BURST_WINDOW=60,COOLDOWN=180;
 async function slot(key:string,limit:number,seconds:number){const {data,error}=await db.rpc('consume_rate_limit',{p_key:key,p_limit:limit,p_seconds:seconds});if(error)throw error;const row=Array.isArray(data)?data[0]:data;return {allowed:!!row?.allowed,retry:Number(row?.retry_after)||seconds}}
 async function coolingDown(user:string){const {data}=await db.from('request_limits').select('expires').eq('key',user+':rate-cooldown').maybeSingle();const left=data?Math.ceil((Number(data.expires)-Date.now())/1000):0;return left>0?left:0}
 const pauseMsg=(sec:number)=>`You’re rating very fast, so rating is paused for ${Math.max(1,Math.ceil(sec/60))} minute${sec>60?'s':''}. Your saved ratings are kept. Please rate chapters you’ve actually read.`;
