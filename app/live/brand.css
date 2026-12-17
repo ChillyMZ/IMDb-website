@@ -1715,3 +1715,43 @@ html{scroll-padding-top:72px}
 .platform.live-reader .rr-warn textarea{font-size:16px;padding:10px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);color:var(--text)}
 .platform.live-reader .rr-banner{border-left:3px solid var(--accent);margin:0 0 16px}
 .platform.live-reader .rr-banner p{margin:6px 0 0;font-size:15px}
+
+/* ---- Home zones: Discover, Community, end ---- */
+.platform.live-reader .hz{display:block;margin:0 0 44px}
+.platform.live-reader .hz-head{margin:8px 0 18px}
+.platform.live-reader .hz-kicker{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.platform.live-reader .hz-head h2{margin:0;font-size:30px;line-height:1.15}
+/* sections inside a zone get smaller headings and no subtitle, so the zone title leads */
+.platform.live-reader .hz .hx-head h2,.platform.live-reader .hz .catalogue-heading h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:18px;font-weight:700;letter-spacing:0;line-height:1.3}
+.platform.live-reader .hz .hx-head p{display:none}
+.platform.live-reader .hz .hx-head{margin:0 0 12px}
+.platform.live-reader .hz .hx-row{margin:0 0 32px}
+.platform.live-reader .hz .catalogue-heading{border:0;padding:0;margin:0 0 12px}
+/* tabbed shelf */
+.platform.live-reader .home-shelf{display:block;margin:0 0 32px}
+.platform.live-reader .shelf-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px}
+.platform.live-reader .shelf-tabs::-webkit-scrollbar{display:none}
+.platform.live-reader .shelf-tabs button{flex:none;min-height:38px;padding:7px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.platform.live-reader .shelf-tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.platform.live-reader .shelf-panel{animation:shelf-in 200ms ease-out}
+@keyframes shelf-in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.platform.live-reader .shelf-panel{animation:none}}
+.platform.live-reader .shelf-panel .hx-rows,.platform.live-reader .shelf-panel .hx-row,.platform.live-reader .shelf-panel .recs,.platform.live-reader .shelf-panel .reel-strip{margin:0;border:0;padding:0}
+.platform.live-reader .shelf-panel .hx-head,.platform.live-reader .shelf-panel .recs-head,.platform.live-reader .shelf-panel .hh-head{display:none}
+/* one cover width across the shelf */
+.platform.live-reader .shelf-panel .hx-ranked>li{width:136px}
+.platform.live-reader .shelf-panel .recs .rec{flex-basis:136px}
+.platform.live-reader .shelf-panel .reel-strip ul{grid-auto-columns:136px}
+/* catalogue preview */
+.platform.live-reader .hz-catalogue .search-mode{display:none}
+.platform.live-reader .catalogue-more .see-all{width:100%;min-height:46px;font-weight:600}
+/* community band */
+.platform.live-reader .hz-community{background:var(--surface-2);margin-left:-16px;margin-right:-16px;padding:28px 16px 4px}
+@media(min-width:700px){.platform.live-reader .hz-community{margin-left:0;margin-right:0;border-radius:6px;padding:32px 28px 8px}}
+.platform.live-reader .hz-community .hx-row,.platform.live-reader .hz-community .br-row{margin:0 0 30px}
+.platform.live-reader .hz-community .hx-argued button,.platform.live-reader .hz-community .hx-charts button{background:var(--surface)}
+/* end zone */
+.platform.live-reader .hz-end .ic-card{padding:24px 20px;margin:0 0 16px}
+.platform.live-reader .ic-perks{margin:10px 0 16px;color:inherit}
+.platform.live-reader .ic-perks summary{cursor:pointer;font-weight:600;font-size:14px}
+.platform.live-reader .ic-perks ul{margin-top:10px}
