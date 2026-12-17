@@ -8,6 +8,7 @@ import {BadgeIcon} from './reader-stats';
 import {badgesOf,progressOf,streakStatus,flameTier} from './stats';
 import {frameFor} from './frames';
 import {OwnerEdit} from './safety';
+import {OwnerRatings} from './rating-review';
 
 type Book={id:string;title:string;author:string;chapter_count:number;status?:string;cover?:string};
 type ReaderData={reader:{id:string;name:string;bio:string};ratings:{book:string;chapter:number;score:number;date:string}[];books:Book[];top:string[];followers:number;following:number;followed:boolean;me:boolean;admin?:boolean;viewerAdmin?:boolean;badges?:any[];invites?:{friends:number;pending?:number;invited:boolean}};
@@ -40,6 +41,7 @@ export default function ReaderProfile({id,signedIn,onBack,onOpenBook,onSignIn}:{
    {msg&&<p role="alert">{msg}</p>}
   </section>
   {data.viewerAdmin&&<OwnerEdit kind="profile" target={data.reader.id} current={{name:data.reader.name,bio:data.reader.bio}} open={renaming} onOpenChange={setRenaming} onSaved={()=>setRev(n=>n+1)}/>}
+  {data.viewerAdmin&&!data.me&&<OwnerRatings user={data.reader.id} onChanged={()=>setRev(n=>n+1)}/>}
   <section className="p-panel"><h2>Top 3 books</h2>{top.length?<ol className="top3">{top.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpenBook(b.id)}><span className="top3-rank">{i+1}</span><span className="top3-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.author}</small></button></li>)}</ol>:<p className="p-muted">{data.me?'Pick your Top 3 on your profile.':'No Top 3 picked yet.'}</p>}</section>
   <section className="p-panel"><h2>Badges <span className="rs-sub rs-inline">{badges.length} earned</span></h2>{badges.length?<ul className="reader-badges">{badges.map(b=><li key={b.id} title={b.description}><span className="rs-badge-icon"><BadgeIcon id={b.id} size={18}/></span>{b.name}</li>)}</ul>:<p className="p-muted">No badges yet.</p>}</section>
  </div>;
