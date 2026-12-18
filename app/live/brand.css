@@ -1762,3 +1762,11 @@ html{scroll-padding-top:72px}
 .p-dialog .remove-rating-ask span{flex:1 1 100%;text-align:center}
 .p-dialog.p-dialog .remove-rating-ask button{min-height:38px;padding:6px 16px;font-size:14px}
 .p-dialog.p-dialog .remove-rating-ask .remove-rating-yes{background:var(--paper);border-color:var(--paper);color:var(--bg);font-weight:600}
+/* Owner reply to an appeal (Safety page) */
+.platform.live-reader .appeal-box{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2)}
+.platform.live-reader .appeal-box label{display:grid;gap:6px;font-weight:600}
+.platform.live-reader .appeal-hint{font-weight:400;font-size:14px;color:var(--muted)}
+.platform.live-reader .appeal-box textarea{font-size:16px;min-height:88px}
+.platform.live-reader .appeal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.platform.live-reader .appeal-actions button{flex:1 1 160px}
+.notif-ic.appeal{background:rgba(47,111,120,.13);color:var(--accent)}
