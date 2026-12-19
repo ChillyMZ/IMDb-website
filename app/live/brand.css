@@ -1770,3 +1770,9 @@ html{scroll-padding-top:72px}
 .platform.live-reader .appeal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .platform.live-reader .appeal-actions button{flex:1 1 160px}
 .notif-ic.appeal{background:rgba(47,111,120,.13);color:var(--accent)}
+/* Sign-up form: show password, Not now */
+.am-pass{position:relative;display:block}
+.am-pass input{width:100%;box-sizing:border-box;padding-right:64px}
+.p-dialog.auth-modal button.am-show{all:unset;cursor:pointer;position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:8px 10px;font-size:14px;font-weight:600;color:var(--accent)}
+.p-dialog.auth-modal button.am-show:focus-visible,.p-dialog.auth-modal button.am-later:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.p-dialog.auth-modal button.am-later{all:unset;cursor:pointer;justify-self:center;padding:8px 12px;font-size:14px;color:var(--muted)}
