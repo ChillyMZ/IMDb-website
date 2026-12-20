@@ -9,7 +9,7 @@ import ThemeToggle from './theme-toggle';
 const SITE='https://chillymz.github.io/ChillyMZ/';
 export const JACE_BOOK='5c40fe49-ab8c-44ef-be2f-1da5cadf256e';
 
-export default function MenuPage({onNavigate,onOpenBook}:{onNavigate:(tab:string)=>void;onOpenBook:(id:string)=>void}){
+export default function MenuPage({onNavigate,onOpenBook,signedIn}:{onNavigate:(tab:string)=>void;onOpenBook:(id:string)=>void;signedIn:boolean}){
  const out=(code:string)=>()=>trackEvent('click',{code});
  return <section className="menu-page" aria-labelledby="menu-title">
   <h1 id="menu-title">Menu</h1>
@@ -28,7 +28,7 @@ export default function MenuPage({onNavigate,onOpenBook}:{onNavigate:(tab:string
   </article>
   <h2 className="menu-head">On ChillyMZ</h2>
   <ul className="menu-list">
-   {([['books','Books',BookOpen],['community','Community',Users],['diary','Your diary',NotebookPen],['profile','Your profile',User],['safety','Safety & community rules',ShieldCheck]] as const).map(([t,label,I])=><li key={t}><button type="button" onClick={()=>onNavigate(t)}><I size={18} aria-hidden="true"/>{label}</button></li>)}
+   {([['books','Books',BookOpen],['community','Community',Users],['diary','Your diary',NotebookPen],['profile','Your profile',User],['safety','Safety & community rules',ShieldCheck]] as const).filter(([t])=>signedIn||t!=='safety').map(([t,label,I])=><li key={t}><button type="button" onClick={()=>onNavigate(t)}><I size={18} aria-hidden="true"/>{label}</button></li>)}
   </ul>
   <h2 className="menu-head">Follow</h2>
   <ul className="menu-list">
