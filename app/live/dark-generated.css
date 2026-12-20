@@ -300,3 +300,5 @@ html[data-theme=dark] .p-dialog.p-dialog button.remove-rating:focus-visible{outl
 html[data-theme=dark] .notif-ic.appeal{color:#7cc0c8}
 html[data-theme=dark] .p-dialog.auth-modal button.am-show{color:#7cc0c8}
 html[data-theme=dark] .p-dialog.auth-modal button.am-show:focus-visible,html[data-theme=dark] .p-dialog.auth-modal button.am-later:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .menu-jace-actions a.p-primary{border-color:#4f9aa3;color:var(--on-accent)}
+html[data-theme=dark] .platform.live-reader .menu-list a:focus-visible,html[data-theme=dark] .platform.live-reader .menu-list button:focus-visible{outline:2px solid #4f9aa3}
