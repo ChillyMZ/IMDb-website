@@ -68,6 +68,8 @@ export function installApiProxy(){
    if(s?.access_token){try{await originalFetch!(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+s.access_token}})}catch{}}
    location.href=basePath();return;
   }
+  // Links to Martin's book site (chillymz.github.io/ChillyMZ/) are a different site on the same host: leave them alone.
+  if(pages&&u.pathname.startsWith('/ChillyMZ'))return;
   if(pages&&!u.pathname.startsWith('/IMDb-website')){
    e.preventDefault();const suffix=rawPath==='/'?'':rawPath.replace(/^\//,'');location.href=basePath()+suffix+u.search+u.hash;return;
   }
