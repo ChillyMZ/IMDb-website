@@ -26,7 +26,7 @@ export default function ChapterOfTheWeek({books,onOpen}:{books:Book[];onOpen:(b:
    <button type="button" className="cotw-cover" onClick={()=>onOpen(c.book,c.chapter)} aria-label={`Open ${c.book.title}`}><BookArt book={c.book as any}/></button>
    <div className="cotw-body">
     <h2 id="cotw-h">{c.book.title} <span>Chapter {c.chapter}</span></h2>
-    <p className="cotw-stat">{c.count?<>{c.count} {c.count===1?'reader':'readers'} this week · <Score v={c.average!}/></>:'No ratings yet this week. Be the first.'}</p>
+    <p className="cotw-stat">{/* Small counts read as an empty site: show numbers from 5 readers up. */}{c.count>=5?<>{c.count} readers this week · <Score v={c.average!}/></>:'Rate it this week and see where you land.'}</p>
     <button type="button" className={c.rated?'cotw-btn':'p-primary cotw-btn'} onClick={()=>{trackEvent('click',{code:'cotw_open'});onOpen(c.book,c.chapter)}}>{c.rated?'You rated it · See chapter':`Rate chapter ${c.chapter}`}</button>
    </div>
   </div>:<h2 id="cotw-h">No chapter picked yet</h2>}
