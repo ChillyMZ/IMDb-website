@@ -20,8 +20,9 @@ function Score({value}:{value:number}){const b=scoreBand(value);return <span cla
 // Movie-style score tiles at the top of a book: the critic (ChillyMZ) and the audience (readers). Tapping one switches the chapter grid.
 export default function CriticTiles({critic,audience,readers,votes,cmzCount,cmzAvg,chapters,mode,onMode,admin,signedIn,onWatch,onSave,busy}:{critic:Critic|null;audience:number|null;readers:number;votes:number;cmzCount:number;cmzAvg:number|null;chapters:number;mode:string;onMode:(m:string)=>void;admin:boolean;signedIn:boolean;onWatch:(v:boolean)=>Promise<unknown>;onSave:(body:Record<string,unknown>)=>Promise<unknown>;busy:boolean}){
  const [watching,setWatching]=useState(!!critic?.watching);
- const off=!critic||critic.off;
  const canShowCritic=cmzCount>0;
+ // Readers only see the critic tile once there is something in it: a score, a release date or chapters in progress.
+ const off=!critic||critic.off||(!admin&&critic.score===null&&!(critic.scheduled&&critic.release_at)&&!canShowCritic);
  const watch=async()=>{if(!signedIn){signIn('signup','critic_watch',{title:'Get the critic score first',lead:'A free account lets us tell you the moment the score is out. Takes 20 seconds.'});return}const v=!watching;setWatching(v);try{await onWatch(v)}catch{setWatching(!v)}};
  const criticBody=()=>{
   if(!critic)return null;
