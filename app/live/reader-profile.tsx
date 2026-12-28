@@ -11,7 +11,7 @@ import {OwnerEdit} from './safety';
 import {OwnerRatings} from './rating-review';
 
 type Book={id:string;title:string;author:string;chapter_count:number;status?:string;cover?:string};
-type ReaderData={reader:{id:string;name:string;bio:string};ratings:{book:string;chapter:number;score:number;date:string}[];books:Book[];top:string[];followers:number;following:number;followed:boolean;me:boolean;admin?:boolean;viewerAdmin?:boolean;badges?:any[];invites?:{friends:number;pending?:number;invited:boolean}};
+type ReaderData={shelves?:{reading:string[];want:string[]}|null;reader:{id:string;name:string;bio:string};ratings:{book:string;chapter:number;score:number;date:string}[];books:Book[];top:string[];followers:number;following:number;followed:boolean;me:boolean;admin?:boolean;viewerAdmin?:boolean;badges?:any[];invites?:{friends:number;pending?:number;invited:boolean}};
 
 export function useReader(id:string,revision=0){
  const [data,setData]=useState<ReaderData|null>(null),[error,setError]=useState('');
@@ -42,6 +42,7 @@ export default function ReaderProfile({id,signedIn,onBack,onOpenBook,onSignIn}:{
   </section>
   {data.viewerAdmin&&<OwnerEdit kind="profile" target={data.reader.id} current={{name:data.reader.name,bio:data.reader.bio}} open={renaming} onOpenChange={setRenaming} onSaved={()=>setRev(n=>n+1)}/>}
   {data.viewerAdmin&&!data.me&&<OwnerRatings user={data.reader.id} onChanged={()=>setRev(n=>n+1)}/>}
+  {data.shelves&&(data.shelves.reading.length>0||data.shelves.want.length>0)&&<section className="p-panel profile-shelves"><h2>{data.me?'Your shelves':'Shelves'}</h2>{([['reading','Reading now'],['want','Want to read']] as const).map(([k,label])=>{const list=data.shelves![k].map(id=>data.books.find(b=>b.id===id)).filter(Boolean) as Book[];return list.length?<div key={k}><h3 className="profile-shelf-h">{label} <span>{list.length}</span></h3><ul className="series-row profile-shelf-row">{list.slice(0,20).map(b=><li key={b.id}><button type="button" onClick={()=>onOpenBook(b.id)}><span className="series-cover"><BookArt book={b}/></span><span className="series-title">{b.title}</span></button></li>)}</ul></div>:null})}</section>}
   <section className="p-panel"><h2>Top 3 books</h2>{top.length?<ol className="top3">{top.map((b,i)=><li key={b.id}><button type="button" onClick={()=>onOpenBook(b.id)}><span className="top3-rank">{i+1}</span><span className="top3-cover"><BookArt book={b}/></span><b>{b.title}</b><small>{b.author}</small></button></li>)}</ol>:<p className="p-muted">{data.me?'Pick your Top 3 on your profile.':'No Top 3 picked yet.'}</p>}</section>
   <section className="p-panel"><h2>Badges <span className="rs-sub rs-inline">{badges.length} earned</span></h2>{badges.length?<ul className="reader-badges">{badges.map(b=><li key={b.id} title={b.description}><span className="rs-badge-icon"><BadgeIcon id={b.id} size={18}/></span>{b.name}</li>)}</ul>:<p className="p-muted">No badges yet.</p>}</section>
  </div>;

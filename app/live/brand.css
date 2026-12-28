@@ -1881,3 +1881,6 @@ html{scroll-padding-top:72px}
 .says-warn-pick .says-chips{margin-top:8px}
 .says-actions{display:flex;gap:8px;justify-content:flex-end}
 .platform.live-reader .says-actions button{min-height:44px;padding:0 16px}
+.profile-shelves h2{margin:0 0 8px}
+.platform.live-reader .profile-shelf-h,.profile-shelf-h{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 8px}
+.profile-shelf-h span{font-variant-numeric:tabular-nums;margin-left:4px}
