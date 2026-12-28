@@ -302,3 +302,9 @@ html[data-theme=dark] .p-dialog.auth-modal button.am-show{color:#7cc0c8}
 html[data-theme=dark] .p-dialog.auth-modal button.am-show:focus-visible,html[data-theme=dark] .p-dialog.auth-modal button.am-later:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .platform.live-reader .menu-jace-actions a.p-primary{border-color:#4f9aa3;color:var(--on-accent)}
 html[data-theme=dark] .platform.live-reader .menu-list a:focus-visible,html[data-theme=dark] .platform.live-reader .menu-list button:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .shelf-pick button.on{border-color:#4f9aa3;color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .shelves-import{color:#7cc0c8}
+html[data-theme=dark] .platform.live-reader .shelves-import:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .shelves-list button:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .shelves-text em{color:#7cc0c8}
+html[data-theme=dark] .import-modal .import-missing-toggle{color:#7cc0c8}
