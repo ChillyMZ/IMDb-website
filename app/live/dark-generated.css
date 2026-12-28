@@ -316,3 +316,4 @@ html[data-theme=dark] .platform.live-reader .says-chips button.on{border-color:#
 html[data-theme=dark] .platform.live-reader .list-cards button:focus-visible{outline:2px solid #4f9aa3}
 html[data-theme=dark] .platform.live-reader .list-owner{color:#7cc0c8}
 html[data-theme=dark] .platform.live-reader .list-book:focus-visible{outline:2px solid #4f9aa3}
+html[data-theme=dark] .platform.live-reader .buddy-mine button:focus-visible,html[data-theme=dark] .platform.live-reader .buddy-ch:focus-visible,html[data-theme=dark] .platform.live-reader .buddy-book:focus-visible{outline:2px solid #4f9aa3}
