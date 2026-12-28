@@ -55,7 +55,7 @@ export function ShelvesPanel({books,mine,shelves,finished,onOpen,onImport}:{book
 }
 
 // The import dialog: pick the export file, see what matched, then import.
-export function ImportDialog({onClose,onImport}:{onClose:()=>void;onImport:(source:'goodreads'|'storygraph',items:{book:string;shelf:string;date:string}[])=>Promise<{finished:number;shelved:number;skipped:number}|false>}){
+export function ImportDialog({onClose,onImport}:{onClose:()=>void;onImport:(source:'goodreads'|'storygraph',items:{book:string;shelf:string;date:string}[],missing:{title:string;author:string}[])=>Promise<{finished:number;shelved:number;skipped:number}|false>}){
  const [rows,setRows]=useState<ImportRow[]|null>(null),[source,setSource]=useState<'goodreads'|'storygraph'|null>(null),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[done,setDone]=useState<{finished:number;shelved:number;skipped:number}|null>(null),[showMissing,setShowMissing]=useState(false);
  const input=useRef<HTMLInputElement>(null),[books,setBooks]=useState<Book[]|null>(null);
  // The whole catalogue, page by page, so every book on ChillyMZ can match.
@@ -66,7 +66,7 @@ export function ImportDialog({onClose,onImport}:{onClose:()=>void;onImport:(sour
   if(!src){setErr('This doesn’t look like a Goodreads or StoryGraph export. Pick the .csv file you downloaded from either site.');return}
   const r=importRows(table,src);if(!r.length){setErr('The file has no books in it.');return}
   setSource(src);setRows(r);trackEvent('click',{code:'import_file_'+src})}
- async function run(){if(!result||!source)return;setBusy(true);const out=await onImport(source,result.matched.map(m=>({book:m.book.id,shelf:m.row.shelf,date:m.row.date})));setBusy(false);if(out){setDone(out);trackEvent('click',{code:'import_done'})}}
+ async function run(){if(!result||!source)return;setBusy(true);const out=await onImport(source,result.matched.map(m=>({book:m.book.id,shelf:m.row.shelf,date:m.row.date})),result.missing.map(r=>({title:r.title,author:r.author})));setBusy(false);if(out){setDone(out);trackEvent('click',{code:'import_done'})}}
  const counts=result?ORDER.map(k=>[k,result.matched.filter(m=>m.row.shelf===k).length] as const).filter(([,n])=>n>0):[];
  return <Dialog open onOpenChange={v=>{if(!v&&!busy)onClose()}}><DialogContent className="p-dialog import-modal">
    <DialogTitle>Bring your library over</DialogTitle>
@@ -87,9 +87,10 @@ export function ImportDialog({onClose,onImport}:{onClose:()=>void;onImport:(sour
    </>:<>
     <p className="import-found"><b>{result.matched.length}</b> of {rows!.length} books from your {source==='goodreads'?'Goodreads':'StoryGraph'} file are on ChillyMZ.</p>
     {counts.length>0&&<ul className="import-counts">{counts.map(([k,n])=><li key={k}>{LABEL[k]} <b>{n}</b></li>)}</ul>}
+    {result.missing.length>0&&<p className="import-note">We’ll see which books aren’t here yet and add the most-wanted ones.</p>}
     {result.missing.length>0&&<><button type="button" className="import-missing-toggle" aria-expanded={showMissing} onClick={()=>setShowMissing(!showMissing)}>{showMissing?'Hide':'Show'} the {result.missing.length} not on ChillyMZ yet</button>
      {showMissing&&<ul className="import-missing">{result.missing.slice(0,200).map((r,i)=><li key={i}>{r.title}<span> · {r.author}</span></li>)}{result.missing.length>200&&<li>+{result.missing.length-200} more</li>}</ul>}</>}
-    <div className="import-actions"><button type="button" disabled={busy} onClick={()=>{setRows(null);setSource(null)}}>Pick another file</button>{result.matched.length>0&&<button type="button" className="p-primary" disabled={busy} onClick={run}>{busy?'Importing…':`Import ${result.matched.length} ${result.matched.length===1?'book':'books'}`}</button>}</div>
+    <div className="import-actions"><button type="button" disabled={busy} onClick={()=>{setRows(null);setSource(null)}}>Pick another file</button>{(result.matched.length>0||result.missing.length>0)&&<button type="button" className="p-primary" disabled={busy} onClick={run}>{busy?'Importing…':result.matched.length?`Import ${result.matched.length} ${result.matched.length===1?'book':'books'}`:'Ask for these books'}</button>}</div>
    </>}
  </DialogContent></Dialog>;
 }
