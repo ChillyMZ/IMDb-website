@@ -2,7 +2,7 @@
 // Menu page: Martin's own book first (the Jace Halloway site), then the site's sections, socials and appearance.
 // Opened from the menu button in the header, which replaced the sun/moon button so the phone header doesn't overflow.
 import Link from 'next/link';
-import {ArrowUpRight,BookOpen,Users,NotebookPen,User,ShieldCheck,Camera,Music2} from 'lucide-react';
+import {ArrowUpRight,ListOrdered,BookOpen,Users,NotebookPen,User,ShieldCheck,Camera,Music2} from 'lucide-react';
 import {trackEvent} from '../analytics-client';
 import ThemeToggle from './theme-toggle';
 
@@ -28,7 +28,7 @@ export default function MenuPage({onNavigate,onOpenBook,signedIn}:{onNavigate:(t
   </article>
   <h2 className="menu-head">On ChillyMZ</h2>
   <ul className="menu-list">
-   {([['books','Books',BookOpen],['community','Community',Users],['diary','Your diary',NotebookPen],['profile','Your profile',User],['safety','Safety & community rules',ShieldCheck]] as const).filter(([t])=>signedIn||t!=='safety').map(([t,label,I])=><li key={t}><button type="button" onClick={()=>onNavigate(t)}><I size={18} aria-hidden="true"/>{label}</button></li>)}
+   {([['books','Books',BookOpen],['community','Community',Users],['lists','Lists',ListOrdered],['diary','Your diary',NotebookPen],['profile','Your profile',User],['safety','Safety & community rules',ShieldCheck]] as const).filter(([t])=>signedIn||t!=='safety').map(([t,label,I])=><li key={t}><button type="button" onClick={()=>onNavigate(t)}><I size={18} aria-hidden="true"/>{label}</button></li>)}
   </ul>
   <h2 className="menu-head">Follow</h2>
   <ul className="menu-list">

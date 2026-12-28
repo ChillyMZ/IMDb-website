@@ -1884,3 +1884,55 @@ html{scroll-padding-top:72px}
 .profile-shelves h2{margin:0 0 8px}
 .platform.live-reader .profile-shelf-h,.profile-shelf-h{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 8px}
 .profile-shelf-h span{font-variant-numeric:tabular-nums;margin-left:4px}
+
+/* Reader lists */
+.lists-page{display:grid;gap:16px}
+.lists-page>button{justify-self:start}
+.lists-intro h1{margin:0 0 8px}
+.lists-intro p,.list-desc{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--text)}
+.lists-err{color:#b3261e;font-size:14px;margin:0}
+.lists-empty{color:var(--muted);font-size:14px;margin:0;line-height:1.5}
+.list-cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media (min-width:600px){.list-cards{grid-template-columns:1fr 1fr}}
+.platform.live-reader .list-cards button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:4px;border:1px solid var(--line)}
+.platform.live-reader .list-cards button:hover{background:var(--surface-2)}
+.platform.live-reader .list-cards button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list-covers{flex-shrink:0;display:grid;grid-template-columns:repeat(4,22px);gap:2px}
+.list-covers>span{display:block;width:22px;overflow:hidden;border-radius:2px}
+.list-cover-empty{height:33px;background:var(--surface-2)}
+.list-card-text{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.list-card-text b{font-size:15px;font-weight:600;color:var(--paper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.list-head h1{margin:4px 0 4px}
+.list-by{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.platform.live-reader .list-owner{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.list-actions{display:flex;gap:8px;flex-wrap:wrap}
+.platform.live-reader .list-actions button{min-height:44px;padding:0 16px}
+.list-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list-items>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 8px;align-items:center;padding:8px;border-radius:4px;background:var(--surface);border:1px solid var(--line)}
+.list-rank{font-family:var(--serif);font-size:20px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.platform.live-reader .list-book{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;min-width:0}
+.platform.live-reader .list-book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list-book-cover{flex-shrink:0;width:44px}
+.list-book-text{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.list-book-text b{font-size:15px;font-weight:600;color:var(--paper)}
+.list-book-text em{font-style:normal;color:var(--text);font-size:14px;line-height:1.45;margin-top:2px}
+.list-item-tools{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.platform.live-reader .list-item-tools button{min-height:36px;min-width:36px;padding:0 10px;font-size:13px}
+.list-note-edit{grid-column:1/-1;display:grid;gap:8px}
+.list-note-edit label,.list-form label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--text)}
+.list-form label span{font-weight:400;color:var(--muted)}
+.list-note-edit input,.list-form input,.list-form textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);color:var(--text)}
+.list-form form{display:grid;gap:12px;margin-top:8px}
+.list-form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.p-dialog .list-form-actions button,.platform.live-reader .list-form-actions button{min-height:44px;padding:0 16px}
+.list-delete{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list-delete p{margin:0;flex-basis:100%;font-size:14px}
+.platform.live-reader .list-delete-link{all:unset;cursor:pointer;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.platform.live-reader .list-delete .danger{border-color:#b3261e;color:#b3261e}
+.book-lists{margin:16px 0 0}
+.book-lists-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.book-lists-head h2{margin:0}
+.list-pick-list{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px;max-height:50vh;overflow-y:auto}
+.p-dialog .list-pick-list button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:8px 12px;text-align:start}
+.p-dialog .list-pick-list button span{color:var(--muted);font-size:13px;flex-shrink:0}
